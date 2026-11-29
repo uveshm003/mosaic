@@ -119,3 +119,11 @@ Answers from each checkpoint in `docs/SPEC.md`, recorded before work continues. 
 ## Name
 
 2026-11-19. Uvesh chose "Uvesh Menpur" as the one name everywhere (this site, the GitHub profile and commits), replacing "Uvesh Menpurwala". The code, the share images and the spec use it. The name in the Person global is production content, so it changes in the admin.
+
+## Releasing for ₹0
+
+2026-11-29. Uvesh asked to release the whole portfolio without spending anything: no card on any account, no domain.
+
+- Media: Vercel Blob instead of R2, with the export copying used images into the Pages build (ADR 0003).
+- Demo admin: both a live admin on Vercel Hobby and a YouTube walkthrough.
+- Content: the 2026-11-28 update went into production (name, Flutter and native Android positioning, Anchor, Unreel, SyncIT bullets).

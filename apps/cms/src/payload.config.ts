@@ -19,4 +19,5 @@ export default createPayloadConfig({
   header: ['/components/DemoBanner#DemoBanner'],
   beforeLogin: ['/components/DemoBanner#DemoBanner'],
   demo: env.APP_ENV === 'demo',
+  blobToken: env.BLOB_READ_WRITE_TOKEN,
 })

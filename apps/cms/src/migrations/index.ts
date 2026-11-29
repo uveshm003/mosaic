@@ -5,6 +5,7 @@ import * as migration_20261031_103100_freelance_profile from './20261031_103100_
 import * as migration_20261031_112707_fullstack_architecture from './20261031_112707_fullstack_architecture';
 import * as migration_20261031_151336_product_canvas from './20261031_151336_product_canvas';
 import * as migration_20261031_160626_resume_variants from './20261031_160626_resume_variants';
+import * as migration_20261129_130004_media_blob_storage from './20261129_130004_media_blob_storage';
 
 export const migrations = [
   {
@@ -40,6 +41,11 @@ export const migrations = [
   {
     up: migration_20261031_160626_resume_variants.up,
     down: migration_20261031_160626_resume_variants.down,
-    name: '20261031_160626_resume_variants'
+    name: '20261031_160626_resume_variants',
+  },
+  {
+    up: migration_20261129_130004_media_blob_storage.up,
+    down: migration_20261129_130004_media_blob_storage.down,
+    name: '20261129_130004_media_blob_storage'
   },
 ];

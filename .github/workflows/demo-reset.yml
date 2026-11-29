@@ -24,6 +24,8 @@ jobs:
       APP_ENV: demo
       DATABASE_URL: ${{ secrets.DEMO_DATABASE_URL }}
       PAYLOAD_SECRET: ${{ secrets.DEMO_PAYLOAD_SECRET }}
+      # Seed images go to the demo's Blob store, which the deployed demo admin reads.
+      BLOB_READ_WRITE_TOKEN: ${{ secrets.DEMO_BLOB_READ_WRITE_TOKEN }}
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/setup@v3

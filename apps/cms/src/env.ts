@@ -13,6 +13,11 @@ const envSchema = z
       .string()
       .optional()
       .transform((value) => value || undefined),
+    // Media storage (ADR 0003): production admin, demo admin and demo reset. Empty counts as unset.
+    BLOB_READ_WRITE_TOKEN: z
+      .string()
+      .optional()
+      .transform((value) => value || undefined),
     GITHUB_REPO: z
       .string()
       .regex(/^[\w.-]+\/[\w.-]+$/, 'GITHUB_REPO must be owner/name')

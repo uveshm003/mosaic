@@ -79,13 +79,16 @@ export interface ProductCanvas {
 
 type CanvasSource = NonNullable<Project['canvas']> | NonNullable<Post['canvas']>
 
-/** Absolute image URLs only: the static sites can't serve the admin's local uploads. */
+/**
+ * Images the export copied into the site (`/media/...`) or absolute URLs. The static sites can't
+ * serve the admin's own local uploads.
+ */
 function imageUrl(value: unknown): string | null {
   const url =
     typeof value === 'object' && value !== null && 'url' in value
       ? (value as { url?: unknown }).url
       : null
-  return typeof url === 'string' && /^https?:\/\//.test(url) ? url : null
+  return typeof url === 'string' && /^(https?:\/\/|\/media\/)/.test(url) ? url : null
 }
 
 export function canvasOf(source: CanvasSource | null | undefined): ProductCanvas | null {

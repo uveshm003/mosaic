@@ -161,7 +161,7 @@ A project is written once and can appear on any profile with its own wording the
 | inquiries | profile, name, email, projectType, message, timeline, status (new, replied, archived) | Written by the contact Worker; triaged in the admin. |
 | experience, education, skills | Standard resume fields plus variant flags (product company, Android, Flutter, broad, full-stack) | Feed About sections and the resume export. |
 | tech | name, kind (language, framework, tool, platform) | Shared tags. |
-| media | file, alt (required), caption, generated sizes | Stored in R2. |
+| media | file, alt (required), caption, generated sizes | Stored in Vercel Blob, copied into the site at build (ADR 0003). |
 | users | email, role (admin; reviewer on the demo only) | One admin user: Uvesh. |
 
 | Global | Holds |
@@ -179,9 +179,9 @@ Real content exists only in production and seed data only in dev and demo; the c
 
 | Environment | Database | Media | Used by |
 | --- | --- | --- | --- |
-| dev | Neon project `portfolio`, branch `dev`, seeded | R2 bucket `portfolio-media-dev` | Local development |
-| production | Neon project `portfolio`, branch `main`, real content only | R2 bucket `portfolio-media` | Uvesh's local admin; CI reads it to build |
-| demo | Neon project `portfolio-demo`, seeded, reset nightly | R2 bucket `portfolio-media-demo` | The public demo admin |
+| dev | Neon project `portfolio`, branch `dev`, seeded | Local disk | Local development |
+| production | Neon project `portfolio`, branch `main`, real content only | Blob store `mosaic-media` | Uvesh's local admin; CI reads it to build |
+| demo | Neon project `portfolio-demo`, seeded, reset nightly | Blob store `mosaic-media-demo` | The public demo admin |
 | test | Postgres service container in GitHub Actions | None | Automated tests |
 
 ### Seed data
@@ -219,7 +219,7 @@ Publish is the only path from the admin to the live sites; the demo admin has it
 | Personal site, brand site | GitHub Pages | One Pages site in the `uveshm003.github.io` repo: the personal site at the root, the brand under `/brand`, set to `noindex`. See ADR 0002. |
 | Contact service | Cloudflare Worker | Turnstile, a honeypot field and Zod validation; inserts into Neon through its serverless driver; one notification email via Resend (without a domain, Resend's default sender to Uvesh's own address; confirm in Phase 1 that the free tier allows this); CORS limited to the site origins. |
 | Database | Neon | One branch or project per environment, as above. |
-| Media | Cloudflare R2 | Images only. Video lives on YouTube. |
+| Media | Vercel Blob (Hobby) | Images only, copied into the Pages build at deploy (ADR 0003). Video lives on YouTube. |
 | Demo admin | Vercel Hobby | Seed data only, a read-only `reviewer` user, reset nightly by a GitHub Actions cron. A non-commercial demo. |
 | DNS, registrar, email | Cloudflare | Only if a domain is bought. Email Routing then forwards a hello@ address to Uvesh's inbox. |
 | Analytics | Cloudflare Web Analytics | No cookies, no consent banner. |
@@ -269,7 +269,7 @@ Monorepo, shared configs, CI for lint, typecheck and unit tests, the `docs/` fol
 
 ### Phase 1: Platform
 
-Payload with every collection and global; Neon environments; R2 storage; seed, purge and guards; snapshot export; Publish button and deploy workflow; placeholder pages on GitHub Pages; contact Worker; demo admin with nightly reset.
+Payload with every collection and global; Neon environments; media storage; seed, purge and guards; snapshot export; Publish button and deploy workflow; placeholder pages on GitHub Pages; contact Worker; demo admin with nightly reset.
 
 - [ ] The admin runs against dev and production through separate commands, and the seed refuses production.
 - [ ] The seed fills every collection; the purge removes every seeded document.
@@ -345,7 +345,7 @@ These decisions were made with cost (free or nearly free) and Uvesh's priorities
 | Brand as a separate app | It has its own identity, so it can be renamed or moved to its own address (a `basePath` change) without touching the personal site | Never, unless the brand is dropped |
 | Build-time content snapshot | Sites don't depend on Payload at runtime; builds are reproducible | A feature needs live data |
 | Neon Postgres | Free tier, plus branches per environment | Storage outgrows the free tier |
-| R2 for images, YouTube for video | No video hosting cost | Never in v1 |
+| Vercel Blob for images (ADR 0003, replaces R2), YouTube for video | No card needed, no video hosting cost | Blob's free plan stops fitting |
 | Demo admin on Vercel Hobby | A non-commercial demo running on fake data | It starts serving anything commercial |
 | Resume export to the existing Markdown | Keeps the working ReportLab pipeline; no new service | Uvesh wants PDFs generated in the repo |
 

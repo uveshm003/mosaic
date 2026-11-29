@@ -36,6 +36,8 @@ jobs:
           MOSAIC_CMS_TARGET: production
           DATABASE_URL: ${{ secrets.PRODUCTION_DATABASE_URL }}
           PAYLOAD_SECRET: ${{ secrets.PRODUCTION_PAYLOAD_SECRET }}
+          # Without it Payload gives media admin-local URLs, and the export can't copy them.
+          BLOB_READ_WRITE_TOKEN: ${{ secrets.PRODUCTION_BLOB_READ_WRITE_TOKEN }}
         run: pnpm content:export
       - uses: subosito/flutter-action@v2
         with:
