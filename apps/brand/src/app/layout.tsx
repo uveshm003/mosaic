@@ -1,4 +1,5 @@
 import { themeClass } from '@mosaic/tokens'
+import { Analytics } from '@mosaic/ui'
 import '@mosaic/tokens/brand.css'
 import type { Metadata } from 'next'
 import { Instrument_Serif, Inter_Tight } from 'next/font/google'
@@ -31,7 +32,7 @@ export function generateMetadata(): Metadata {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   // Runs the production guard on every build, before any page reads content.
-  getSnapshot()
+  const snapshot = getSnapshot()
   const name = brandName()
   const types = typesWithPosts(brandPosts())
 
@@ -78,6 +79,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             </li>
           </ul>
         </footer>
+        <Analytics token={snapshot?.globals.siteSettings.analyticsToken} />
       </body>
     </html>
   )

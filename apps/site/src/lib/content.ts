@@ -194,9 +194,13 @@ function view(project: Project, profile: ListingProfileKey): ProjectView {
   }
 }
 
+/** A profile's projects in its override order; projects without one follow in export order. */
 export function projectsFor(profile: ListingProfileKey): ProjectView[] {
+  const order = (project: Project) =>
+    project.overrides?.find((row) => row.profile === profile)?.order ?? Infinity
   return snapshot()
     .collections.projects.filter((project) => project.profiles?.includes(profile))
+    .sort((a, b) => order(a) - order(b) || 0)
     .map((project) => view(project, profile))
 }
 

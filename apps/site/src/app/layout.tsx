@@ -1,3 +1,4 @@
+import { Analytics } from '@mosaic/ui'
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import { getSnapshot } from '../lib/snapshot'
@@ -11,14 +12,21 @@ export const metadata: Metadata = {
   title: { default: SITE_NAME, template: `%s · ${SITE_NAME}` },
   openGraph: { type: 'website', siteName: SITE_NAME, images: shareImages('root') },
   twitter: { card: 'summary_large_image', images: shareImages('root') },
+  // Proves ownership to Google Search Console; set from a repo variable in the deploy.
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION && {
+    verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION },
+  }),
 }
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   // Runs the production guard on every build, before any page reads content.
-  getSnapshot()
+  const snapshot = getSnapshot()
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        {children}
+        <Analytics token={snapshot?.globals.siteSettings.analyticsToken} />
+      </body>
     </html>
   )
 }
