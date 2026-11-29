@@ -40,6 +40,22 @@ const fixture = {
         demoStatus: 'private',
         kind: 'personal',
       },
+      // Newest first, as the export returns them; the full-stack overrides set another order.
+      { id: 5, slug: 'unordered', title: 'Unordered', profiles: ['fullstack'] },
+      {
+        id: 4,
+        slug: 'second',
+        title: 'Second',
+        profiles: ['fullstack'],
+        overrides: [{ profile: 'fullstack', order: 2 }],
+      },
+      {
+        id: 3,
+        slug: 'first',
+        title: 'First',
+        profiles: ['fullstack'],
+        overrides: [{ profile: 'fullstack', order: 1 }],
+      },
     ],
     posts: [
       { id: 1, title: 'Older', profiles: ['flutter'], publishedAt: '2026-01-01T00:00:00Z' },
@@ -96,6 +112,14 @@ describe('projects', () => {
 
   it('returns null for a slug outside the profile', () => {
     expect(content.projectFor('flutter', 'two')).toBeNull()
+  })
+
+  it('orders a profile’s projects by its override order, unordered ones last', () => {
+    expect(content.projectsFor('fullstack').map(({ slug }) => slug)).toEqual([
+      'first',
+      'second',
+      'unordered',
+    ])
   })
 })
 
