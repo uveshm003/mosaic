@@ -95,6 +95,9 @@ export function createPayloadConfig(options: MosaicPayloadOptions): Promise<Sani
         // Media is admin-only, so through the admin its URLs would need a login. The export
         // copies images from these public store URLs instead (ADR 0003).
         collections: { media: { disablePayloadAccessControl: true } },
+        // The store is public, so random suffixes keep uploads for restricted or draft work
+        // from sitting at a URL anyone could guess.
+        addRandomSuffix: true,
         // The same columns with or without a token, so one set of migrations fits every
         // environment, including CI's, which has no token.
         alwaysInsertFields: true,

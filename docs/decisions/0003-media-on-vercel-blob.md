@@ -10,7 +10,8 @@ The spec stored images in Cloudflare R2. Cloudflare asks for a payment card befo
 ## Decision
 
 - Payload stores media in Vercel Blob when `BLOB_READ_WRITE_TOKEN` is set: store `mosaic-media` for the production admin, `mosaic-media-demo` for the demo admin and its nightly reset. Dev and test keep local disk. Both stores are public, since they only hold images meant for the public sites.
-- Media URLs skip Payload's access control, so a document's `url` is the public store URL.
+- Media URLs skip Payload's access control, so a document's `url` is the public store URL. Every file name gets a random suffix, so uploads for restricted or draft work can't be found by guessing.
+- The deploy's export reads the production store token (`PRODUCTION_BLOB_READ_WRITE_TOKEN`); without it Payload would give admin-local URLs.
 - The snapshot export downloads every image that published content uses into `apps/site/public/media/` and rewrites the snapshot to `/media/<file>`. The brand site is served from the same origin, so it uses the same paths.
 
 ## Consequences

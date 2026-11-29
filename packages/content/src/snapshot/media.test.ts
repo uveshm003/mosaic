@@ -67,11 +67,14 @@ describe('localizeMedia', () => {
     expect(json).toContain('"url":"/api/media/file/local.png"')
   })
 
-  it('fails the export when a file can’t be downloaded', async () => {
+  it('fails the export when a file can’t be downloaded, keeping the previous images', async () => {
     const dir = mkdtempSync(path.join(tmpdir(), 'mosaic-media-'))
+    writeFileSync(path.join(dir, 'previous.png'), 'still used by the previous snapshot')
     const missing = (() =>
       Promise.resolve(new Response('gone', { status: 404 }))) as unknown as typeof fetch
     await expect(localizeMedia(snapshot(), dir, missing)).rejects.toThrow(/404/)
+    expect(existsSync(path.join(dir, 'previous.png'))).toBe(true)
+    expect(existsSync(`${dir}.partial`)).toBe(false)
   })
 
   it('refuses a file name that would leave the media folder', async () => {
