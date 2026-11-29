@@ -23,6 +23,8 @@ jobs:
       # Public values for the contact form, kept as repo variables so they change without a commit.
       NEXT_PUBLIC_CONTACT_ENDPOINT: ${{ vars.CONTACT_ENDPOINT }}
       NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.TURNSTILE_SITE_KEY }}
+      # Search Console's HTML-tag verification. The analytics token comes from the admin instead.
+      NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/setup@v3

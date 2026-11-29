@@ -121,7 +121,7 @@ pnpm --filter @mosaic/cms generate:importmap
 
 Both need `APP_ENV=test`, `DATABASE_URL` and `PAYLOAD_SECRET` set.
 
-Env templates: `apps/cms/.env.{dev,prod}.example`, `apps/site/.env.example`, `apps/brand/.env.example`, `workers/contact/.dev.vars.example`. Copy them without the `.example` suffix; the copies are git-ignored.
+Env templates: `apps/cms/.env.{dev,prod}.example`, `apps/site/.env.example`, `workers/contact/.dev.vars.example`. Copy them without the `.example` suffix; the copies are git-ignored.
 
 #### Contact Worker (`workers/contact`)
 
