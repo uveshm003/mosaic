@@ -50,6 +50,9 @@ next-env.d.ts
 # Flutter demo builds (pnpm demos:build)
 apps/site/public/flutter/demos/
 
+# Images copied from the media store by the content export (ADR 0003)
+apps/site/public/media/
+
 # Resume export output (pnpm resume:export)
 exports/
 

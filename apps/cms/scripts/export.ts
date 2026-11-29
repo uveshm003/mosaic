@@ -1,4 +1,9 @@
-import { buildSnapshot, productionSnapshotError, SNAPSHOT_PATH } from '@mosaic/content/snapshot'
+import {
+  buildSnapshot,
+  localizeMedia,
+  productionSnapshotError,
+  SNAPSHOT_PATH,
+} from '@mosaic/content/snapshot'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { getPayload } from 'payload'
@@ -18,10 +23,13 @@ if (env.APP_ENV === 'production') {
   if (error) throw new Error(error)
 }
 
-const file = path.resolve(import.meta.dirname, '../../..', SNAPSHOT_PATH)
+const repoRoot = path.resolve(import.meta.dirname, '../../..')
+// Images published content uses are copied into the personal site, which serves them for both.
+const localized = await localizeMedia(snapshot, path.join(repoRoot, 'apps/site/public/media'))
+const file = path.join(repoRoot, SNAPSHOT_PATH)
 mkdirSync(path.dirname(file), { recursive: true })
-writeFileSync(file, `${JSON.stringify(snapshot, null, 2)}\n`)
-const counts = Object.entries(snapshot.collections).map(
+writeFileSync(file, `${JSON.stringify(localized, null, 2)}\n`)
+const counts = Object.entries(localized.collections).map(
   ([name, docs]) => `${name} ${String(docs.length)}`,
 )
 console.log(`Wrote ${SNAPSHOT_PATH}${drafts ? ' (with drafts)' : ''}: ${counts.join(', ')}`)

@@ -1,4 +1,5 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
+import { vercelBlobStorage } from '@payloadcms/storage-vercel-blob'
 import { buildConfig, type SanitizedConfig } from 'payload'
 import { richTextEditor } from './blocks'
 import sharp from 'sharp'
@@ -58,6 +59,8 @@ export interface MosaicPayloadOptions {
   beforeLogin?: string[]
   /** The public demo admin: no first-user promotion, and the reviewer login is prefilled. */
   demo?: boolean
+  /** Vercel Blob read-write token. With it, media goes to Blob; without, to local disk. */
+  blobToken?: string | undefined
 }
 
 export function createPayloadConfig(options: MosaicPayloadOptions): Promise<SanitizedConfig> {
@@ -86,5 +89,16 @@ export function createPayloadConfig(options: MosaicPayloadOptions): Promise<Sani
       migrationDir: options.migrationDir,
     }),
     sharp,
+    plugins: [
+      vercelBlobStorage({
+        token: options.blobToken,
+        // Media is admin-only, so through the admin its URLs would need a login. The export
+        // copies images from these public store URLs instead (ADR 0003).
+        collections: { media: { disablePayloadAccessControl: true } },
+        // The same columns with or without a token, so one set of migrations fits every
+        // environment, including CI's, which has no token.
+        alwaysInsertFields: true,
+      }),
+    ],
   })
 }

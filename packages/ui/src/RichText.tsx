@@ -130,7 +130,8 @@ function Block({ fields }: { fields: BlockFields }) {
       )
     case 'image': {
       const image = fields.image as { url?: string; alt?: string } | null | undefined
-      const url = image?.url && /^https?:\/\//.test(image.url) ? image.url : null
+      // Copied into the site by the export (`/media/...`), or absolute; never admin-local uploads.
+      const url = image?.url && /^(https?:\/\/|\/media\/)/.test(image.url) ? image.url : null
       return (
         <figure className="my-6">
           {url ? (
