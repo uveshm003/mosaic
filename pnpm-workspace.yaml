@@ -55,3 +55,12 @@ overrides:
   # Monaco (Payload's code field) still asks for an older DOMPurify. GHSA-cg2g-xh64-v4q7,
   # GHSA-mrv2-3pqr-j5jr and others are fixed in 3.4.17.
   dompurify: ^3.4.17
+  # @lexical/headless 0.50 (Payload's rich text) and vitest still ask for happy-dom 20.
+  # GHSA-834v-8h66-3h79 and GHSA-c8p4-j97h-3vg8 are fixed in 21.0.4.
+  happy-dom: ^21.0.4
+  # drizzle-kit's @esbuild-kit loader (Payload's Postgres adapter) pins esbuild 0.18.
+  # GHSA-67mh-4wv8-2f99 is fixed in 0.25.
+  '@esbuild-kit/core-utils>esbuild': ^0.25.0
+  # ESLint and typescript-eslint still ask for minimatch 10. GHSA-g3hv-75wg-m249 is fixed in
+  # 11.0.1. Older majors with a different API are left alone.
+  'minimatch@>=7.0.0 <11.0.1': ^11.0.1
