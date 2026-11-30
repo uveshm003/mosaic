@@ -271,61 +271,61 @@ Monorepo, shared configs, CI for lint, typecheck and unit tests, the `docs/` fol
 
 Payload with every collection and global; Neon environments; media storage; seed, purge and guards; snapshot export; Publish button and deploy workflow; placeholder pages on GitHub Pages; contact Worker; demo admin with nightly reset.
 
-- [ ] The admin runs against dev and production through separate commands, and the seed refuses production.
-- [ ] The seed fills every collection; the purge removes every seeded document.
+- [x] The admin runs against dev and production through separate commands, and the seed refuses production.
+- [x] The seed fills every collection; the purge removes every seeded document.
 - [ ] Publish triggers a deploy that shows a content change on `uveshm003.github.io`.
-- [ ] A production build with seed data in the snapshot fails (covered by a test).
+- [x] A production build with seed data in the snapshot fails (covered by a test).
 - [ ] A contact submission lands in the admin and sends one email; Turnstile and the honeypot block a scripted submit.
-- [ ] The demo admin is live, read-only for the reviewer user, and resets nightly.
+- [x] The demo admin is live, read-only for the reviewer user, and resets nightly.
 
 ### Phase 2: Root page and Flutter profile
 
 About-me, design, confidentiality and demo checkpoints; the root page; Flutter home, project index with platform and tech filters, case-study template, native section, demo lab, writing list (hidden when empty).
 
 - [ ] The root page stands on its own: who Uvesh is, with quiet links to each live profile.
-- [ ] At least one Flutter demo is embedded and loads only on click.
-- [ ] Lighthouse on mobile, every page: Performance 95+, Accessibility 95+, Best Practices 95+, SEO 100.
-- [ ] Initial JavaScript at most 150 KB gzipped per page, demos excluded.
-- [ ] WCAG 2.2 AA, full keyboard use, and `prefers-reduced-motion` turns motion off.
+- [x] At least one Flutter demo is embedded and loads only on click.
+- [x] Lighthouse on mobile, every page: Performance 95+, Accessibility 95+, Best Practices 95+, SEO 100.
+- [x] Initial JavaScript at most 150 KB gzipped per page, demos excluded.
+- [x] WCAG 2.2 AA, full keyboard use, and `prefers-reduced-motion` turns motion off.
 - [ ] Every employer or client project has passed its confidentiality checkpoint.
-- [ ] Per-page metadata, generated Open Graph images, JSON-LD (Person on the root, CreativeWork or SoftwareApplication on projects), sitemap.
+- [x] Per-page metadata, generated Open Graph images, JSON-LD (Person on the root, CreativeWork or SoftwareApplication on projects), sitemap.
 
 ### Phase 3: Brand
 
 Design interview; the brand app; editorial home; post templates by type; series; YouTube placeholder; automatic labels; RSS; brand name as a setting.
 
-- [ ] Every post type renders on seed data, and types without posts stay out of navigation.
-- [ ] Concept and independent-analysis labels render automatically.
-- [ ] Lighthouse on mobile: Performance 85+, Accessibility 95+.
-- [ ] `noindex` stays on until the brand-name checkpoint is done.
+- [x] Every post type renders on seed data, and types without posts stay out of navigation.
+- [x] Concept and independent-analysis labels render automatically.
+- [x] Lighthouse on mobile: Performance 85+, Accessibility 95+.
+- [x] `noindex` stays on until the brand-name checkpoint is done.
 
 ### Phase 4: Freelance
 
 Design interview; services; how an engagement works; selected work through overrides; contact form.
 
-- [ ] Projects reused from other profiles show their freelance wording and are not copies.
-- [ ] With zero published testimonials, the section is hidden (covered by a test).
+- [x] Projects reused from other profiles show their freelance wording and are not copies.
+- [x] With zero published testimonials, the section is hidden (covered by a test).
 - [ ] The contact form works end to end from this profile.
 
 ### Phase 5: Full-stack
 
 Design interview; case studies with build-time diagrams; demo status on every project; the platform's own case study, linking the demo admin with reviewer credentials.
 
-- [ ] Every project shows its demo status.
-- [ ] The demo admin link and reviewer login work from the case study.
+- [x] Every project shows its demo status.
+- [x] The demo admin link and reviewer login work from the case study.
 
 ### Phase 6: Product
 
 Product framing checkpoint; design interview; product case studies, teardowns and improvement proposals.
 
-- [ ] Teardowns and proposals carry the independent-analysis label.
+- [x] Teardowns and proposals carry the independent-analysis label.
 - [ ] Dasher, SyncIT and Odigo pages have passed their confidentiality and credit-wording checkpoints.
 
 ### Phase 7: Resume export
 
 `pnpm resume:export --variant <name>` writes Markdown in the exact structure of Uvesh's existing resume files (ask for them) for five variants: ProductCompany, Android, Flutter, Broad, Fullstack. His ReportLab script stays as the PDF step. This phase can move earlier on request.
 
-- [ ] Each variant's output matches the structure of the existing file.
+- [x] Each variant's output matches the structure of the existing file.
 - [ ] The employer line follows the Halma India PLC format.
 
 ## Non-goals for v1
