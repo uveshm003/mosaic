@@ -127,3 +127,12 @@ Answers from each checkpoint in `docs/SPEC.md`, recorded before work continues. 
 - Media: Vercel Blob instead of R2, with the export copying used images into the Pages build (ADR 0003).
 - Demo admin: both a live admin on Vercel Hobby and a YouTube walkthrough. The admin is live at https://mosaic-demo-admin.vercel.app (project `mosaic-demo-admin`, deployed by hand with `vercel deploy --prod`), and the nightly reset runs again.
 - Content: the 2026-11-28 update went into production (name, Flutter and native Android positioning, Anchor, Unreel, SyncIT bullets).
+
+## Hub and Flutter restyle
+
+2026-12-03. Uvesh found the colour grading and parts of the styling of the hub and the Flutter portfolio AI-generated-looking.
+
+- Kept: the layout and every interaction (terminal, work deck, tabs, skill filter, playground, demo lab, contact form).
+- Removed: teal on blue-black, glow blobs and the cursor glow, the Bricolage, Inter and JetBrains Mono trio, numbered section titles, the traffic-light terminal, pill buttons and chips, and rainbow mockups.
+- Two palettes were built on production content. Uvesh picked Brick (warm black, brick vermilion, brass) over Marigold. Type is Archivo expanded with IBM Plex.
+- The brand portfolio's labels moved to more professional terms: Brand & Marketing, brand analyses, campaign concepts, formats.
