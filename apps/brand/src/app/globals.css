@@ -20,10 +20,6 @@
   --font-mono: var(--font-mono-family);
 }
 
-:root {
-  color-scheme: light dark;
-}
-
 body {
   margin: 0;
 }

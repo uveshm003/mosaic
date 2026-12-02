@@ -28,14 +28,18 @@ export function SiteBar({ current }: { current: ProfileKey }) {
   return (
     <nav aria-label="Site" className="relative z-30 border-b border-line bg-bg">
       <div className="mx-auto flex max-w-7xl items-center gap-x-8 px-5 sm:px-8 lg:px-12">
-        <Link
-          href="/"
-          prefetch={false}
-          aria-current={current === 'root' ? 'page' : undefined}
-          className={`${item} shrink-0 border-transparent font-display font-bold tracking-[-0.01em]`}
-        >
-          {name}
-        </Link>
+        {isEnabled('root') ? (
+          <Link
+            href="/"
+            prefetch={false}
+            aria-current={current === 'root' ? 'page' : undefined}
+            className={`${item} shrink-0 border-transparent font-display font-bold tracking-[-0.01em]`}
+          >
+            {name}
+          </Link>
+        ) : (
+          <span className="shrink-0 font-display font-bold tracking-[-0.01em]">{name}</span>
+        )}
         <div className="min-w-0 overflow-x-auto [scrollbar-width:none]">
           <ul aria-label="Portfolios" className="flex gap-x-5 text-sm">
             {links.map((link) => {

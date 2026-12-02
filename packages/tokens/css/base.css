@@ -1,6 +1,8 @@
 /* One look for every portfolio and the brand (2026-12-03). Each experience keeps its own layout
    and signature interaction; colour, type and the base components below are shared. Light and
-   dark follow the visitor's setting. Contrast: text and accents meet WCAG AA on bg and surface. */
+   dark follow the visitor's setting, on :root too, so the page canvas and scrollbars match.
+   Contrast: text and accents meet WCAG AA on bg and surface. */
+:root,
 .theme-root,
 .theme-flutter,
 .theme-product,
@@ -31,6 +33,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
+  :root,
   .theme-root,
   .theme-flutter,
   .theme-product,

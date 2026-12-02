@@ -21,21 +21,12 @@
   --font-serif: var(--font-serif-family);
 }
 
-:root {
-  --bg: #f5f4f0;
-  --fg: #151922;
-  --muted: #5d6472;
-  --accent: #24408e;
-  --accent-2: #8a6420;
-  --accent-fg: #ffffff;
-  --line: #e0dfd9;
-  --surface: #ffffff;
-  color-scheme: light;
-}
-
+/* The palette itself is on :root in packages/tokens/css/base.css. */
 body {
   margin: 0;
   font-family: system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
 }
 
 /* Zero, not a tiny duration: a transition with no duration and no delay never starts, while a

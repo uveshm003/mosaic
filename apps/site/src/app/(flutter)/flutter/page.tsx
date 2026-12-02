@@ -65,7 +65,8 @@ export default function FlutterHome() {
   const github = links.find((l) => l.url.includes('github.com'))
   const endpoint = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT
   const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY
-  const now = roles.find((r) => !r.period?.end) ?? roles[0]
+  // Only an open-ended role is "now"; between jobs the row is left out.
+  const now = roles.find((r) => !r.period?.end)
 
   // The availability line already names the city, so it stands in for "Based in" when set.
   const facts = [
@@ -107,7 +108,7 @@ export default function FlutterHome() {
                         {char}
                       </span>
                     ))}
-                    {w < words.length - 1 ? ' ' : ''}
+                    {w < words.length - 1 ? '\u00a0' : ''}
                   </span>
                 )
               })}
@@ -307,11 +308,7 @@ export default function FlutterHome() {
                   ))}
                 </ul>
               </div>
-              {endpoint && siteKey ? (
-                <ContactForm endpoint={endpoint} siteKey={siteKey} />
-              ) : (
-                <p className="text-muted">The contact form is set up at deploy time.</p>
-              )}
+              {endpoint && siteKey ? <ContactForm endpoint={endpoint} siteKey={siteKey} /> : null}
             </div>
           </section>
         </main>
