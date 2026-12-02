@@ -6,13 +6,7 @@ import { RichText } from '@mosaic/ui'
 import { ContactForm } from '../../../components/flutter/ContactForm'
 import { DeviceMock } from '../../../components/flutter/DeviceMock'
 import { ExperienceTabs } from '../../../components/flutter/ExperienceTabs'
-import { DemoLab } from '../../../components/flutter/DemoLab'
-import { flutterDemos } from '../../../lib/demos'
-import { Playground } from '../../../components/flutter/Playground'
-import { SideNav } from '../../../components/flutter/SideNav'
 import { SkillBoard } from '../../../components/flutter/SkillBoard'
-import { Terminal } from '../../../components/flutter/Terminal'
-import { WorkDeck } from '../../../components/flutter/WorkDeck'
 import {
   currentProject,
   demoStatusLabel,
@@ -39,36 +33,22 @@ export function generateMetadata(): Metadata {
   })
 }
 
-const sections = [
-  { id: 'about', label: 'About' },
-  { id: 'work', label: 'Work' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'playground', label: 'Playground' },
-  { id: 'demos', label: 'Demo lab' },
-  { id: 'writing', label: 'Writing' },
-  { id: 'contact', label: 'Contact' },
-]
-
-function SectionTitle({ id, children }: { id: string; children: string }) {
+function SectionTitle({ id, children, note }: { id: string; children: string; note?: string }) {
   return (
-    <h2
-      id={`${id}-title`}
-      className="mb-8 border-t border-line pt-6 font-display text-3xl font-extrabold tracking-[-0.02em] sm:text-4xl"
-    >
-      {children}
-    </h2>
+    <div className="mb-8 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-t border-line pt-6">
+      <h2
+        id={`${id}-title`}
+        className="font-display text-3xl font-extrabold tracking-[-0.02em] sm:text-4xl"
+      >
+        {children}
+      </h2>
+      {note && <p className="text-sm text-muted">{note}</p>}
+    </div>
   )
 }
 
-function paragraphs(value: unknown): string[] {
-  const root = (value as { root?: { children?: { children?: { text?: string }[] }[] } } | null)
-    ?.root
-  return (root?.children ?? [])
-    .map((node) => (node.children ?? []).map((c) => c.text ?? '').join(''))
-    .filter(Boolean)
-}
-
+// What a hiring team needs comes first: who, the work, experience, skills and a way to get in
+// touch. The terminal, playground and demo lab are one click away on /flutter/lab.
 export default function FlutterHome() {
   if (!isEnabled('flutter')) notFound()
 
@@ -82,9 +62,16 @@ export default function FlutterHome() {
   const skills = skillsByCategory('flutter')
   const posts = latestPosts(3)
   const links = me.contactLinks ?? []
-  const caseStudyHref = (p: { slug: string }) => `/flutter/${p.slug}`
+  const github = links.find((l) => l.url.includes('github.com'))
   const endpoint = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT
   const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY
+  const now = roles.find((r) => !r.period?.end) ?? roles[0]
+
+  // The availability line already names the city, so it stands in for "Based in" when set.
+  const facts = [
+    ['Now', now && `${now.title}, ${now.employer}`],
+    availability ? ['Availability', availability] : ['Based in', me.location],
+  ].filter((row): row is [string, string] => Boolean(row[1]))
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -102,11 +89,12 @@ export default function FlutterHome() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <div className="relative z-10 mx-auto max-w-7xl px-6 lg:flex lg:gap-16 lg:px-12">
-        <header className="pt-16 lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-[42%] lg:flex-col lg:justify-between lg:py-20">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+        <header className="grid gap-10 py-14 sm:py-20 lg:grid-cols-[1.5fr_1fr] lg:items-end lg:gap-16">
           <div>
+            <p className="eyebrow">Flutter · native Android</p>
             <h1
-              className="rise font-display text-[clamp(2.8rem,6vw,4.6rem)] leading-[0.92] font-extrabold tracking-[-0.03em]"
+              className="rise mt-4 font-display text-[clamp(2.8rem,6.5vw,5.2rem)] leading-[0.92] font-extrabold tracking-[-0.03em]"
               aria-label={name}
             >
               {name.split(' ').map((word, w, words) => {
@@ -119,130 +107,105 @@ export default function FlutterHome() {
                         {char}
                       </span>
                     ))}
-                    {w < words.length - 1 ? '\u00a0' : ''}
+                    {w < words.length - 1 ? ' ' : ''}
                   </span>
                 )
               })}
             </h1>
-            <p className="mt-5 text-xl text-fg">{headline}</p>
-            <p className="mt-3 max-w-sm text-muted">{profile('flutter').tagline}</p>
-            {availability && (
-              <p className="mt-6 max-w-sm border-l-2 border-accent pl-3 text-sm text-fg/85">
-                {availability}
-              </p>
-            )}
-            <div className="mt-14">
-              <SideNav sections={sections.filter((s) => s.id !== 'writing' || posts.length > 0)} />
+            <p className="mt-6 max-w-2xl text-xl leading-snug sm:text-2xl">{headline}</p>
+            <p className="mt-3 max-w-xl text-muted">{profile('flutter').tagline}</p>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              {github && (
+                <a href={github.url} className="btn">
+                  GitHub ↗
+                </a>
+              )}
+              <a href="#work" className="btn-secondary">
+                See the work
+              </a>
+              <a
+                href="#contact"
+                className="px-2 py-2 underline decoration-line decoration-2 underline-offset-8 transition hover:decoration-accent focus-visible:outline-2 focus-visible:outline-accent"
+              >
+                Contact
+              </a>
             </div>
           </div>
-          <ul className="mt-8 flex flex-wrap gap-x-5 text-sm text-muted lg:mt-0">
-            {links.map((link) => (
-              <li key={link.url}>
-                <a
-                  href={link.url}
-                  className="inline-flex min-h-6 items-center transition hover:text-accent focus-visible:outline-2 focus-visible:outline-accent"
-                >
-                  {link.label} ↗
-                </a>
-              </li>
-            ))}
-          </ul>
+          <aside aria-label="At a glance" className="card p-6">
+            <dl className="divide-y divide-line">
+              {facts.map(([label, value]) => (
+                <div key={label} className="py-3 first:pt-0">
+                  <dt className="eyebrow">{label}</dt>
+                  <dd className="mt-1">{value}</dd>
+                </div>
+              ))}
+              {current && (
+                <div className="py-3 last:pb-0">
+                  <dt className="eyebrow">Currently building</dt>
+                  <dd className="mt-1">
+                    <Link
+                      href={`/flutter/${current.slug}`}
+                      className="font-medium underline decoration-line decoration-2 underline-offset-4 hover:decoration-accent"
+                    >
+                      {current.title}
+                    </Link>
+                  </dd>
+                </div>
+              )}
+            </dl>
+          </aside>
         </header>
 
-        <main className="space-y-28 pt-14 pb-24 lg:w-[58%] lg:py-20">
-          <section aria-label="Terminal">
-            <Terminal
-              data={{
-                name,
-                headline,
-                location: me.location ?? '',
-                about: paragraphs(me.about),
-                projects: work.map((p) => ({ title: p.title, href: caseStudyHref(p) })),
-                skills: skills.flatMap((g) => g.skills.map((s) => s.name)),
-                experience: roles.map((r) => `${r.title} @ ${r.employer}`),
-                links: links.map(({ label, url }) => ({ label, url })),
-              }}
-            />
-          </section>
-
-          <section id="about" aria-labelledby="about-title" className="reveal scroll-mt-20">
-            <SectionTitle id="about">About</SectionTitle>
-            <div className="space-y-4 text-[1.05rem] leading-relaxed text-fg/80">
-              <RichText value={me.about} />
-            </div>
-            {current && (
-              <div className="card relative mt-8 overflow-hidden p-5 pl-6">
-                <span aria-hidden className="absolute inset-y-0 left-0 w-1 bg-accent" />
-                <div>
-                  <p className="text-xs tracking-wide text-muted uppercase">Currently building</p>
-                  <p className="mt-1 font-display text-lg font-bold">{current.title}</p>
-                  {current.summary && <p className="text-sm text-muted">{current.summary}</p>}
-                </div>
-              </div>
-            )}
-          </section>
-
-          <section id="work" aria-labelledby="work-title" className="reveal scroll-mt-20">
-            <SectionTitle id="work">Featured work</SectionTitle>
-            <WorkDeck label="Featured projects">
+        <main className="space-y-24 pb-24">
+          <section id="work" aria-labelledby="work-title" className="reveal scroll-mt-16">
+            <SectionTitle id="work" note="Each one opens a case study.">
+              Selected work
+            </SectionTitle>
+            <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {work.map((project, index) => {
-                const href: string | null = caseStudyHref(project)
                 const phone = project.platforms.some((p) => p === 'android' || p === 'ios')
-                const inner = (
-                  <>
-                    <div className="grid h-60 place-items-center overflow-hidden rounded-[3px] bg-bg p-5">
-                      <DeviceMock
-                        kind={phone ? 'phone' : 'desktop'}
-                        tone={index % 2 === 0 ? 'accent' : 'accent-2'}
-                        label={project.title}
-                      />
-                    </div>
-                    <div className="mt-5 flex items-center justify-between gap-3 text-xs text-muted">
-                      <span>{project.start ? formatMonth(project.start) : ''}</span>
-                      <span className="tracking-wide uppercase">
-                        {demoStatusLabel[project.demoStatus]}
-                      </span>
-                    </div>
-                    <h3 className="mt-2 font-display text-xl leading-tight font-bold">
-                      {project.title}
-                      {href && (
+                return (
+                  <li key={project.id}>
+                    <Link
+                      href={`/flutter/${project.slug}`}
+                      className="group card flex h-full flex-col p-4 transition hover:border-fg focus-visible:outline-2 focus-visible:outline-accent"
+                    >
+                      <div className="grid h-48 place-items-center overflow-hidden rounded-[3px] bg-bg p-5">
+                        <DeviceMock
+                          kind={phone ? 'phone' : 'desktop'}
+                          tone={index % 2 === 0 ? 'accent' : 'accent-2'}
+                          label={project.title}
+                        />
+                      </div>
+                      <div className="mt-5 flex items-center justify-between gap-3 text-xs text-muted">
+                        <span>{project.start ? formatMonth(project.start) : ''}</span>
+                        <span className="tracking-wide uppercase">
+                          {demoStatusLabel[project.demoStatus]}
+                        </span>
+                      </div>
+                      <h3 className="mt-2 font-display text-xl leading-tight font-bold">
+                        {project.title}
                         <span className="ml-1 inline-block text-accent transition-transform group-hover:translate-x-1">
                           →
                         </span>
+                      </h3>
+                      {project.summary && (
+                        <p className="mt-2 text-sm leading-relaxed text-muted">{project.summary}</p>
                       )}
-                    </h3>
-                    {project.summary && (
-                      <p className="mt-2 text-sm leading-relaxed text-muted">{project.summary}</p>
-                    )}
-                    <p className="mt-4 text-xs text-muted">
-                      {project.platforms.map((p) => platformLabel[p]).join(' · ')}
-                    </p>
-                  </>
-                )
-                const cls =
-                  'group card block w-[19rem] shrink-0 snap-start p-4 transition hover:border-accent sm:w-[22rem]'
-                return href ? (
-                  <Link
-                    key={project.id}
-                    href={href}
-                    draggable={false}
-                    className={`${cls} focus-visible:outline-2 focus-visible:outline-accent`}
-                  >
-                    {inner}
-                  </Link>
-                ) : (
-                  <article key={project.id} className={cls}>
-                    {inner}
-                  </article>
+                      <p className="mt-auto pt-4 text-xs text-muted">
+                        {project.platforms.map((p) => platformLabel[p]).join(' · ')}
+                      </p>
+                    </Link>
+                  </li>
                 )
               })}
-            </WorkDeck>
+            </ul>
           </section>
 
           <section
             id="experience"
             aria-labelledby="experience-title"
-            className="reveal scroll-mt-20"
+            className="reveal scroll-mt-16"
           >
             <SectionTitle id="experience">Experience</SectionTitle>
             <ExperienceTabs
@@ -258,35 +221,52 @@ export default function FlutterHome() {
             />
           </section>
 
-          <section id="skills" aria-labelledby="skills-title" className="reveal scroll-mt-20">
+          <section id="skills" aria-labelledby="skills-title" className="reveal scroll-mt-16">
             <SectionTitle id="skills">Skills &amp; stack</SectionTitle>
             <SkillBoard groups={skills} />
           </section>
 
-          <section
-            id="playground"
-            aria-labelledby="playground-title"
-            className="reveal scroll-mt-20"
-          >
-            <SectionTitle id="playground">Playground</SectionTitle>
-            <p className="mb-6 max-w-xl text-muted">
-              Flutter’s starter app, rebuilt in the browser. Tap the button, change the seed colour,
-              and watch the Flutter code update.
-            </p>
-            <Playground />
+          <section id="about" aria-labelledby="about-title" className="reveal scroll-mt-16">
+            <SectionTitle id="about">About</SectionTitle>
+            <div className="max-w-3xl space-y-4 text-[1.05rem] leading-relaxed text-fg/85">
+              <RichText value={me.about} />
+            </div>
           </section>
 
-          <section id="demos" aria-labelledby="demos-title" className="reveal scroll-mt-20">
-            <SectionTitle id="demos">Demo lab</SectionTitle>
-            <p className="mb-6 max-w-xl text-muted">
-              Real Flutter apps compiled for the web, running right here. Each one loads only when
-              you press Run.
-            </p>
-            <DemoLab demos={flutterDemos} />
+          <section id="lab" aria-labelledby="lab-title" className="reveal scroll-mt-16">
+            <SectionTitle id="lab" note="Flutter running in the browser.">
+              Try it
+            </SectionTitle>
+            <ul className="grid gap-4 sm:grid-cols-3">
+              {[
+                ['/flutter/lab#demos', 'Demo lab', 'Real Flutter apps compiled for the web.'],
+                [
+                  '/flutter/lab#playground',
+                  'Playground',
+                  'The starter app: change it and watch the Dart.',
+                ],
+                ['/flutter/lab#terminal', 'Terminal', 'Ask about projects, skills and links.'],
+              ].map(([href, title, text]) => (
+                <li key={href}>
+                  <Link
+                    href={href ?? ''}
+                    className="group card block h-full p-5 transition hover:border-fg focus-visible:outline-2 focus-visible:outline-accent"
+                  >
+                    <span className="font-display text-lg font-bold">
+                      {title}
+                      <span className="ml-1 inline-block text-accent transition-transform group-hover:translate-x-1">
+                        →
+                      </span>
+                    </span>
+                    <span className="mt-1 block text-sm text-muted">{text}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </section>
 
           {posts.length > 0 && (
-            <section id="writing" aria-labelledby="writing-title" className="reveal scroll-mt-20">
+            <section id="writing" aria-labelledby="writing-title" className="reveal scroll-mt-16">
               <SectionTitle id="writing">Writing</SectionTitle>
               <ul className="divide-y divide-line">
                 {posts.map((post) => (
@@ -306,28 +286,33 @@ export default function FlutterHome() {
             </section>
           )}
 
-          <section id="contact" aria-labelledby="contact-title" className="reveal scroll-mt-20">
+          <section id="contact" aria-labelledby="contact-title" className="reveal scroll-mt-16">
             <SectionTitle id="contact">Contact</SectionTitle>
-            <p className="mb-8 max-w-xl text-lg text-fg/85">
-              Have a project, a role or a question? Send a message and I’ll get back to you by
-              email.
-            </p>
-            {endpoint && siteKey ? (
-              <ContactForm endpoint={endpoint} siteKey={siteKey} />
-            ) : (
-              <ul className="flex flex-wrap gap-3">
-                {links.map((link) => (
-                  <li key={link.url}>
-                    <a
-                      href={link.url}
-                      className="card inline-block px-4 py-2 transition hover:border-accent"
-                    >
-                      {link.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            )}
+            <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr]">
+              <div>
+                <p className="max-w-md text-lg text-fg/85">
+                  Have a project, a role or a question? Send a message and I’ll get back to you by
+                  email.
+                </p>
+                <ul className="mt-6 space-y-2 text-sm">
+                  {links.map((link) => (
+                    <li key={link.url}>
+                      <a
+                        href={link.url}
+                        className="text-muted underline decoration-line underline-offset-4 transition hover:text-fg hover:decoration-accent"
+                      >
+                        {link.label} ↗
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              {endpoint && siteKey ? (
+                <ContactForm endpoint={endpoint} siteKey={siteKey} />
+              ) : (
+                <p className="text-muted">The contact form is set up at deploy time.</p>
+              )}
+            </div>
           </section>
         </main>
       </div>

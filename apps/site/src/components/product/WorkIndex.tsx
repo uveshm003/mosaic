@@ -24,7 +24,7 @@ const filters = [
 const stamp: Record<WorkCard['kind'], string> = {
   'case-study': 'border-fg',
   teardown: 'border-accent text-accent',
-  proposal: 'border-accent-2 bg-accent-2 text-[var(--sticky-fg)]',
+  proposal: 'border-accent-2 bg-highlight text-highlight-fg',
 }
 
 // Case studies, teardowns and proposals side by side; filter to one kind.
@@ -46,7 +46,7 @@ export function WorkIndex({ cards }: { cards: WorkCard[] }) {
             type="button"
             aria-pressed={kind === key}
             onClick={() => setKind(key)}
-            className={`rounded-full border px-3.5 py-1.5 text-sm transition ${kind === key ? 'border-fg bg-fg text-bg' : 'border-line hover:border-fg'}`}
+            className={`rounded-sm border px-3.5 py-1.5 text-sm transition ${kind === key ? 'border-fg bg-fg text-bg' : 'border-line hover:border-fg'}`}
           >
             {label}
             <span className="ml-1.5 font-mono text-xs opacity-60">
@@ -60,7 +60,7 @@ export function WorkIndex({ cards }: { cards: WorkCard[] }) {
           <li key={c.href}>
             <Link
               href={c.href}
-              className="group flex h-full flex-col rounded-2xl border border-line bg-surface p-6 transition hover:-translate-y-0.5 hover:border-fg"
+              className="group flex h-full flex-col rounded-md border border-line bg-surface p-6 transition hover:-translate-y-0.5 hover:border-fg"
             >
               <span className="flex items-center justify-between gap-3">
                 <span
@@ -70,7 +70,7 @@ export function WorkIndex({ cards }: { cards: WorkCard[] }) {
                 </span>
                 <span className="font-mono text-xs text-muted">{c.date}</span>
               </span>
-              <span className="mt-4 font-display text-[1.75rem] leading-tight group-hover:underline group-hover:decoration-accent group-hover:underline-offset-4">
+              <span className="mt-4 font-display font-bold text-[1.75rem] leading-tight group-hover:underline group-hover:decoration-accent group-hover:underline-offset-4">
                 {c.title}
               </span>
               {c.summary && <span className="mt-2 text-muted">{c.summary}</span>}
@@ -78,7 +78,7 @@ export function WorkIndex({ cards }: { cards: WorkCard[] }) {
                 {c.canvas.map((part) => (
                   <span
                     key={part}
-                    className="rounded-sm bg-accent-2/60 px-1.5 dark:bg-accent-2 py-0.5 font-mono text-[10px] text-[var(--sticky-fg)] uppercase"
+                    className="rounded-sm bg-highlight px-1.5 py-0.5 font-mono text-[10px] text-highlight-fg uppercase"
                   >
                     {part}
                   </span>

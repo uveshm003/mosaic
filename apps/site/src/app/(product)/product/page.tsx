@@ -19,13 +19,12 @@ export function generateMetadata(): Metadata {
   })
 }
 
-function Heading({ n, id, children }: { n: string; id: string; children: string }) {
+function Heading({ id, children }: { id: string; children: string }) {
   return (
     <h2
       id={id}
-      className="flex items-baseline gap-4 font-display text-[clamp(1.9rem,4vw,2.8rem)] leading-tight"
+      className="font-display text-[clamp(1.9rem,4vw,2.8rem)] leading-tight font-extrabold tracking-[-0.02em]"
     >
-      <span className="font-mono text-sm text-accent">{n}</span>
       {children}
     </h2>
   )
@@ -37,7 +36,7 @@ export default function Product() {
   if (!isEnabled('product')) {
     return (
       <main className="mx-auto max-w-2xl px-5 py-24">
-        <h1 className="font-display text-4xl">Product</h1>
+        <h1 className="font-display text-4xl font-extrabold">Product</h1>
         <p className="mt-4 text-muted">This page is being built.</p>
       </main>
     )
@@ -67,6 +66,24 @@ export default function Product() {
     .slice(0, 4)
   const email = me.contactLinks?.find((l) => l.url.startsWith('mailto:'))
   const latest = work[0]?.date ?? null
+  const tldr = (
+    [
+      [
+        counts['case-study'],
+        'case studies',
+        'Products I worked on: the problem, the calls I made, and what changed.',
+      ],
+      [
+        counts.teardown,
+        'teardowns',
+        'Other companies’ apps, taken apart to see where they lose people.',
+      ],
+      [counts.proposal, 'proposals', 'Changes I’d make to existing products, and why.'],
+    ] as const
+  )
+    // A kind with nothing published yet isn't announced.
+    .filter(([count]) => count > 0)
+    .map(([count, noun, text]) => [`${String(count)} ${noun}`, text] as const)
 
   return (
     <main>
@@ -86,48 +103,39 @@ export default function Product() {
             </>
           )}
         </dl>
-        <h1 className="mt-10 max-w-4xl font-display text-[clamp(2.8rem,7vw,5.6rem)] leading-[0.98] tracking-[-0.02em]">
-          Product judgement, with the <span className="marker italic">engineering</span> to ship it.
+        <h1 className="mt-10 max-w-4xl font-display text-[clamp(2.4rem,5.5vw,4.4rem)] leading-[0.98] font-extrabold tracking-[-0.03em]">
+          Product judgement, with the <span className="marker">engineering</span> to ship it.
         </h1>
         {profile('product').tagline && (
           <p className="mt-6 max-w-2xl text-xl text-muted">{profile('product').tagline}</p>
         )}
-        <ol className="mt-12 grid gap-4 sm:grid-cols-3">
-          {(
-            [
-              [
-                counts['case-study'],
-                'case studies',
-                'Products I worked on: the problem, the calls I made, and what changed.',
-              ],
-              [
-                counts.teardown,
-                'teardowns',
-                'Other companies’ apps, taken apart to see where they lose people.',
-              ],
-              [counts.proposal, 'proposals', 'Changes I’d make to existing products, and why.'],
-            ] as const
-          )
-            // A kind with nothing published yet isn't announced.
-            .filter(([count]) => count > 0)
-            .map(([count, noun, text]) => [`${String(count)} ${noun}`, text])
-            .map(([title, text], i) => (
-              <li key={title} className="rounded-2xl border border-line bg-surface p-5">
+        {/* With one kind of work published, the count says nothing the list below doesn't. */}
+        {tldr.length > 1 && (
+          <ol className="mt-12 grid gap-4 sm:grid-cols-3">
+            {tldr.map(([title, text], i) => (
+              <li key={title} className="rounded-md border border-line bg-surface p-5">
                 <p className="font-mono text-xs text-accent">TL;DR {i + 1}</p>
-                <p className="mt-2 font-display text-2xl">{title}</p>
+                <p className="mt-2 font-display text-2xl font-bold">{title}</p>
                 <p className="mt-1 text-sm text-muted">{text}</p>
               </li>
             ))}
-        </ol>
+          </ol>
+        )}
+      </section>
+
+      <section aria-labelledby="work" className="mx-auto max-w-5xl px-5 py-14">
+        <Heading id="work">The work</Heading>
+        <p className="mt-2 mb-6 text-muted">
+          Case studies, teardowns and proposals, newest first. The canvases below come from them.
+        </p>
+        <WorkIndex cards={work.map(toCard)} />
       </section>
 
       {withJourney?.canvas && (
         <section aria-labelledby="journey" className="mx-auto max-w-5xl px-5 py-14">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
             <div>
-              <Heading n="01" id="journey">
-                Start from the journey
-              </Heading>
+              <Heading id="journey">Start from the journey</Heading>
               <p className="mt-2 text-muted">
                 From{' '}
                 <Link
@@ -146,9 +154,7 @@ export default function Product() {
 
       {decisions.length > 0 && (
         <section aria-labelledby="decisions" className="mx-auto max-w-5xl px-5 py-14">
-          <Heading n="02" id="decisions">
-            The calls that mattered
-          </Heading>
+          <Heading id="decisions">The calls that mattered</Heading>
           <p className="mt-2 mb-6 text-muted">What was on the table, what I chose, and why.</p>
           <DecisionLog decisions={decisions} source />
         </section>
@@ -156,9 +162,7 @@ export default function Product() {
 
       {withComparison?.canvas?.comparison && (
         <section aria-labelledby="compare" className="mx-auto max-w-5xl px-5 py-14">
-          <Heading n="03" id="compare">
-            Before and after
-          </Heading>
+          <Heading id="compare">Before and after</Heading>
           <p className="mt-2 mb-6 text-muted">
             From{' '}
             <Link
@@ -173,17 +177,9 @@ export default function Product() {
         </section>
       )}
 
-      <section aria-labelledby="work" className="mx-auto max-w-5xl px-5 py-14">
-        <Heading n="04" id="work">
-          All the work
-        </Heading>
-        <p className="mt-2 mb-6 text-muted">Case studies, teardowns and proposals, newest first.</p>
-        <WorkIndex cards={work.map(toCard)} />
-      </section>
-
       <section aria-labelledby="signoff" className="mx-auto max-w-5xl px-5 pt-10 pb-20">
-        <div className="rounded-2xl border-2 border-dashed border-fg/30 p-8">
-          <h2 id="signoff" className="font-display text-3xl">
+        <div className="rounded-md border-2 border-dashed border-fg/30 p-8">
+          <h2 id="signoff" className="font-display text-3xl font-extrabold tracking-[-0.02em]">
             Want to talk it through?
           </h2>
           <p className="mt-2 max-w-xl text-muted">
@@ -191,14 +187,11 @@ export default function Product() {
             work.
           </p>
           {email && (
-            <a
-              href={email.url}
-              className="mt-5 inline-block rounded-full bg-fg px-5 py-2.5 font-semibold text-bg hover:opacity-90"
-            >
+            <a href={email.url} className="btn mt-5">
               {email.url.replace('mailto:', '')}
             </a>
           )}
-          <p className="mt-8 font-display text-2xl italic">— {name}</p>
+          <p className="mt-8 font-serif text-2xl italic">— {name}</p>
         </div>
       </section>
     </main>

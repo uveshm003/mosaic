@@ -2,21 +2,33 @@ import { themeClass } from '@mosaic/tokens'
 import { Analytics } from '@mosaic/ui'
 import '@mosaic/tokens/brand.css'
 import type { Metadata } from 'next'
-import { Instrument_Serif, Inter_Tight } from 'next/font/google'
+import { Archivo, IBM_Plex_Mono, IBM_Plex_Sans, IBM_Plex_Serif } from 'next/font/google'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { brandName, brandPosts, typeLabel, typeSlug, typesWithPosts } from '../lib/content'
 import { BRAND_URL, personalSiteUrl } from '../lib/site'
 import { getSnapshot } from '../lib/snapshot'
 import './globals.css'
+import '@mosaic/tokens/base.css'
 
-const serif = Instrument_Serif({
+// The same four faces as the personal site (apps/site/src/lib/fonts.ts).
+const display = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-display-family' })
+const sans = IBM_Plex_Sans({
   subsets: ['latin'],
-  weight: '400',
+  weight: ['400', '500', '600'],
+  variable: '--font-body-family',
+})
+const mono = IBM_Plex_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  variable: '--font-mono-family',
+})
+const serif = IBM_Plex_Serif({
+  subsets: ['latin'],
+  weight: ['400', '500'],
   style: ['normal', 'italic'],
   variable: '--font-serif-family',
 })
-const sans = Inter_Tight({ subsets: ['latin'], variable: '--font-body-family' })
 
 export function generateMetadata(): Metadata {
   const name = brandName()
@@ -37,7 +49,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   const types = typesWithPosts(brandPosts())
 
   return (
-    <html lang="en" className={`${serif.variable} ${sans.variable}`}>
+    <html
+      lang="en"
+      className={`${display.variable} ${sans.variable} ${mono.variable} ${serif.variable}`}
+    >
       <body className={`${themeClass.brand} min-h-svh bg-bg font-body text-fg antialiased`}>
         <a
           href="#main"

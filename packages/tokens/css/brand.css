@@ -1,26 +1,4 @@
-/* Brand site: the poster wall. Light and dark follow the visitor's setting. */
-.theme-brand {
-  --bg: #f6f4ef;
-  --fg: #141414;
-  --muted: #66625a;
-  --accent: #2f43ff;
-  --accent-fg: #ffffff;
-  --line: #14141418;
-  --surface: #ffffff;
-  color-scheme: light;
-}
-
-@media (prefers-color-scheme: dark) {
-  .theme-brand {
-    --bg: #101010;
-    --fg: #f4f1ea;
-    --muted: #a7a297;
-    --accent: #7d8bff;
-    --line: #f4f1ea1c;
-    --surface: #1a1a1a;
-    color-scheme: dark;
-  }
-}
+/* Brand: the poster wall and long-form reading. Colour and type come from base.css. */
 
 /* Long-form reading: calm, generous, serif-led headings. */
 .theme-brand .prose-brand {

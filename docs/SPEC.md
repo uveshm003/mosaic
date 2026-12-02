@@ -28,7 +28,7 @@ Build order follows Uvesh's priorities: platform first, then the root page toget
 
 ## The six experiences
 
-Each experience has its own visual identity and its own job; they share content and infrastructure, never a look. Design hints come from Uvesh's original brief and are starting points for the design interview, not decisions.
+Each experience has its own job, layout and signature interaction. Since 2026-12-03 they share one look: palette, type and base components (`packages/tokens/css/base.css`), with light and dark following the visitor's setting, and a shared bar that links every portfolio. Each page opens with what its audience needs and puts secondary material one click deeper. Design hints come from Uvesh's original brief and are starting points for the design interview, not decisions.
 
 | Experience | Audience | Must achieve | Primary action | Design starting hint |
 | --- | --- | --- | --- | --- |

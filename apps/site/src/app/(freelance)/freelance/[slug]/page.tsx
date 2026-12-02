@@ -94,7 +94,7 @@ export default async function FreelanceCaseStudy({ params }: Props) {
                 <p className="mt-5 max-w-2xl text-xl text-muted">{project.summary}</p>
               )}
             </div>
-            <dl className="pinned grid grid-cols-[6rem_1fr] gap-x-4 gap-y-2 rounded-2xl border-2 border-fg bg-surface p-5 text-sm">
+            <dl className="pinned grid grid-cols-[6rem_1fr] gap-x-4 gap-y-2 rounded-md border-2 border-fg bg-surface p-5 text-sm">
               {facts.map(([k, v]) => (
                 <div key={k} className="contents">
                   <dt className="font-mono text-[11px] text-muted uppercase">{k}</dt>
@@ -119,7 +119,7 @@ export default async function FreelanceCaseStudy({ params }: Props) {
               {project.highlights.length > 0 && (
                 <ul className="grid gap-3 sm:grid-cols-2">
                   {project.highlights.map((text) => (
-                    <li key={text} className="rounded-2xl border border-line bg-surface p-4">
+                    <li key={text} className="rounded-md border border-line bg-surface p-4">
                       <span aria-hidden className="mr-2 text-accent-2">
                         →
                       </span>
@@ -131,7 +131,7 @@ export default async function FreelanceCaseStudy({ params }: Props) {
               {project.metrics.length > 0 && (
                 <dl className="grid grid-cols-2 gap-4 sm:grid-cols-4">
                   {project.metrics.map((m) => (
-                    <div key={m.label} className="rounded-2xl border-2 border-fg bg-surface p-4">
+                    <div key={m.label} className="rounded-md border-2 border-fg bg-surface p-4">
                       <dt className="font-mono text-[11px] text-muted uppercase">{m.label}</dt>
                       <dd className="mt-1 text-3xl font-bold">{m.value}</dd>
                     </div>
@@ -162,7 +162,7 @@ export default async function FreelanceCaseStudy({ params }: Props) {
             <div className="space-y-5">
               <ul className="flex flex-wrap gap-2">
                 {project.tech.map((name) => (
-                  <li key={name} className="rounded-lg bg-surface px-3 py-1 font-mono text-xs">
+                  <li key={name} className="rounded-md bg-surface px-3 py-1 font-mono text-xs">
                     {name}
                   </li>
                 ))}
@@ -173,7 +173,7 @@ export default async function FreelanceCaseStudy({ params }: Props) {
                     <li key={link.label}>
                       <a
                         href={link.href}
-                        className="inline-block rounded-xl border-2 border-fg px-3 py-1.5 font-mono text-xs hover:bg-fg hover:text-bg"
+                        className="inline-block rounded-md border-2 border-fg px-3 py-1.5 font-mono text-xs hover:bg-fg hover:text-bg"
                       >
                         {link.label} ↗
                       </a>
@@ -192,17 +192,14 @@ export default async function FreelanceCaseStudy({ params }: Props) {
             <h2 className="text-[clamp(2rem,4vw,3rem)] leading-tight font-bold tracking-tight">
               Need something like this?
             </h2>
-            <Link
-              href="/freelance#contact"
-              className="mt-6 inline-block rounded-xl border-2 border-fg bg-accent px-6 py-3 font-bold text-accent-fg shadow-[4px_4px_0_var(--fg)]"
-            >
+            <Link href="/freelance#contact" className="btn mt-6">
               Start the conversation
             </Link>
           </div>
           {following && following.slug !== project.slug && (
             <Link
               href={`/freelance/${following.slug}`}
-              className="group rounded-2xl border-2 border-fg bg-surface p-6 transition hover:shadow-[5px_5px_0_var(--accent-2)]"
+              className="group rounded-md border-2 border-fg bg-surface p-6 transition hover:shadow-[5px_5px_0_var(--accent-2)]"
             >
               <span className="font-mono text-xs text-muted uppercase">Next case study →</span>
               <span className="mt-2 block text-2xl font-bold group-hover:underline">

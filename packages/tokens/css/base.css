@@ -1,0 +1,232 @@
+/* One look for every portfolio and the brand (2026-12-03). Each experience keeps its own layout
+   and signature interaction; colour, type and the base components below are shared. Light and
+   dark follow the visitor's setting. Contrast: text and accents meet WCAG AA on bg and surface. */
+.theme-root,
+.theme-flutter,
+.theme-product,
+.theme-freelance,
+.theme-fullstack,
+.theme-brand {
+  /* Paper and Brick: warm paper, ink, one brick accent, brass for secondary marks. */
+  --bg: #f6f3ee;
+  --fg: #1d1a16;
+  --muted: #6b6259;
+  --line: #e2dbd0;
+  --surface: #fffdf9;
+  --accent: #b4441c;
+  --accent-fg: #ffffff;
+  --accent-2: #8a6420;
+  /* A soft fill for highlights, sticky notes and the "after" side of a comparison. */
+  --highlight: #f3e2c4;
+  --highlight-fg: #2a2218;
+  --ok: #2f7a4f;
+  /* The inverse panel (terminals): ink on paper pages, paper on ink pages. */
+  --inverse-bg: #1d1a16;
+  --inverse-fg: #efe9df;
+  --inverse-muted: #a89c8e;
+  --inverse-line: #3a332c;
+  --inverse-accent: #ec7a52;
+  --inverse-accent-2: #d8b36a;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  .theme-root,
+  .theme-flutter,
+  .theme-product,
+  .theme-freelance,
+  .theme-fullstack,
+  .theme-brand {
+    --bg: #171411;
+    --fg: #f1ebe2;
+    --muted: #a89c8e;
+    --line: #36302a;
+    --surface: #201c18;
+    --accent: #ec7a52;
+    --accent-fg: #171411;
+    --accent-2: #d8b36a;
+    --highlight: #4a3b22;
+    --highlight-fg: #f6ead2;
+    --ok: #6cc596;
+    --inverse-bg: #efe9df;
+    --inverse-fg: #1d1a16;
+    --inverse-muted: #6b6259;
+    --inverse-line: #d8cfc2;
+    --inverse-accent: #b4441c;
+    --inverse-accent-2: #8a6420;
+    color-scheme: dark;
+  }
+}
+
+/* Components sit in Tailwind's components layer, so utilities on an element still win.
+   Import this file after the app's Tailwind stylesheet, which declares the layer order. */
+@layer components {
+  /* Headlines: Archivo, slightly wide and heavy, in every experience. */
+  :where(
+      .theme-root,
+      .theme-flutter,
+      .theme-product,
+      .theme-freelance,
+      .theme-fullstack,
+      .theme-brand
+    )
+    .font-display {
+    font-stretch: 108%;
+  }
+
+  /* A flat card: surface, hairline border, small radius. */
+  :where(
+      .theme-root,
+      .theme-flutter,
+      .theme-product,
+      .theme-freelance,
+      .theme-fullstack,
+      .theme-brand
+    )
+    .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 0.375rem;
+  }
+
+  /* Buttons: one solid primary, one outlined secondary, the same height everywhere. */
+  :where(
+      .theme-root,
+      .theme-flutter,
+      .theme-product,
+      .theme-freelance,
+      .theme-fullstack,
+      .theme-brand
+    )
+    :is(.btn, .btn-secondary) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0 1.25rem;
+    border-radius: 0.375rem;
+    font-weight: 500;
+    line-height: 1;
+    transition:
+      background-color 0.15s,
+      border-color 0.15s,
+      color 0.15s;
+  }
+  :where(
+      .theme-root,
+      .theme-flutter,
+      .theme-product,
+      .theme-freelance,
+      .theme-fullstack,
+      .theme-brand
+    )
+    .btn {
+    background: var(--accent);
+    color: var(--accent-fg);
+  }
+  :where(
+      .theme-root,
+      .theme-flutter,
+      .theme-product,
+      .theme-freelance,
+      .theme-fullstack,
+      .theme-brand
+    )
+    .btn:hover {
+    background: var(--fg);
+    color: var(--bg);
+  }
+  :where(
+      .theme-root,
+      .theme-flutter,
+      .theme-product,
+      .theme-freelance,
+      .theme-fullstack,
+      .theme-brand
+    )
+    .btn-secondary {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--fg);
+  }
+  :where(
+      .theme-root,
+      .theme-flutter,
+      .theme-product,
+      .theme-freelance,
+      .theme-fullstack,
+      .theme-brand
+    )
+    .btn-secondary:hover {
+    border-color: var(--fg);
+  }
+  :where(
+      .theme-root,
+      .theme-flutter,
+      .theme-product,
+      .theme-freelance,
+      .theme-fullstack,
+      .theme-brand
+    )
+    :is(.btn, .btn-secondary):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* A small label above a heading. */
+  :where(
+      .theme-root,
+      .theme-flutter,
+      .theme-product,
+      .theme-freelance,
+      .theme-fullstack,
+      .theme-brand
+    )
+    .eyebrow {
+    font-family: var(--font-mono-family);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* A plain tag: hairline box, no pill. */
+  :where(
+      .theme-root,
+      .theme-flutter,
+      .theme-product,
+      .theme-freelance,
+      .theme-fullstack,
+      .theme-brand
+    )
+    .tag {
+    display: inline-block;
+    border: 1px solid var(--line);
+    border-radius: 0.25rem;
+    padding: 0.125rem 0.5rem;
+    font-size: 0.8125rem;
+    color: var(--fg);
+  }
+
+  /* The inverse panel: the same tokens, flipped, for terminals set into the page. */
+  :where(
+      .theme-root,
+      .theme-flutter,
+      .theme-product,
+      .theme-freelance,
+      .theme-fullstack,
+      .theme-brand
+    )
+    .inverse {
+    --bg: var(--inverse-bg);
+    --fg: var(--inverse-fg);
+    --muted: var(--inverse-muted);
+    --line: var(--inverse-line);
+    --accent: var(--inverse-accent);
+    --accent-2: var(--inverse-accent-2);
+    --surface: color-mix(in oklab, var(--inverse-bg) 92%, var(--inverse-fg));
+    background: var(--bg);
+    color: var(--fg);
+    border-radius: 0.375rem;
+  }
+}

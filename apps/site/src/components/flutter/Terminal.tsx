@@ -151,7 +151,7 @@ export function Terminal({ data }: { data: TerminalData }) {
   }
 
   return (
-    <div className="paper overflow-hidden font-mono text-[13px]">
+    <div className="inverse overflow-hidden font-mono text-[13px]">
       <div className="border-b border-line px-4 py-3 text-xs text-muted">
         <span>~/portfolio — zsh</span>
       </div>

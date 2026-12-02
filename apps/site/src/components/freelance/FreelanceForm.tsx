@@ -10,7 +10,7 @@ export function FreelanceForm({
   endpoint,
   siteKey,
   projectTypes,
-  rounded = 'rounded-2xl',
+  rounded = 'rounded-md',
 }: {
   endpoint: string
   siteKey: string
@@ -109,7 +109,7 @@ export function FreelanceForm({
       <button
         type="submit"
         disabled={status.kind === 'sending'}
-        className={`justify-self-start ${rounded} bg-accent px-6 py-3 font-semibold text-accent-fg transition hover:brightness-105 disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent`}
+        className="btn justify-self-start disabled:opacity-60"
       >
         {status.kind === 'sending' ? 'Sending…' : 'Start the conversation'}
       </button>

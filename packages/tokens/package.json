@@ -4,6 +4,7 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
+    "./base.css": "./css/base.css",
     "./root.css": "./css/root.css",
     "./flutter.css": "./css/flutter.css",
     "./brand.css": "./css/brand.css",

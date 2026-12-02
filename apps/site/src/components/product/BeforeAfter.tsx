@@ -19,20 +19,22 @@ function Frame({
   const after = tone === 'after'
   return (
     <div
-      className={`absolute inset-0 flex p-6 sm:p-10 ${after ? 'justify-end bg-accent-2 text-[var(--sticky-fg)]' : 'bg-surface'}`}
+      className={`absolute inset-0 flex p-6 sm:p-10 ${after ? 'justify-end bg-highlight text-highlight-fg' : 'bg-surface'}`}
     >
       {/* Each side keeps to its own half, so both read at the default split. */}
       <div
         className={`flex flex-col ${image ? 'w-full' : 'w-[44%]'} ${after && !image ? 'items-end text-right' : ''}`}
       >
         <p className="font-mono text-[11px] uppercase">{tone}</p>
-        {title && <p className="mt-1 font-display text-2xl leading-tight sm:text-4xl">{title}</p>}
+        {title && (
+          <p className="mt-1 font-display font-bold text-2xl leading-tight sm:text-4xl">{title}</p>
+        )}
         {image ? (
           // eslint-disable-next-line @next/next/no-img-element -- static export, no optimizer
           <img
             src={image}
             alt={title ?? tone}
-            className="mt-5 min-h-0 flex-1 rounded-lg object-contain"
+            className="mt-5 min-h-0 flex-1 rounded-md object-contain"
           />
         ) : (
           <ul className="mt-6 space-y-3">
@@ -58,7 +60,7 @@ export function BeforeAfter({ comparison }: { comparison: Comparison }) {
   const id = useId()
   return (
     <figure>
-      <div className="relative h-[24rem] overflow-hidden rounded-2xl border border-line sm:h-[22rem]">
+      <div className="relative h-[24rem] overflow-hidden rounded-md border border-line sm:h-[22rem]">
         <Frame
           title={comparison.beforeTitle}
           points={comparison.before}

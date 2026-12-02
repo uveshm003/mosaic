@@ -8,7 +8,11 @@ export const dynamic = 'force-static'
 export default function sitemap(): MetadataRoute.Sitemap {
   const urls = ['/']
   if (isEnabled('flutter')) {
-    urls.push('/flutter', ...projectsFor('flutter').map(({ slug }) => `/flutter/${slug}`))
+    urls.push(
+      '/flutter',
+      '/flutter/lab',
+      ...projectsFor('flutter').map(({ slug }) => `/flutter/${slug}`),
+    )
   }
   if (isEnabled('freelance')) {
     urls.push('/freelance', ...projectsFor('freelance').map(({ slug }) => `/freelance/${slug}`))

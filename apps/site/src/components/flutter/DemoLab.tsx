@@ -53,11 +53,7 @@ export function DemoLab({ demos }: { demos: FlutterDemo[] }) {
                 className="absolute inset-0 size-full object-cover object-top opacity-60"
               />
               <div className="absolute inset-0 grid place-items-center bg-bg/55">
-                <button
-                  type="button"
-                  onClick={() => setRunning(demo.slug)}
-                  className="rounded-[3px] bg-accent px-6 py-3 font-medium text-accent-fg transition hover:bg-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                >
+                <button type="button" onClick={() => setRunning(demo.slug)} className="btn">
                   ▶ Run {demo.title}
                 </button>
               </div>

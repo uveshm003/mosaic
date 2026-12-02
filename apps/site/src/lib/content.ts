@@ -475,3 +475,12 @@ export const brandHref =
   process.env.NODE_ENV === 'development' ? 'http://localhost:3002/brand/' : '/brand/'
 export const brandIsLive = () =>
   (getSnapshot()?.collections.posts ?? []).some((p) => p.site === 'brand' && p._status !== 'draft')
+
+/** A rich-text field's paragraphs as plain strings, for the terminals. */
+export function plainParagraphs(value: unknown): string[] {
+  const root = (value as { root?: { children?: { children?: { text?: string }[] }[] } } | null)
+    ?.root
+  return (root?.children ?? [])
+    .map((node) => (node.children ?? []).map((c) => c.text ?? '').join(''))
+    .filter(Boolean)
+}

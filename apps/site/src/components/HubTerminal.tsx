@@ -155,7 +155,7 @@ export function HubTerminal({ data }: { data: HubTerminalData }) {
   }
 
   return (
-    <div className="paper overflow-hidden font-mono text-[13px]">
+    <div className="inverse overflow-hidden font-mono text-[13px]">
       <div className="border-b border-line px-4 py-3 text-xs text-muted">
         <span>~ — zsh</span>
       </div>

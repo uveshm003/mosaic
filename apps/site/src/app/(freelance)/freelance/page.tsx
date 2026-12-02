@@ -81,7 +81,7 @@ function Sheet({
             </p>
             <h2
               id={`${id}-title`}
-              className="mt-2 max-w-3xl text-[clamp(2rem,4.5vw,3.5rem)] leading-[1.02] font-bold tracking-tight"
+              className="mt-2 max-w-3xl font-display text-[clamp(2rem,4.5vw,3.5rem)] leading-[1.02] font-extrabold tracking-[-0.02em]"
             >
               {title}
             </h2>
@@ -97,7 +97,7 @@ function Sheet({
 function Placeholder() {
   return (
     <main className="mx-auto max-w-2xl px-5 py-24">
-      <h1 className="text-4xl font-bold">Freelance</h1>
+      <h1 className="font-display text-4xl font-extrabold">Freelance</h1>
       <p className="mt-4 text-muted">This page is being built.</p>
     </main>
   )
@@ -156,25 +156,20 @@ export default function Freelance() {
 
       <div className="paper">
         <header className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-5 sm:px-8">
-          <span className="font-mono text-sm">
-            {name} <span className="text-muted">/ freelance</span>
-          </span>
+          <span className="font-display font-bold">Freelance</span>
           <nav aria-label="Sections" className="flex items-center gap-5 text-sm">
             <ul className="flex gap-5 max-md:hidden">
               {sections
                 .filter(([id]) => present[id])
                 .map(([id, label]) => (
                   <li key={id}>
-                    <a href={`#${id}`} className="hover:text-accent-2">
+                    <a href={`#${id}`} className="text-muted hover:text-fg">
                       {label}
                     </a>
                   </li>
                 ))}
             </ul>
-            <a
-              href="#contact"
-              className="rounded-xl border-2 border-fg bg-accent px-4 py-2 font-bold text-accent-fg shadow-[3px_3px_0_var(--fg)] transition hover:translate-x-px hover:translate-y-px hover:shadow-[2px_2px_0_var(--fg)]"
-            >
+            <a href="#contact" className="btn min-h-9 px-3.5 text-sm">
               Start a project
             </a>
           </nav>
@@ -185,10 +180,10 @@ export default function Freelance() {
           <p className="font-mono text-xs tracking-widest text-muted uppercase">
             Sheet 01 · The idea
           </p>
-          <h1 className="mt-4 max-w-4xl text-[clamp(2.8rem,7.5vw,6.2rem)] leading-[0.96] font-bold tracking-[-0.04em]">
+          <h1 className="mt-4 max-w-4xl font-display text-[clamp(2.6rem,6.5vw,5.2rem)] leading-[0.96] font-extrabold tracking-[-0.03em]">
             From a sketch on a napkin to an app{' '}
             <span className="relative inline-block">
-              <span className="relative z-10 rounded-2xl bg-accent px-3 text-accent-fg">
+              <span className="relative z-10 rounded-md bg-accent px-3 text-accent-fg">
                 people use.
               </span>
               <svg
@@ -215,7 +210,7 @@ export default function Freelance() {
                   {words.audience.map((a) => (
                     <li
                       key={a}
-                      className="rounded-xl border border-line bg-surface px-3 py-1.5 text-sm"
+                      className="rounded-md border border-line bg-surface px-3 py-1.5 text-sm"
                     >
                       {a}
                     </li>
@@ -223,20 +218,17 @@ export default function Freelance() {
                 </ul>
               )}
               <div className="mt-8 flex flex-wrap gap-3">
-                <a
-                  href="#contact"
-                  className="rounded-xl border-2 border-fg bg-accent px-6 py-3 font-bold text-accent-fg shadow-[4px_4px_0_var(--fg)] transition hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[2px_2px_0_var(--fg)]"
-                >
+                <a href="#contact" className="btn">
                   Start the conversation
                 </a>
                 {present.process && (
-                  <a href="#process" className="rounded-xl border-2 border-fg px-6 py-3 font-bold">
+                  <a href="#process" className="btn-secondary">
                     See how it works
                   </a>
                 )}
               </div>
             </div>
-            <dl className="pinned grid grid-cols-2 gap-px overflow-hidden rounded-2xl border-2 border-fg bg-line">
+            <dl className="pinned grid grid-cols-2 gap-px overflow-hidden rounded-md border-2 border-fg bg-line">
               {[
                 ['Services', String(allServices.length)],
                 ['Steps to launch', String(words.engagement.length)],
@@ -286,7 +278,7 @@ export default function Freelance() {
                       return (
                         <li
                           key={s.id}
-                          className="flex flex-col rounded-2xl border-2 border-fg bg-surface p-5 transition hover:-translate-y-1 hover:shadow-[5px_5px_0_var(--accent)]"
+                          className="flex flex-col rounded-md border-2 border-fg bg-surface p-5 transition hover:-translate-y-1 hover:shadow-[5px_5px_0_var(--accent)]"
                         >
                           <div className="flex items-center justify-between font-mono text-[11px] text-muted">
                             <span>SVC-{String(i + 1).padStart(2, '0')}</span>
@@ -316,11 +308,8 @@ export default function Freelance() {
         <Sheet id="how-i-work" n={next()} label="Principles" title="What working with me is like.">
           <ul className="grid gap-5 md:grid-cols-2">
             {words.principles.map((p, i) => (
-              <li
-                key={p.title}
-                className="flex gap-5 rounded-2xl border border-line bg-surface p-6"
-              >
-                <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-accent-2/15 font-mono font-bold text-accent-2">
+              <li key={p.title} className="flex gap-5 rounded-md border border-line bg-surface p-6">
+                <span className="grid size-12 shrink-0 place-items-center rounded-md bg-accent-2/15 font-mono font-bold text-accent-2">
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <span>
@@ -353,11 +342,11 @@ export default function Freelance() {
               <li key={p.id}>
                 <Link
                   href={`/freelance/${p.slug}`}
-                  className="group flex h-full flex-col rounded-2xl border-2 border-fg bg-surface transition hover:-translate-y-1 hover:shadow-[5px_5px_0_var(--accent-2)]"
+                  className="group flex h-full flex-col rounded-md border-2 border-fg bg-surface transition hover:-translate-y-1 hover:shadow-[5px_5px_0_var(--accent-2)]"
                 >
                   <div
                     aria-hidden
-                    className="paper flex h-32 items-end justify-between rounded-t-[0.9rem] border-b-2 border-fg p-4 font-mono text-[11px] text-muted"
+                    className="paper flex h-32 items-end justify-between rounded-t-[5px] border-b-2 border-fg p-4 font-mono text-[11px] text-muted"
                   >
                     <span>FIG. {i + 1}</span>
                     <span>{p.platforms.join(' / ')}</span>
@@ -381,11 +370,11 @@ export default function Freelance() {
             ))}
           </ul>
           {tools.length > 0 && (
-            <div className="mt-12 rounded-2xl border border-dashed border-line p-5">
+            <div className="mt-12 rounded-md border border-dashed border-line p-5">
               <p className="font-mono text-xs text-muted uppercase">Tools on these projects</p>
               <ul className="mt-3 flex flex-wrap gap-2">
                 {tools.map((t) => (
-                  <li key={t} className="rounded-lg bg-surface px-3 py-1 font-mono text-xs">
+                  <li key={t} className="rounded-md bg-surface px-3 py-1 font-mono text-xs">
                     {t}
                   </li>
                 ))}
@@ -400,7 +389,7 @@ export default function Freelance() {
         <Sheet id="kind-words" n={next()} label="Kind words" title="From people I’ve built with.">
           <ul className="grid gap-5 md:grid-cols-3">
             {quotes.map((t) => (
-              <li key={t.id} className="rounded-2xl bg-fg p-6 text-bg">
+              <li key={t.id} className="rounded-md bg-fg p-6 text-bg">
                 <blockquote className="text-lg">“{t.quote}”</blockquote>
                 <p className="mt-4 font-mono text-xs">
                   — {strip(t.name)}
@@ -419,7 +408,7 @@ export default function Freelance() {
             {words.faq.map((q) => (
               <details
                 key={q.question}
-                className="group rounded-2xl border-2 border-fg bg-surface p-5 open:shadow-[5px_5px_0_var(--accent)]"
+                className="group rounded-md border-2 border-fg bg-surface p-5 open:shadow-[5px_5px_0_var(--accent)]"
               >
                 <summary className="flex cursor-pointer list-none items-start justify-between gap-4 text-lg font-bold">
                   {q.question}
@@ -449,7 +438,7 @@ export default function Freelance() {
             </p>
             <h2
               id="contact-title"
-              className="mt-2 text-[clamp(2rem,4.5vw,3.5rem)] leading-[1.02] font-bold tracking-tight"
+              className="mt-2 font-display text-[clamp(2rem,4.5vw,3.5rem)] leading-[1.02] font-extrabold tracking-[-0.02em]"
             >
               Send me the napkin sketch.
             </h2>
@@ -461,7 +450,7 @@ export default function Freelance() {
                 <li className="font-mono text-xs text-muted uppercase">What happens next</li>
                 {words.engagement.slice(0, 2).map((s, i) => (
                   <li key={s.title} className="flex gap-3">
-                    <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-accent font-mono text-sm font-bold text-accent-fg">
+                    <span className="grid size-7 shrink-0 place-items-center rounded-md bg-accent font-mono text-sm font-bold text-accent-fg">
                       {i + 1}
                     </span>
                     <span>
@@ -484,12 +473,12 @@ export default function Freelance() {
               </p>
             )}
           </div>
-          <div className="pinned rounded-2xl border-2 border-fg bg-surface p-6">
+          <div className="pinned rounded-md border-2 border-fg bg-surface p-6">
             {endpoint && siteKey ? (
               <FreelanceForm
                 endpoint={endpoint}
                 siteKey={siteKey}
-                rounded="rounded-xl"
+                rounded="rounded-md"
                 projectTypes={allServices.map((s) => strip(s.title))}
               />
             ) : (

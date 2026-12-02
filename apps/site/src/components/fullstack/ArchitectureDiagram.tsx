@@ -7,7 +7,7 @@ import { useStack } from './StackContext'
 const kindStyle: Record<NodeKind, string> = {
   client: 'border-accent text-accent',
   service: 'border-fg',
-  data: 'border-[var(--ok)] text-[var(--ok)]',
+  data: 'border-ok text-ok',
   queue: 'border-accent-2 text-accent-2',
   external: 'border-dashed border-muted text-muted',
 }
@@ -90,7 +90,7 @@ export function ArchitectureDiagram({
   }, [hop, trace, positions])
 
   return (
-    <figure className="overflow-hidden rounded-xl border border-line bg-surface">
+    <figure className="overflow-hidden rounded-md border border-line bg-surface">
       <figcaption className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-4 py-2.5">
         <span className="font-mono text-xs">
           <span className="text-muted">architecture/</span>
@@ -177,7 +177,7 @@ export function ArchitectureDiagram({
               return (
                 <li
                   key={n.key}
-                  className={`absolute w-[9.5rem] -translate-x-1/2 -translate-y-1/2 rounded-lg border-2 bg-surface px-3 py-2 transition duration-300 ${kindStyle[n.kind]} ${dim ? 'opacity-30' : ''} ${lit || busy.has(n.key) ? 'shadow-[0_0_0_4px_color-mix(in_oklab,var(--accent-2)_35%,transparent)]' : ''}`}
+                  className={`absolute w-[9.5rem] -translate-x-1/2 -translate-y-1/2 rounded-md border-2 bg-surface px-3 py-2 transition duration-300 ${kindStyle[n.kind]} ${dim ? 'opacity-30' : ''} ${lit || busy.has(n.key) ? 'shadow-[0_0_0_4px_color-mix(in_oklab,var(--accent-2)_35%,transparent)]' : ''}`}
                   style={{ left: `${String(p.x)}%`, top: `${String(p.y)}%` }}
                 >
                   <span className="block font-mono text-[10px] text-muted uppercase">

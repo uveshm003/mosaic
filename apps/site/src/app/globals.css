@@ -2,7 +2,7 @@
 /* Shared components in packages/ui use utilities too. */
 @source '../../../../packages/ui/src';
 
-/* Each direction (and later each profile) sets these on its wrapper; utilities read them. */
+/* packages/tokens/css/base.css sets these on every profile's wrapper; utilities read them. */
 @theme inline {
   --color-bg: var(--bg);
   --color-fg: var(--fg);
@@ -12,21 +12,25 @@
   --color-accent-fg: var(--accent-fg);
   --color-line: var(--line);
   --color-surface: var(--surface);
+  --color-highlight: var(--highlight);
+  --color-highlight-fg: var(--highlight-fg);
+  --color-ok: var(--ok);
   --font-display: var(--font-display-family);
   --font-body: var(--font-body-family);
   --font-mono: var(--font-mono-family);
+  --font-serif: var(--font-serif-family);
 }
 
 :root {
-  --bg: #ffffff;
-  --fg: #111111;
-  --muted: #666666;
-  --accent: #2b5cff;
-  --accent-2: #ff6a3d;
+  --bg: #f6f3ee;
+  --fg: #1d1a16;
+  --muted: #6b6259;
+  --accent: #b4441c;
+  --accent-2: #8a6420;
   --accent-fg: #ffffff;
-  --line: #e5e5e5;
-  --surface: #f6f6f6;
-  color-scheme: light dark;
+  --line: #e2dbd0;
+  --surface: #fffdf9;
+  color-scheme: light;
 }
 
 body {

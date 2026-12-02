@@ -12,7 +12,7 @@ export function JourneyMap({ journey }: { journey: ProductCanvas['journey'] }) {
   if (!step) return null
 
   return (
-    <div className="canvas overflow-hidden rounded-2xl border border-line">
+    <div className="canvas overflow-hidden rounded-md border border-line">
       <ol
         className="relative grid gap-3 p-5 sm:p-8"
         style={{ gridTemplateColumns: `repeat(${String(journey.length)}, minmax(0, 1fr))` }}
@@ -61,7 +61,7 @@ export function JourneyMap({ journey }: { journey: ProductCanvas['journey'] }) {
         {[
           ['They', step.userDoes, 'bg-surface text-fg -rotate-1'],
           ['It hurts', step.pain, 'bg-accent text-accent-fg rotate-1'],
-          ['The fix', step.fix, 'bg-accent-2 text-[var(--sticky-fg)] -rotate-[0.5deg]'],
+          ['The fix', step.fix, 'bg-highlight text-highlight-fg -rotate-[0.5deg]'],
         ].map(([label, text, tone]) =>
           text ? (
             <div

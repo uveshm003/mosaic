@@ -1,10 +1,12 @@
 import { Analytics } from '@mosaic/ui'
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
+import { fontVariables } from '../lib/fonts'
 import { getSnapshot } from '../lib/snapshot'
 import { shareImages } from '../lib/seo'
 import { SITE_NAME, SITE_URL } from '../lib/site'
 import './globals.css'
+import '@mosaic/tokens/base.css'
 
 // Pages set their own tags through pageMetadata (lib/seo.ts); these are the fallbacks.
 export const metadata: Metadata = {
@@ -22,7 +24,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   // Runs the production guard on every build, before any page reads content.
   const snapshot = getSnapshot()
   return (
-    <html lang="en">
+    <html lang="en" className={fontVariables}>
       <body>
         {children}
         <Analytics token={snapshot?.globals.siteSettings.analyticsToken} />

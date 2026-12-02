@@ -78,7 +78,7 @@ export function ContactForm({ endpoint, siteKey }: { endpoint: string; siteKey: 
       <button
         type="submit"
         disabled={status.kind === 'sending'}
-        className="rounded-[3px] bg-accent px-6 py-3 font-medium text-accent-fg transition hover:bg-fg disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        className="btn justify-self-start disabled:opacity-60"
       >
         {status.kind === 'sending' ? 'Sending…' : 'Send message'}
       </button>

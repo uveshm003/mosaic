@@ -17,55 +17,43 @@ const NAME = 'Uvesh Menpur'
 // The "M" from apps/site/src/app/icon.svg (64 × 64 viewBox).
 const MARK = 'M14 46V18h7l11 15 11-15h7v28h-7V30L32 44 21 30v16z'
 
-// Fonts mirror each route group's layout; taglines are the profiles' published taglines.
+// Taglines are the profiles' published taglines. Every profile shares one look (base.css).
 const profiles = [
   {
     key: 'root',
     kicker: 'Portfolio',
-    tagline: 'Apps for phones, desktops, delivery robots and gas-detection instruments.',
-    display: 'Bricolage Grotesque',
-    body: 'Inter',
-    mono: 'JetBrains Mono',
+    tagline: 'Flutter and native Android apps, owned from the first sketch to the release.',
     chips: ['Flutter', 'Product', 'Freelance', 'Full-stack'],
   },
   {
     key: 'flutter',
     kicker: 'Flutter',
     tagline:
-      'Flutter across Android, iOS, Windows and macOS, with native Android and BLE hardware.',
-    display: 'Bricolage Grotesque',
-    body: 'Inter',
-    mono: 'JetBrains Mono',
+      'Flutter across Android, iOS, Windows and macOS, with native Android in Kotlin and Jetpack Compose.',
   },
   {
     key: 'product',
     kicker: 'Product',
     tagline: 'Taking products from proof of concept to release.',
-    display: 'Newsreader',
-    body: 'Figtree',
-    mono: 'IBM Plex Mono',
   },
   {
     key: 'freelance',
     kicker: 'Freelance',
     tagline: 'Mobile apps, web apps and backends, built end to end.',
-    display: 'DM Sans',
-    body: 'DM Sans',
-    mono: 'DM Mono',
   },
   {
     key: 'fullstack',
     kicker: 'Full-stack',
     tagline: 'Backends, APIs and the apps on top of them.',
-    display: 'Geist',
-    body: 'Geist',
-    mono: 'Geist Mono',
   },
 ]
 
-// The light (default) values from packages/tokens/css/<theme>.css.
-function tokens(theme) {
-  const css = readFileSync(join(repo, `packages/tokens/css/${theme}.css`), 'utf8')
+// The shared fonts (apps/site/src/lib/fonts.ts).
+const FONTS = { display: 'Archivo', body: 'IBM Plex Sans', mono: 'IBM Plex Mono' }
+
+// The light (default) values from packages/tokens/css/base.css, which every profile shares.
+function tokens() {
+  const css = readFileSync(join(repo, 'packages/tokens/css/base.css'), 'utf8')
   const pick = (name) => css.match(new RegExp(`--${name}:\\s*([^;]+);`))?.[1].trim()
   return {
     bg: pick('bg'),
@@ -95,31 +83,31 @@ function fontsLink(...families) {
 }
 
 function card(p) {
-  const t = tokens(p.key)
+  const t = tokens()
   const url = p.key === 'root' ? HOST : `${HOST}/${p.key}`
   const tile = isDark(t.bg)
-    ? `background: ${tokens('root').bg}; border: 2px solid ${t.muted}55;`
+    ? `background: ${tokens().bg}; border: 2px solid ${t.muted}55;`
     : `background: ${t.fg};`
   const chips = (p.chips ?? []).map((c) => `<span class="chip">${escape(c)}</span>`).join('')
   return `<!doctype html><html><head><meta charset="utf-8">
-${fontsLink(p.display, p.body, p.mono)}
+${fontsLink(FONTS.display, FONTS.body, FONTS.mono)}
 <style>
   * { margin: 0; box-sizing: border-box; }
   body { width: 1200px; height: 630px; background: ${t.bg}; color: ${t.fg};
-    font-family: '${p.body}', sans-serif; position: relative; overflow: hidden; }
+    font-family: '${FONTS.body}', sans-serif; position: relative; overflow: hidden; }
   .wrap { position: absolute; inset: 72px 80px 88px; display: flex; flex-direction: column; }
   .top { display: flex; align-items: center; gap: 20px; }
   .mark { width: 56px; height: 56px; border-radius: 14px; ${tile} display: grid; place-items: center; }
   .nw { white-space: nowrap; }
-  .url { font-family: '${p.mono}', monospace; font-size: 24px; color: ${t.muted}; }
+  .url { font-family: '${FONTS.mono}', monospace; font-size: 24px; color: ${t.muted}; }
   .main { margin-top: auto; }
-  .kicker { font-family: '${p.mono}', monospace; font-size: 26px; font-weight: 500; letter-spacing: 0.14em;
+  .kicker { font-family: '${FONTS.mono}', monospace; font-size: 26px; font-weight: 500; letter-spacing: 0.14em;
     text-transform: uppercase; color: ${t.accent}; }
-  h1 { font-family: '${p.display}', sans-serif; font-weight: 700; font-size: 104px; line-height: 1;
+  h1 { font-family: '${FONTS.display}', sans-serif; font-weight: 700; font-size: 104px; line-height: 1;
     letter-spacing: -0.02em; margin-top: 18px; }
   p { font-size: 34px; line-height: 1.35; color: ${t.muted}; margin-top: 26px; max-width: 960px; }
   .chips { display: flex; gap: 14px; margin-top: 30px; }
-  .chip { font-family: '${p.mono}', monospace; font-size: 22px; padding: 10px 18px; border-radius: 999px;
+  .chip { font-family: '${FONTS.mono}', monospace; font-size: 22px; padding: 10px 18px; border-radius: 4px;
     border: 2px solid ${t.accent}; color: ${t.fg}; }
   .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 14px; display: flex; }
   .bar i { flex: 3; background: ${t.accent}; } .bar i + i { flex: 1; background: ${t.accent2}; }
@@ -141,7 +129,7 @@ ${fontsLink(p.display, p.body, p.mono)}
 }
 
 function icon(size, fullBleed) {
-  const t = tokens('root')
+  const t = tokens()
   const radius = fullBleed ? 0 : size * 0.22
   return `<!doctype html><html><body style="margin:0;background:transparent">
 <svg style="display:block" width="${size}" height="${size}" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">

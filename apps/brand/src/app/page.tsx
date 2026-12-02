@@ -22,7 +22,7 @@ export default function Home() {
   return (
     <>
       <section className="px-5 pt-[8svh] pb-16 sm:px-10">
-        <h1 className="max-w-[16ch] text-[clamp(3rem,9vw,8.5rem)] leading-[0.92] font-semibold tracking-[-0.045em]">
+        <h1 className="max-w-[16ch] font-display text-[clamp(3rem,9vw,8.5rem)] leading-[0.92] font-extrabold tracking-[-0.04em]">
           Brands are
           <span className="block font-serif font-normal text-accent italic">
             <RotatingWord words={['promises,', 'habits,', 'rituals,', 'arguments,']} />
@@ -72,7 +72,7 @@ export default function Home() {
               <li key={s.slug} className="border-t border-bg/30 pt-5">
                 <Link
                   href={`/series/${s.slug}`}
-                  className="text-3xl font-semibold tracking-tight hover:underline"
+                  className="font-display text-3xl font-bold tracking-tight hover:underline"
                 >
                   {displayTitle(s.name)}
                 </Link>
@@ -102,7 +102,7 @@ export default function Home() {
             </h2>
             <Link
               href={postPath(video)}
-              className="mt-4 block text-2xl font-semibold tracking-tight hover:underline"
+              className="mt-4 block font-display text-2xl font-bold tracking-tight hover:underline"
             >
               {displayTitle(video.title)}
             </Link>
@@ -110,7 +110,7 @@ export default function Home() {
           <YouTubeFacade
             url={video.youtubeUrl}
             title={displayTitle(video.title)}
-            className="rounded-[1.25rem]"
+            className="rounded-md"
           />
         </section>
       )}

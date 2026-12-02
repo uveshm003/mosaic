@@ -1,44 +1,5 @@
-/* Root experience: the playful developer layout from the 2026-10-31 design interview, restyled
-   2026-12-01 away from the template look: one warm, solid palette, no glows, flat cards. */
-.theme-root {
-  /* Brick: warm near-black, lime-washed white, brick vermilion and brass. */
-  --bg: #17120f;
-  --fg: #f2ebe1;
-  --muted: #a89b8d;
-  --accent: #e8643c;
-  --accent-2: #d6b06a;
-  --accent-fg: #17120f;
-  --line: #362c25;
-  --surface: #201a15;
-  color-scheme: dark;
-}
-
-/* Wide, heavy headlines in Archivo's expanded width. */
-.theme-root .font-display {
-  font-stretch: 112%;
-}
-
-.theme-root .card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 0.375rem;
-}
-
-/* A light panel set into the dark page (the terminal): the same tokens, inverted. */
-.theme-root .paper {
-  --bg: #efe6d8;
-  --fg: #1c1612;
-  --muted: #6e6153;
-  --accent: #b3401b;
-  --accent-2: #7d5b1d;
-  --accent-fg: #efe6d8;
-  --line: #d6cab8;
-  --surface: #e6dccb;
-  background: var(--bg);
-  color: var(--fg);
-  border-radius: 0.375rem;
-}
-
+/* Root experience: its own motion (the name rising in, the reveal, the wiggle and the
+   terminal caret). Colour, type and components come from base.css. */
 /* Letters of the name rise in one after another. */
 .theme-root .rise span span {
   display: inline-block;
