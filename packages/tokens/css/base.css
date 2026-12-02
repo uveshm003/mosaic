@@ -7,25 +7,25 @@
 .theme-freelance,
 .theme-fullstack,
 .theme-brand {
-  /* Paper and Brick: warm paper, ink, one brick accent, brass for secondary marks. */
-  --bg: #f6f3ee;
-  --fg: #1d1a16;
-  --muted: #6b6259;
-  --line: #e2dbd0;
-  --surface: #fffdf9;
-  --accent: #b4441c;
+  /* Paper and Navy: warm paper, ink, one navy accent, brass for secondary marks. */
+  --bg: #f5f4f0;
+  --fg: #151922;
+  --muted: #5d6472;
+  --line: #e0dfd9;
+  --surface: #ffffff;
+  --accent: #24408e;
   --accent-fg: #ffffff;
   --accent-2: #8a6420;
   /* A soft fill for highlights, sticky notes and the "after" side of a comparison. */
-  --highlight: #f3e2c4;
+  --highlight: #f1e4c6;
   --highlight-fg: #2a2218;
   --ok: #2f7a4f;
   /* The inverse panel (terminals): ink on paper pages, paper on ink pages. */
-  --inverse-bg: #1d1a16;
-  --inverse-fg: #efe9df;
-  --inverse-muted: #a89c8e;
-  --inverse-line: #3a332c;
-  --inverse-accent: #ec7a52;
+  --inverse-bg: #151922;
+  --inverse-fg: #eceef2;
+  --inverse-muted: #9aa1ae;
+  --inverse-line: #2a303b;
+  --inverse-accent: #93abf2;
   --inverse-accent-2: #d8b36a;
   color-scheme: light;
 }
@@ -37,22 +37,22 @@
   .theme-freelance,
   .theme-fullstack,
   .theme-brand {
-    --bg: #171411;
-    --fg: #f1ebe2;
-    --muted: #a89c8e;
-    --line: #36302a;
-    --surface: #201c18;
-    --accent: #ec7a52;
-    --accent-fg: #171411;
+    --bg: #12151b;
+    --fg: #eceef2;
+    --muted: #9aa1ae;
+    --line: #2a303b;
+    --surface: #1a1e26;
+    --accent: #93abf2;
+    --accent-fg: #12151b;
     --accent-2: #d8b36a;
-    --highlight: #4a3b22;
+    --highlight: #463b25;
     --highlight-fg: #f6ead2;
     --ok: #6cc596;
-    --inverse-bg: #efe9df;
-    --inverse-fg: #1d1a16;
-    --inverse-muted: #6b6259;
-    --inverse-line: #d8cfc2;
-    --inverse-accent: #b4441c;
+    --inverse-bg: #eceef2;
+    --inverse-fg: #151922;
+    --inverse-muted: #5d6472;
+    --inverse-line: #d5d8df;
+    --inverse-accent: #24408e;
     --inverse-accent-2: #8a6420;
     color-scheme: dark;
   }

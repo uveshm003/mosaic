@@ -145,4 +145,4 @@ Answers from each checkpoint in `docs/SPEC.md`, recorded before work continues. 
 - A shared bar on every portfolio page: the name back to the hub, and every live portfolio with the current one marked.
 - Important first. Hub: the portfolios sit right under the name; the terminal moved below About. Flutter: a top bar with GitHub (its primary action), then the work as a visible grid, experience, skills and contact; the terminal, playground and demo lab moved to `/flutter/lab`. Product: the work list comes before the canvases. Full-stack: projects and the stack explorer come before the architecture diagram.
 - Kept: each portfolio's layout and signature interaction (hub terminal, Flutter demos, Product memo and canvases, Freelance blueprint and timeline, Full-stack app shell, request tracer and command palette, Brand poster wall).
-- Two palettes were built on production content: Paper and Brick, and Paper and Navy.
+- Two palettes were built on production content. Uvesh picked Paper and Navy (warm paper, ink, a navy accent, brass for secondary marks) over Paper and Brick.

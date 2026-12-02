@@ -1,11 +1,20 @@
 import type { ProfileKey } from '@mosaic/content'
 import Link from 'next/link'
-import { brandHref, brandIsLive, enabledProfiles, person, profileHref } from '../lib/content'
+import {
+  brandHref,
+  brandIsLive,
+  enabledProfiles,
+  isEnabled,
+  person,
+  profileHref,
+} from '../lib/content'
 
 // The one bar every portfolio shares (2026-12-03): the name back to the hub, and every live
 // portfolio with the current one marked. Each portfolio's own section links sit below it.
 // No prefetch, for the same reason as CrossLinks: each profile is its own bundle.
 export function SiteBar({ current }: { current: ProfileKey }) {
+  // A disabled profile (and every profile in a build without content) shows a placeholder.
+  if (!isEnabled(current)) return null
   const name = (person().name ?? '').trim()
   const links: { key: string; href: string; label: string; external?: boolean }[] = [
     ...enabledProfiles().map(({ key, label }) => ({ key, href: profileHref[key], label })),
