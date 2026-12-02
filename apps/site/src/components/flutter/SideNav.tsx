@@ -44,7 +44,7 @@ export function SideNav({ sections }: { sections: { id: string; label: string }[
 
   return (
     <nav aria-label="Sections" className="hidden lg:block">
-      <ul className="space-y-3">
+      <ul>
         {sections.map(({ id, label }) => {
           const on = id === active
           return (
@@ -52,12 +52,9 @@ export function SideNav({ sections }: { sections: { id: string; label: string }[
               <a
                 href={`#${id}`}
                 aria-current={on ? 'location' : undefined}
-                className="group flex items-center gap-4 py-1 font-mono text-xs tracking-widest uppercase focus-visible:outline-2 focus-visible:outline-accent"
+                className={`block border-l-2 py-1.5 pl-4 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-accent ${on ? 'border-accent font-medium text-fg' : 'border-line text-muted hover:text-fg'}`}
               >
-                <span
-                  className={`h-px transition-all duration-300 ${on ? 'w-16 bg-accent' : 'w-8 bg-muted group-hover:w-16 group-hover:bg-fg'}`}
-                />
-                <span className={on ? 'text-fg' : 'text-muted group-hover:text-fg'}>{label}</span>
+                {label}
               </a>
             </li>
           )

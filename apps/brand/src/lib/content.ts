@@ -18,10 +18,10 @@ export function brandName(): string {
 
 export const typeLabel: Record<BrandPostType, string> = {
   essay: 'Essays',
-  'brand-breakdown': 'Breakdowns',
-  'campaign-concept': 'Concepts',
+  'brand-breakdown': 'Brand analyses',
+  'campaign-concept': 'Campaign concepts',
   'book-notes': 'Book notes',
-  'research-note': 'Research',
+  'research-note': 'Research notes',
   video: 'Videos',
   teardown: 'Teardowns',
   'improvement-proposal': 'Proposals',
@@ -31,8 +31,8 @@ export const typeLabel: Record<BrandPostType, string> = {
 /** One of a type, for a post's own page. */
 export const typeSingular: Record<BrandPostType, string> = {
   essay: 'Essay',
-  'brand-breakdown': 'Breakdown',
-  'campaign-concept': 'Concept',
+  'brand-breakdown': 'Brand analysis',
+  'campaign-concept': 'Campaign concept',
   'book-notes': 'Book notes',
   'research-note': 'Research note',
   video: 'Video',

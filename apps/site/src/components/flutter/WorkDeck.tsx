@@ -47,7 +47,7 @@ export function WorkDeck({ children, label }: { children: ReactNode; label: stri
       >
         {children}
       </div>
-      <div className="mt-3 flex items-center justify-between font-mono text-xs text-muted">
+      <div className="mt-3 flex items-center justify-between text-sm text-muted">
         <span aria-hidden>← drag →</span>
         <span className="flex gap-2">
           {([-1, 1] as const).map((dir) => (
@@ -56,7 +56,7 @@ export function WorkDeck({ children, label }: { children: ReactNode; label: stri
               type="button"
               onClick={() => scrollBy(dir)}
               aria-label={dir < 0 ? 'Previous projects' : 'Next projects'}
-              className="grid size-9 place-items-center rounded-full border border-line transition hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-accent"
+              className="grid size-9 place-items-center rounded-[3px] border border-line transition hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-accent"
             >
               {dir < 0 ? '←' : '→'}
             </button>

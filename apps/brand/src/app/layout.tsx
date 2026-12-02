@@ -50,7 +50,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             {name}
           </Link>
           {types.length > 0 && (
-            <nav aria-label="Kinds of post">
+            <nav aria-label="Formats">
               <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold">
                 {types.map((t) => (
                   <li key={t}>

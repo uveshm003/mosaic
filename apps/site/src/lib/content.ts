@@ -326,9 +326,6 @@ export function latestPosts(count = 3): Post[] {
     .slice(0, count)
 }
 
-/** A stable hue per project, used by the drawn device mockups until real screenshots exist. */
-export const projectHue = (id: number) => (id * 47 + 160) % 360
-
 export function services(): Service[] {
   return [...snapshot().collections.services]
     .filter((s) => s._status !== 'draft')

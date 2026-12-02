@@ -74,7 +74,7 @@ test('brand: the poster wall filters, posts are labelled, and RSS is valid', asy
   await page.goto('/brand/')
   const posters = page.locator('#wall li')
   const all = await posters.count()
-  await page.getByRole('button', { name: 'Concepts', exact: true }).click()
+  await page.getByRole('button', { name: 'Campaign concepts', exact: true }).click()
   await expect.poll(() => posters.count()).toBeLessThan(all)
   await posters.first().locator('a').click()
   await expect(page).toHaveURL(/\/brand\/concepts\//)

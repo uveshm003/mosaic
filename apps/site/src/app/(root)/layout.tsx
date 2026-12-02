@@ -1,11 +1,24 @@
 import '@mosaic/tokens/root.css'
 import { themeClass } from '@mosaic/tokens'
-import { Bricolage_Grotesque, Inter, JetBrains_Mono } from 'next/font/google'
+import { Archivo, IBM_Plex_Mono, IBM_Plex_Sans } from 'next/font/google'
 import type { ReactNode } from 'react'
 
-const display = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-display-family' })
-const body = Inter({ subsets: ['latin'], variable: '--font-body-family' })
-const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono-family' })
+// Archivo's width axis gives the wide headlines; Plex keeps body and code in one family.
+const display = Archivo({
+  subsets: ['latin'],
+  axes: ['wdth'],
+  variable: '--font-display-family',
+})
+const body = IBM_Plex_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  variable: '--font-body-family',
+})
+const mono = IBM_Plex_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  variable: '--font-mono-family',
+})
 
 // Root experience: playful and interactive, developer-portfolio layout (design interview, 2026-10-31).
 export default function RootExperienceLayout({ children }: { children: ReactNode }) {

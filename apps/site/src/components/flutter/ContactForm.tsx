@@ -19,7 +19,7 @@ export function ContactForm({ endpoint, siteKey }: { endpoint: string; siteKey: 
   }
 
   const field =
-    'w-full rounded-xl border border-line bg-surface px-4 py-3 outline-none transition placeholder:text-muted/70 focus:border-accent'
+    'w-full rounded-[3px] border border-line bg-surface px-4 py-3 outline-none transition placeholder:text-muted/70 focus:border-accent'
   return (
     <form
       onSubmit={(event) => {
@@ -78,7 +78,7 @@ export function ContactForm({ endpoint, siteKey }: { endpoint: string; siteKey: 
       <button
         type="submit"
         disabled={status.kind === 'sending'}
-        className="rounded-full bg-accent px-6 py-3 font-medium text-accent-fg transition hover:brightness-110 disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        className="rounded-[3px] bg-accent px-6 py-3 font-medium text-accent-fg transition hover:bg-fg disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       >
         {status.kind === 'sending' ? 'Sending…' : 'Send message'}
       </button>

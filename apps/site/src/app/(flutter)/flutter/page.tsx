@@ -4,7 +4,6 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { RichText } from '@mosaic/ui'
 import { ContactForm } from '../../../components/flutter/ContactForm'
-import { CursorGlow } from '../../../components/CursorGlow'
 import { DeviceMock } from '../../../components/flutter/DeviceMock'
 import { ExperienceTabs } from '../../../components/flutter/ExperienceTabs'
 import { DemoLab } from '../../../components/flutter/DemoLab'
@@ -25,7 +24,6 @@ import {
   platformLabel,
   projectsFor,
   profile,
-  projectHue,
   skillsByCategory,
 } from '../../../lib/content'
 import { SITE_URL } from '../../../lib/site'
@@ -52,17 +50,13 @@ const sections = [
   { id: 'contact', label: 'Contact' },
 ]
 
-function SectionTitle({ id, index, children }: { id: string; index: number; children: string }) {
+function SectionTitle({ id, children }: { id: string; children: string }) {
   return (
     <h2
       id={`${id}-title`}
-      className="mb-8 flex items-center gap-4 font-display text-2xl font-semibold sm:text-3xl"
+      className="mb-8 border-t border-line pt-6 font-display text-3xl font-extrabold tracking-[-0.02em] sm:text-4xl"
     >
-      <span className="font-mono text-sm font-normal text-accent">
-        {String(index).padStart(2, '0')}.
-      </span>
       {children}
-      <span aria-hidden className="h-px flex-1 bg-line" />
     </h2>
   )
 }
@@ -108,13 +102,11 @@ export default function FlutterHome() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <div aria-hidden className="glow pointer-events-none fixed inset-0" />
-      <CursorGlow />
       <div className="relative z-10 mx-auto max-w-7xl px-6 lg:flex lg:gap-16 lg:px-12">
         <header className="pt-16 lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-[42%] lg:flex-col lg:justify-between lg:py-20">
           <div>
             <h1
-              className="rise font-display text-[clamp(2.8rem,6vw,4.6rem)] leading-[0.95] font-bold tracking-[-0.035em]"
+              className="rise font-display text-[clamp(2.8rem,6vw,4.6rem)] leading-[0.92] font-extrabold tracking-[-0.03em]"
               aria-label={name}
             >
               {name.split(' ').map((word, w, words) => {
@@ -132,14 +124,10 @@ export default function FlutterHome() {
                 )
               })}
             </h1>
-            <p className="mt-4 font-display text-xl text-fg/90">{headline}</p>
+            <p className="mt-5 text-xl text-fg">{headline}</p>
             <p className="mt-3 max-w-sm text-muted">{profile('flutter').tagline}</p>
             {availability && (
-              <p className="mt-6 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 font-mono text-xs">
-                <span className="relative flex size-2">
-                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-60 motion-reduce:animate-none" />
-                  <span className="relative inline-flex size-2 rounded-full bg-accent" />
-                </span>
+              <p className="mt-6 max-w-sm border-l-2 border-accent pl-3 text-sm text-fg/85">
                 {availability}
               </p>
             )}
@@ -147,7 +135,7 @@ export default function FlutterHome() {
               <SideNav sections={sections.filter((s) => s.id !== 'writing' || posts.length > 0)} />
             </div>
           </div>
-          <ul className="mt-8 flex flex-wrap gap-x-5 font-mono text-xs text-muted lg:mt-0">
+          <ul className="mt-8 flex flex-wrap gap-x-5 text-sm text-muted lg:mt-0">
             {links.map((link) => (
               <li key={link.url}>
                 <a
@@ -178,23 +166,16 @@ export default function FlutterHome() {
           </section>
 
           <section id="about" aria-labelledby="about-title" className="reveal scroll-mt-20">
-            <SectionTitle id="about" index={1}>
-              About
-            </SectionTitle>
+            <SectionTitle id="about">About</SectionTitle>
             <div className="space-y-4 text-[1.05rem] leading-relaxed text-fg/80">
               <RichText value={me.about} />
             </div>
             {current && (
-              <div className="card mt-8 flex items-center gap-4 p-5">
-                <span
-                  className="grid size-11 shrink-0 place-items-center rounded-xl bg-accent/15 text-xl"
-                  aria-hidden
-                >
-                  ⚒
-                </span>
+              <div className="card relative mt-8 overflow-hidden p-5 pl-6">
+                <span aria-hidden className="absolute inset-y-0 left-0 w-1 bg-accent" />
                 <div>
-                  <p className="font-mono text-xs text-accent">currently building</p>
-                  <p className="font-medium">{current.title}</p>
+                  <p className="text-xs tracking-wide text-muted uppercase">Currently building</p>
+                  <p className="mt-1 font-display text-lg font-bold">{current.title}</p>
                   {current.summary && <p className="text-sm text-muted">{current.summary}</p>}
                 </div>
               </div>
@@ -202,32 +183,30 @@ export default function FlutterHome() {
           </section>
 
           <section id="work" aria-labelledby="work-title" className="reveal scroll-mt-20">
-            <SectionTitle id="work" index={2}>
-              Featured work
-            </SectionTitle>
+            <SectionTitle id="work">Featured work</SectionTitle>
             <WorkDeck label="Featured projects">
-              {work.map((project) => {
+              {work.map((project, index) => {
                 const href: string | null = caseStudyHref(project)
                 const phone = project.platforms.some((p) => p === 'android' || p === 'ios')
                 const inner = (
                   <>
-                    <div className="grid h-60 place-items-center overflow-hidden rounded-xl bg-[radial-gradient(circle_at_50%_120%,color-mix(in_oklab,var(--accent)_18%,transparent),transparent_70%)] p-5 transition-transform duration-500 group-hover:scale-[1.03]">
+                    <div className="grid h-60 place-items-center overflow-hidden rounded-[3px] bg-bg p-5">
                       <DeviceMock
                         kind={phone ? 'phone' : 'desktop'}
-                        hue={projectHue(project.id)}
+                        tone={index % 2 === 0 ? 'accent' : 'accent-2'}
                         label={project.title}
                       />
                     </div>
-                    <div className="mt-5 flex items-center justify-between gap-3 font-mono text-[11px] text-muted">
+                    <div className="mt-5 flex items-center justify-between gap-3 text-xs text-muted">
                       <span>{project.start ? formatMonth(project.start) : ''}</span>
-                      <span className="rounded-full border border-accent/40 px-2 py-0.5 text-accent">
+                      <span className="tracking-wide uppercase">
                         {demoStatusLabel[project.demoStatus]}
                       </span>
                     </div>
-                    <h3 className="mt-2 font-display text-xl leading-tight font-semibold">
+                    <h3 className="mt-2 font-display text-xl leading-tight font-bold">
                       {project.title}
                       {href && (
-                        <span className="ml-1 inline-block transition-transform group-hover:translate-x-1">
+                        <span className="ml-1 inline-block text-accent transition-transform group-hover:translate-x-1">
                           →
                         </span>
                       )}
@@ -235,20 +214,13 @@ export default function FlutterHome() {
                     {project.summary && (
                       <p className="mt-2 text-sm leading-relaxed text-muted">{project.summary}</p>
                     )}
-                    <ul className="mt-4 flex flex-wrap gap-1.5">
-                      {project.platforms.map((p) => (
-                        <li
-                          key={p}
-                          className="rounded-md bg-surface px-2 py-0.5 font-mono text-[10px] text-fg/70"
-                        >
-                          {platformLabel[p]}
-                        </li>
-                      ))}
-                    </ul>
+                    <p className="mt-4 text-xs text-muted">
+                      {project.platforms.map((p) => platformLabel[p]).join(' · ')}
+                    </p>
                   </>
                 )
                 const cls =
-                  'group card block w-[19rem] shrink-0 snap-start p-4 transition hover:-translate-y-1 hover:border-accent/50 sm:w-[22rem]'
+                  'group card block w-[19rem] shrink-0 snap-start p-4 transition hover:border-accent sm:w-[22rem]'
                 return href ? (
                   <Link
                     key={project.id}
@@ -272,9 +244,7 @@ export default function FlutterHome() {
             aria-labelledby="experience-title"
             className="reveal scroll-mt-20"
           >
-            <SectionTitle id="experience" index={3}>
-              Experience
-            </SectionTitle>
+            <SectionTitle id="experience">Experience</SectionTitle>
             <ExperienceTabs
               items={roles.map((role) => ({
                 id: String(role.id),
@@ -289,9 +259,7 @@ export default function FlutterHome() {
           </section>
 
           <section id="skills" aria-labelledby="skills-title" className="reveal scroll-mt-20">
-            <SectionTitle id="skills" index={4}>
-              Skills &amp; stack
-            </SectionTitle>
+            <SectionTitle id="skills">Skills &amp; stack</SectionTitle>
             <SkillBoard groups={skills} />
           </section>
 
@@ -300,9 +268,7 @@ export default function FlutterHome() {
             aria-labelledby="playground-title"
             className="reveal scroll-mt-20"
           >
-            <SectionTitle id="playground" index={5}>
-              Playground
-            </SectionTitle>
+            <SectionTitle id="playground">Playground</SectionTitle>
             <p className="mb-6 max-w-xl text-muted">
               Flutter’s starter app, rebuilt in the browser. Tap the button, change the seed colour,
               and watch the Flutter code update.
@@ -311,9 +277,7 @@ export default function FlutterHome() {
           </section>
 
           <section id="demos" aria-labelledby="demos-title" className="reveal scroll-mt-20">
-            <SectionTitle id="demos" index={6}>
-              Demo lab
-            </SectionTitle>
+            <SectionTitle id="demos">Demo lab</SectionTitle>
             <p className="mb-6 max-w-xl text-muted">
               Real Flutter apps compiled for the web, running right here. Each one loads only when
               you press Run.
@@ -323,9 +287,7 @@ export default function FlutterHome() {
 
           {posts.length > 0 && (
             <section id="writing" aria-labelledby="writing-title" className="reveal scroll-mt-20">
-              <SectionTitle id="writing" index={7}>
-                Writing
-              </SectionTitle>
+              <SectionTitle id="writing">Writing</SectionTitle>
               <ul className="divide-y divide-line">
                 {posts.map((post) => (
                   <li
@@ -335,7 +297,7 @@ export default function FlutterHome() {
                     <span className="font-medium transition group-hover:text-accent">
                       {post.title}
                     </span>
-                    <span className="font-mono text-xs text-muted">
+                    <span className="text-sm text-muted">
                       {formatMonth(post.publishedAt ?? null)}
                     </span>
                   </li>
@@ -345,9 +307,7 @@ export default function FlutterHome() {
           )}
 
           <section id="contact" aria-labelledby="contact-title" className="reveal scroll-mt-20">
-            <SectionTitle id="contact" index={8}>
-              Contact
-            </SectionTitle>
+            <SectionTitle id="contact">Contact</SectionTitle>
             <p className="mb-8 max-w-xl text-lg text-fg/85">
               Have a project, a role or a question? Send a message and I’ll get back to you by
               email.

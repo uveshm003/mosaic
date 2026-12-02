@@ -1,34 +1,42 @@
-/* Root experience: playful, dark, developer-portfolio layout (design interview, 2026-10-31). */
+/* Root experience: the playful developer layout from the 2026-10-31 design interview, restyled
+   2026-12-01 away from the template look: one warm, solid palette, no glows, flat cards. */
 .theme-root {
-  --bg: #0a0c12;
-  --fg: #e8eaf0;
-  --muted: #8b93a4;
-  --accent: #5eead4;
-  --accent-2: #ff8a65;
-  --accent-fg: #0a0c12;
-  --line: rgb(255 255 255 / 0.08);
-  --surface: rgb(255 255 255 / 0.035);
+  /* Brick: warm near-black, lime-washed white, brick vermilion and brass. */
+  --bg: #17120f;
+  --fg: #f2ebe1;
+  --muted: #a89b8d;
+  --accent: #e8643c;
+  --accent-2: #d6b06a;
+  --accent-fg: #17120f;
+  --line: #362c25;
+  --surface: #201a15;
   color-scheme: dark;
 }
 
-.theme-root .glow {
-  background:
-    radial-gradient(
-      60% 40% at 15% 0%,
-      color-mix(in oklab, var(--accent) 14%, transparent),
-      transparent 70%
-    ),
-    radial-gradient(
-      50% 35% at 100% 30%,
-      color-mix(in oklab, var(--accent-2) 10%, transparent),
-      transparent 70%
-    );
+/* Wide, heavy headlines in Archivo's expanded width. */
+.theme-root .font-display {
+  font-stretch: 112%;
 }
 
 .theme-root .card {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 1.25rem;
+  border-radius: 0.375rem;
+}
+
+/* A light panel set into the dark page (the terminal): the same tokens, inverted. */
+.theme-root .paper {
+  --bg: #efe6d8;
+  --fg: #1c1612;
+  --muted: #6e6153;
+  --accent: #b3401b;
+  --accent-2: #7d5b1d;
+  --accent-fg: #efe6d8;
+  --line: #d6cab8;
+  --surface: #e6dccb;
+  background: var(--bg);
+  color: var(--fg);
+  border-radius: 0.375rem;
 }
 
 /* Letters of the name rise in one after another. */

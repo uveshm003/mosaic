@@ -31,13 +31,13 @@ export default function Home() {
         </h1>
         <div className="mt-10 grid gap-6 border-t-2 border-fg pt-6 sm:grid-cols-3">
           <p className="text-lg sm:col-span-2 sm:max-w-xl">
-            Notes on positioning, naming and advertising. Breakdowns of brands that get it right,
-            concepts nobody commissioned, and the books behind the thinking.
+            Notes on positioning, naming and advertising: analyses of brands that get it right,
+            speculative campaign concepts, and the books behind the thinking.
           </p>
           <dl className="grid grid-cols-3 gap-4 text-sm">
             {[
               ['Posts', posts.length],
-              ['Kinds', types.length],
+              ['Formats', types.length],
               ['Series', series.length],
             ]
               .filter(([, value]) => value !== 0)

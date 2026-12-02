@@ -49,9 +49,9 @@ export function ExperienceTabs({ items }: { items: ExperienceItem[] }) {
             tabIndex={i === active ? 0 : -1}
             onClick={() => setActive(i)}
             onKeyDown={onKeyDown}
-            className={`shrink-0 border-b-2 px-4 py-3 text-left font-mono text-xs whitespace-nowrap transition sm:border-b-0 sm:border-l-2 ${
+            className={`shrink-0 border-b-2 px-4 py-3 text-left text-sm whitespace-nowrap transition sm:border-b-0 sm:border-l-2 ${
               i === active
-                ? 'border-accent bg-surface text-accent'
+                ? 'border-accent bg-surface font-medium text-fg'
                 : 'border-line text-muted hover:bg-surface hover:text-fg'
             } focus-visible:outline-2 focus-visible:outline-accent`}
           >
@@ -65,20 +65,18 @@ export function ExperienceTabs({ items }: { items: ExperienceItem[] }) {
         aria-labelledby={`tab-${item.id}`}
         className="min-h-56 flex-1"
       >
-        <h3 className="font-display text-xl font-semibold">
-          {item.title} <span className="text-accent">@ {item.employer}</span>
+        <h3 className="font-display text-xl font-bold">
+          {item.title}, <span className="text-fg/85">{item.employer}</span>
         </h3>
         {item.employerDetail && <p className="text-sm text-muted">{item.employerDetail}</p>}
-        <p className="mt-1 font-mono text-xs text-muted">
+        <p className="mt-1 text-sm text-muted">
           {item.period}
           {item.location ? ` · ${item.location}` : ''}
         </p>
         <ul className="mt-4 space-y-2.5">
           {item.highlights.map((text) => (
             <li key={text} className="flex gap-3 text-fg/85">
-              <span className="mt-1 text-accent" aria-hidden>
-                ▹
-              </span>
+              <span className="mt-[0.7em] h-px w-3 shrink-0 bg-accent" aria-hidden />
               {text}
             </li>
           ))}

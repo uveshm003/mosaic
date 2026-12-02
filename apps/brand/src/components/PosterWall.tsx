@@ -47,7 +47,7 @@ export function PosterWall({
     <>
       {types.length > 1 && (
         <div className="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filter by kind">
-          {[{ key: null, label: 'Everything' }, ...types].map((t) => (
+          {[{ key: null, label: 'All' }, ...types].map((t) => (
             <button
               key={t.key ?? 'all'}
               type="button"
