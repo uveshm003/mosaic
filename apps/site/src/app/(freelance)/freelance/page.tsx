@@ -309,7 +309,7 @@ export default function Freelance() {
           <ul className="grid gap-5 md:grid-cols-2">
             {words.principles.map((p, i) => (
               <li key={p.title} className="flex gap-5 rounded-md border border-line bg-surface p-6">
-                <span className="grid size-12 shrink-0 place-items-center rounded-md bg-accent-2/15 font-mono font-bold text-accent-2">
+                <span className="grid size-12 shrink-0 place-items-center rounded-md bg-highlight font-mono font-bold text-highlight-fg">
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <span>

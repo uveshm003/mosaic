@@ -144,12 +144,18 @@ export default function FlutterHome() {
                 <div className="py-3 last:pb-0">
                   <dt className="eyebrow">Currently building</dt>
                   <dd className="mt-1">
-                    <Link
-                      href={`/flutter/${current.slug}`}
-                      className="font-medium underline decoration-line decoration-2 underline-offset-4 hover:decoration-accent"
-                    >
-                      {current.title}
-                    </Link>
+                    {/* The current project can belong to another profile; link only to a
+                        Flutter case study that exists. */}
+                    {work.some((w) => w.slug === current.slug) ? (
+                      <Link
+                        href={`/flutter/${current.slug}`}
+                        className="font-medium underline decoration-line decoration-2 underline-offset-4 hover:decoration-accent"
+                      >
+                        {current.title}
+                      </Link>
+                    ) : (
+                      <span className="font-medium">{current.title}</span>
+                    )}
                   </dd>
                 </div>
               )}
