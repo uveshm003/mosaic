@@ -47,13 +47,13 @@ export function PosterWall({
     <>
       {types.length > 1 && (
         <div className="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filter by kind">
-          {[{ key: null, label: 'Everything' }, ...types].map((t) => (
+          {[{ key: null, label: 'All' }, ...types].map((t) => (
             <button
               key={t.key ?? 'all'}
               type="button"
               aria-pressed={filter === t.key}
               onClick={() => setFilter(t.key)}
-              className={`rounded-full border-2 border-fg px-4 py-1.5 text-sm font-semibold transition ${filter === t.key ? 'bg-fg text-bg' : 'hover:bg-fg/10'}`}
+              className={`rounded-[0.25rem] border border-fg px-3.5 py-1.5 text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${filter === t.key ? 'bg-fg text-bg' : 'hover:bg-fg/10'}`}
             >
               {t.label}
             </button>
@@ -67,7 +67,7 @@ export function PosterWall({
               href={p.href}
               onPointerMove={tilt}
               onPointerLeave={untilt}
-              className="relative flex h-full flex-col justify-between overflow-hidden rounded-[1.25rem] p-6 transition-transform duration-300 ease-out will-change-transform focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-fg"
+              className="relative flex h-full flex-col justify-between overflow-hidden rounded-[0.375rem] p-6 transition-transform duration-300 ease-out will-change-transform focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-fg"
               style={{ background: p.bg, color: p.fg }}
             >
               <span className="flex items-start justify-between gap-3 text-xs font-semibold tracking-wide uppercase">

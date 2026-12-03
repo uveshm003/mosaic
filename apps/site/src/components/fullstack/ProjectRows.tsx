@@ -59,10 +59,8 @@ export function ProjectRows({ rows }: { rows: ProjectRow[] }) {
                   </span>
                 </td>
                 <td className="py-3">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-line px-2 py-0.5 font-mono text-[11px] whitespace-nowrap">
-                    <span
-                      className={`size-1.5 rounded-full ${r.live ? 'bg-[var(--ok)]' : 'bg-muted'}`}
-                    />
+                  <span className="inline-flex items-center gap-1.5 rounded-sm border border-line px-2 py-0.5 font-mono text-[11px] whitespace-nowrap">
+                    <span className={`size-1.5 rounded-full ${r.live ? 'bg-ok' : 'bg-muted'}`} />
                     {r.status}
                   </span>
                 </td>

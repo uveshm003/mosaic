@@ -1,32 +1,4 @@
-/* Product: memo paper with a canvas underneath. Marker coral for what matters, sticky-note
-   yellow for the canvas. */
-.theme-product {
-  --bg: #fbfaf6;
-  --fg: #1a1916;
-  --muted: #6c675e;
-  --accent: #c63b1f;
-  --accent-2: #ffd94a;
-  --accent-fg: #ffffff;
-  --sticky-fg: #2a2414;
-  --line: #1a19161a;
-  --surface: #ffffff;
-  color-scheme: light;
-}
-
-@media (prefers-color-scheme: dark) {
-  .theme-product {
-    --bg: #141311;
-    --fg: #eeeae1;
-    --muted: #a39d91;
-    --accent: #ff7556;
-    --accent-2: #e9c53d;
-    --accent-fg: #141311;
-    --sticky-fg: #241f10;
-    --line: #eeeae11c;
-    --surface: #1d1c19;
-    color-scheme: dark;
-  }
-}
+/* Product: memo pages with a canvas underneath. Colour and type come from base.css. */
 
 /* The canvas: a quiet dot grid, like a whiteboard. */
 .theme-product .canvas {
@@ -40,8 +12,5 @@
 
 /* A marker highlight behind words. */
 .theme-product .marker {
-  background: linear-gradient(
-    transparent 58%,
-    color-mix(in oklab, var(--accent-2) 75%, transparent) 58%
-  );
+  background: linear-gradient(transparent 58%, var(--highlight) 58%);
 }

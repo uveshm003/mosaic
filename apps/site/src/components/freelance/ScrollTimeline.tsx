@@ -61,7 +61,7 @@ export function ScrollTimeline({ steps }: { steps: EngagementStep[] }) {
                     {s.youGet.map((g) => (
                       <li
                         key={g}
-                        className="rounded-lg border border-line bg-surface px-3 py-1 text-sm"
+                        className="rounded-md border border-line bg-surface px-3 py-1 text-sm"
                       >
                         {g}
                       </li>

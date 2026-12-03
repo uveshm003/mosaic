@@ -14,8 +14,11 @@ test('hub: links to every live portfolio and the brand, and the terminal opens t
   await expect(page).toHaveURL(/\/flutter$/)
 })
 
-test('flutter: the terminal answers and the demo lab is ready to run', async ({ page }) => {
+test('flutter: work comes first, and the lab has the terminal and demos', async ({ page }) => {
   await page.goto('/flutter')
+  await expect(page.locator('#work li a').first()).toBeVisible()
+  await page.getByRole('navigation', { name: 'Flutter' }).getByRole('link', { name: 'Lab' }).click()
+  await expect(page).toHaveURL(/\/flutter\/lab$/)
   await page.getByRole('button', { name: 'help', exact: true }).click()
   await expect(page.getByText('projects', { exact: false }).first()).toBeVisible()
   await expect(page.getByRole('button', { name: /^▶ Run / })).toBeVisible()
@@ -74,7 +77,7 @@ test('brand: the poster wall filters, posts are labelled, and RSS is valid', asy
   await page.goto('/brand/')
   const posters = page.locator('#wall li')
   const all = await posters.count()
-  await page.getByRole('button', { name: 'Concepts', exact: true }).click()
+  await page.getByRole('button', { name: 'Campaign concepts', exact: true }).click()
   await expect.poll(() => posters.count()).toBeLessThan(all)
   await posters.first().locator('a').click()
   await expect(page).toHaveURL(/\/brand\/concepts\//)

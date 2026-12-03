@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import { pageMetadata } from '../../lib/seo'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
-import { CursorGlow } from '../../components/CursorGlow'
 import { HubTerminal } from '../../components/HubTerminal'
+import { SiteBar } from '../../components/SiteBar'
 import { RichText } from '@mosaic/ui'
 import {
   brandHref,
@@ -11,6 +11,7 @@ import {
   enabledProfiles,
   isEnabled,
   person,
+  plainParagraphs,
   profile,
   profileHref,
 } from '../../lib/content'
@@ -31,7 +32,7 @@ export function generateMetadata(): Metadata {
 function Placeholder() {
   return (
     <main className="mx-auto max-w-2xl px-5 py-24">
-      <h1 className="font-display text-4xl">{SITE_NAME}</h1>
+      <h1 className="font-display font-bold text-4xl">{SITE_NAME}</h1>
       <p className="mt-4 text-muted">This site is being built.</p>
     </main>
   )
@@ -43,34 +44,32 @@ const portfolioMeta = [
   { key: 'product', label: 'Product', contents: 'Case studies, teardowns, proposals' },
   { key: 'freelance', label: 'Freelance', contents: 'Services, selected work, contact' },
   { key: 'fullstack', label: 'Full-stack', contents: 'Systems, architecture, demo admin' },
-  { key: 'brand', label: 'Brand', contents: 'Essays, breakdowns, concepts' },
+  {
+    key: 'brand',
+    label: 'Brand & Marketing',
+    contents: 'Essays, brand analyses, campaign concepts',
+  },
 ] as const
 
+// No prefetch: the cards are on screen at load, and prefetching would pull in every profile's
+// JavaScript at once (the Phase 2 script budget; see CrossLinks).
 function Anchor({ href, ...rest }: { href: string; className: string; children: ReactNode }) {
-  return href.startsWith(brandHref) ? <a href={href} {...rest} /> : <Link href={href} {...rest} />
-}
-
-function SectionTitle({ id, index, children }: { id: string; index: number; children: string }) {
-  return (
-    <h2
-      id={`${id}-title`}
-      className="mb-8 flex items-center gap-4 font-display text-2xl font-semibold sm:text-3xl"
-    >
-      <span className="font-mono text-sm font-normal text-accent">
-        {String(index).padStart(2, '0')}.
-      </span>
-      {children}
-      <span aria-hidden className="h-px flex-1 bg-line" />
-    </h2>
+  return href.startsWith(brandHref) ? (
+    <a href={href} {...rest} />
+  ) : (
+    <Link href={href} prefetch={false} {...rest} />
   )
 }
 
-function paragraphs(value: unknown): string[] {
-  const root = (value as { root?: { children?: { children?: { text?: string }[] }[] } } | null)
-    ?.root
-  return (root?.children ?? [])
-    .map((node) => (node.children ?? []).map((c) => c.text ?? '').join(''))
-    .filter(Boolean)
+function SectionTitle({ id, children }: { id: string; children: string }) {
+  return (
+    <h2
+      id={`${id}-title`}
+      className="mb-10 border-t border-line pt-6 font-display text-3xl font-extrabold tracking-[-0.02em] sm:text-4xl"
+    >
+      {children}
+    </h2>
+  )
 }
 
 function displayLink(url: string): string {
@@ -96,7 +95,7 @@ export default function Home() {
     contents,
     description:
       key === 'brand'
-        ? 'Marketing, growth, branding and advertising'
+        ? 'Brand strategy, positioning and campaign analysis'
         : (profile(key).tagline ?? contents),
     href:
       key === 'brand'
@@ -118,20 +117,21 @@ export default function Home() {
     sameAs: links.filter((l) => l.url.startsWith('http')).map((l) => l.url),
   }
 
+  const github = links.find((l) => l.url.includes('github.com'))
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <div aria-hidden className="glow pointer-events-none fixed inset-0" />
-      <CursorGlow />
+      <SiteBar current="root" />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-12">
-        <header className="grid min-h-svh items-center gap-12 py-16 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+        <header className="grid gap-8 pt-14 pb-12 sm:pt-20 lg:grid-cols-[1.6fr_1fr] lg:items-end lg:gap-16">
           <div>
             <h1
-              className="rise font-display text-[clamp(2.8rem,6vw,4.8rem)] leading-[0.95] font-bold tracking-[-0.035em]"
+              className="rise font-display text-[clamp(2.8rem,6.5vw,5.2rem)] leading-[0.92] font-extrabold tracking-[-0.03em]"
               aria-label={name}
             >
               {name.split(' ').map((word, w, words) => {
@@ -143,110 +143,77 @@ export default function Home() {
                         {char}
                       </span>
                     ))}
-                    {w < words.length - 1 ? ' ' : ''}
+                    {w < words.length - 1 ? '\u00a0' : ''}
                   </span>
                 )
               })}
             </h1>
-            <p className="mt-4 font-display text-xl text-fg/90">{headline}</p>
-            <p className="mt-3 max-w-md text-muted">{profile('root').tagline}</p>
+            <p className="mt-6 max-w-2xl text-xl leading-snug sm:text-2xl">{headline}</p>
+            <p className="mt-3 max-w-xl text-muted">{profile('root').tagline}</p>
+          </div>
+          <div className="lg:pb-1">
             {availability && (
-              <p className="mt-6 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 font-mono text-xs">
-                <span className="relative flex size-2">
-                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-60 motion-reduce:animate-none" />
-                  <span className="relative inline-flex size-2 rounded-full bg-accent" />
-                </span>
-                {availability}
-              </p>
+              <p className="max-w-sm border-l-2 border-accent pl-3 text-sm">{availability}</p>
             )}
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a
-                href="#portfolios"
-                className="rounded-full bg-accent px-6 py-3 font-medium text-accent-fg transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-              >
-                See the portfolios
-              </a>
-              <a
-                href="#about"
-                className="rounded-full border border-line px-6 py-3 transition hover:border-accent focus-visible:outline-2 focus-visible:outline-accent"
-              >
-                About me
-              </a>
+            <div className="mt-6 flex flex-wrap gap-3">
+              {email && (
+                <a href={email.url} className="btn">
+                  Email me
+                </a>
+              )}
+              {github && (
+                <a href={github.url} className="btn-secondary">
+                  GitHub ↗
+                </a>
+              )}
             </div>
           </div>
-          <HubTerminal
-            data={{
-              name,
-              headline,
-              location,
-              about: paragraphs(me.about),
-              portfolios: portfolios.map(({ key, label, description, href }) => ({
-                key,
-                label,
-                description,
-                href,
-              })),
-              links: links.map(({ label, url }) => ({ label, url })),
-            }}
-          />
         </header>
 
-        <main className="space-y-28 pb-24">
-          <section
-            id="portfolios"
-            aria-labelledby="portfolios-title"
-            className="reveal scroll-mt-20"
-          >
-            <SectionTitle id="portfolios" index={1}>
-              Portfolios
-            </SectionTitle>
-            <ul className="grid auto-rows-[minmax(11rem,auto)] gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <main className="space-y-24 pb-24">
+          <section id="portfolios" aria-labelledby="portfolios-title" className="scroll-mt-6">
+            <h2 id="portfolios-title" className="eyebrow mb-4">
+              Portfolios: pick the one that fits why you’re here
+            </h2>
+            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {portfolios.map((p, i) => {
                 const big = i === 0
                 const inner = (
                   <>
-                    <span className="flex items-center justify-between gap-3 font-mono text-[11px] text-muted">
-                      <span>{p.key}/</span>
-                      <span
-                        className={`rounded-full border px-2 py-0.5 ${p.href ? 'border-accent/50 text-accent' : 'border-line'}`}
-                      >
-                        {p.href ? 'Open' : 'Coming later'}
-                      </span>
-                    </span>
+                    {!p.href && <span className="text-sm text-muted">Coming later</span>}
                     <span className="mt-auto block">
                       <span
-                        className={`block font-display font-semibold tracking-tight ${big ? 'text-5xl sm:text-6xl' : 'text-3xl'}`}
+                        className={`block font-display font-extrabold tracking-[-0.02em] ${big ? 'text-5xl sm:text-6xl' : 'text-2xl'}`}
                       >
-                        {p.label}
-                        {p.href && (
-                          <span className="ml-2 inline-block transition-transform group-hover:translate-x-1">
-                            →
-                          </span>
-                        )}
+                        {/* The arrow stays with the last word, so it never wraps alone. */}
+                        {p.label.split(' ').slice(0, -1).join(' ')}{' '}
+                        <span className="whitespace-nowrap">
+                          {p.label.split(' ').at(-1)}
+                          {p.href && (
+                            <span className="ml-2 inline-block text-accent transition-transform group-hover:translate-x-1">
+                              →
+                            </span>
+                          )}
+                        </span>
                       </span>
-                      <span className="mt-2 block max-w-md text-sm text-muted">
+                      <span className={`mt-2 block text-muted ${big ? 'max-w-md' : 'text-sm'}`}>
                         {p.description}
                       </span>
-                      <span className="mt-3 block font-mono text-[11px] text-fg/60">
-                        {p.contents}
-                      </span>
+                      <span className="eyebrow mt-4 block">{p.contents}</span>
                     </span>
                   </>
                 )
-                const cls = `card group relative flex h-full flex-col gap-4 overflow-hidden p-6 transition ${big ? 'sm:p-8' : ''}`
+                const cls = `card group relative flex h-full min-h-44 flex-col gap-4 overflow-hidden p-6 transition ${big ? 'sm:p-8' : ''}`
                 return (
                   <li key={p.key} className={big ? 'sm:col-span-2 lg:row-span-2' : ''}>
                     {p.href ? (
                       // The brand is its own app, so it gets a plain link, not client routing.
                       <Anchor
                         href={p.href}
-                        className={`${cls} hover:-translate-y-1 hover:border-accent/60 focus-visible:outline-2 focus-visible:outline-accent`}
+                        className={`${cls} hover:border-fg focus-visible:outline-2 focus-visible:outline-accent`}
                       >
                         {big && (
-                          <span
-                            aria-hidden
-                            className="absolute -right-16 -bottom-24 size-72 rounded-full bg-[radial-gradient(circle,var(--accent),var(--accent-2)_45%,transparent_70%)] opacity-40 blur-2xl transition-transform duration-700 group-hover:scale-110"
-                          />
+                          <span aria-hidden className="absolute inset-x-0 top-0 h-1 bg-accent" />
                         )}
                         {inner}
                       </Anchor>
@@ -259,15 +226,13 @@ export default function Home() {
             </ul>
           </section>
 
-          <section id="about" aria-labelledby="about-title" className="reveal scroll-mt-20">
-            <SectionTitle id="about" index={2}>
-              About
-            </SectionTitle>
+          <section id="about" aria-labelledby="about-title" className="reveal scroll-mt-6">
+            <SectionTitle id="about">About</SectionTitle>
             <div className="grid gap-10 lg:grid-cols-[1.6fr_1fr]">
-              <div className="space-y-4 text-[1.05rem] leading-relaxed text-fg/80">
+              <div className="space-y-4 text-[1.05rem] leading-relaxed text-fg/85">
                 <RichText value={me.about} />
               </div>
-              <dl className="grid content-start gap-3">
+              <dl className="grid content-start divide-y divide-line border-y border-line">
                 {[
                   ['Based in', location],
                   ['Availability', availability],
@@ -275,8 +240,8 @@ export default function Home() {
                 ]
                   .filter((row): row is [string, string] => Boolean(row[1]))
                   .map(([label, value]) => (
-                    <div key={label} className="card wiggle px-5 py-4">
-                      <dt className="font-mono text-xs text-accent">{label.toLowerCase()}</dt>
+                    <div key={label} className="py-4">
+                      <dt className="eyebrow">{label}</dt>
                       <dd className="mt-1 font-medium">{value}</dd>
                     </div>
                   ))}
@@ -284,10 +249,29 @@ export default function Home() {
             </div>
           </section>
 
-          <section id="contact" aria-labelledby="contact-title" className="reveal scroll-mt-20">
-            <SectionTitle id="contact" index={3}>
-              Contact
-            </SectionTitle>
+          <section id="terminal" aria-labelledby="terminal-title" className="reveal scroll-mt-6">
+            <SectionTitle id="terminal">Prefer a terminal?</SectionTitle>
+            <div className="max-w-3xl">
+              <HubTerminal
+                data={{
+                  name,
+                  headline,
+                  location,
+                  about: plainParagraphs(me.about),
+                  portfolios: portfolios.map(({ key, label, description, href }) => ({
+                    key,
+                    label,
+                    description,
+                    href,
+                  })),
+                  links: links.map(({ label, url }) => ({ label, url })),
+                }}
+              />
+            </div>
+          </section>
+
+          <section id="contact" aria-labelledby="contact-title" className="reveal scroll-mt-6">
+            <SectionTitle id="contact">Contact</SectionTitle>
             <p className="mb-8 max-w-xl text-lg text-fg/85">
               Have a project, a role or a question? Pick a portfolio above, or reach me directly.
             </p>
@@ -296,10 +280,10 @@ export default function Home() {
                 <li key={link.url}>
                   <a
                     href={link.url}
-                    className="card wiggle inline-flex items-center gap-2 px-5 py-3 transition hover:border-accent focus-visible:outline-2 focus-visible:outline-accent"
+                    className="card inline-flex items-baseline gap-3 px-5 py-3 transition hover:border-fg focus-visible:outline-2 focus-visible:outline-accent"
                   >
-                    {link.label}
-                    <span className="font-mono text-xs text-muted">{displayLink(link.url)}</span>
+                    <span className="font-medium">{link.label}</span>
+                    <span className="text-sm text-muted">{displayLink(link.url)}</span>
                   </a>
                 </li>
               ))}
@@ -307,7 +291,7 @@ export default function Home() {
           </section>
         </main>
 
-        <footer className="flex flex-wrap justify-between gap-4 border-t border-line py-8 font-mono text-xs text-muted">
+        <footer className="flex flex-wrap justify-between gap-4 border-t border-line py-8 text-sm text-muted">
           <span>{name}</span>
           <span>{location}</span>
         </footer>

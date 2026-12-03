@@ -13,7 +13,7 @@ export function SkillBoard({ groups }: { groups: { category: string; skills: Ski
   return (
     <div id={scope}>
       <style>{css}</style>
-      <fieldset className="flex flex-wrap gap-2 font-mono text-xs">
+      <fieldset className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
         <legend className="sr-only">Filter skills by category</legend>
         {['All', ...groups.map((g) => g.category)].map((category) => (
           <label key={category} className="cursor-pointer">
@@ -24,25 +24,25 @@ export function SkillBoard({ groups }: { groups: { category: string; skills: Ski
               defaultChecked={category === 'All'}
               className="peer sr-only"
             />
-            <span className="block rounded-full border border-line px-3 py-1.5 text-muted transition peer-checked:border-accent peer-checked:bg-accent peer-checked:text-accent-fg peer-focus-visible:outline-2 peer-focus-visible:outline-accent hover:text-fg">
+            <span className="block border-b-2 border-transparent pb-1 text-muted transition peer-checked:border-accent peer-checked:text-fg peer-focus-visible:outline-2 peer-focus-visible:outline-accent hover:text-fg">
               {category}
             </span>
           </label>
         ))}
       </fieldset>
-      <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {groups.flatMap(({ category, skills }) =>
-          skills.map((skill) => (
-            <li
-              key={skill.id}
-              data-category={slug(category)}
-              className="wiggle card flex items-center justify-between gap-2 px-4 py-3 transition hover:border-accent"
-            >
-              <span className="font-medium">{skill.name}</span>
-              <span className="font-mono text-[10px] text-muted uppercase">{category}</span>
-            </li>
-          )),
-        )}
+      <ul className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2">
+        {groups.map(({ category, skills }) => (
+          <li key={category} data-category={slug(category)} className="border-t border-line pt-4">
+            <h3 className="text-xs tracking-wide text-muted uppercase">{category}</h3>
+            <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5">
+              {skills.map((skill) => (
+                <li key={skill.id} className="font-medium">
+                  {skill.name}
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
       </ul>
     </div>
   )

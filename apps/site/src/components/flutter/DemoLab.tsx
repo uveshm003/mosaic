@@ -52,26 +52,16 @@ export function DemoLab({ demos }: { demos: FlutterDemo[] }) {
                 decoding="async"
                 className="absolute inset-0 size-full object-cover object-top opacity-60"
               />
-              <div className="absolute inset-0 grid place-items-center bg-gradient-to-t from-bg via-bg/40 to-transparent">
-                <button
-                  type="button"
-                  onClick={() => setRunning(demo.slug)}
-                  className="rounded-full bg-accent px-6 py-3 font-medium text-accent-fg shadow-lg transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                >
+              <div className="absolute inset-0 grid place-items-center bg-bg/55">
+                <button type="button" onClick={() => setRunning(demo.slug)} className="btn">
                   ▶ Run {demo.title}
                 </button>
               </div>
             </>
           )}
         </div>
-        <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-muted">
-          <span className="flex flex-wrap gap-2">
-            {demo.shows.map((s) => (
-              <span key={s} className="rounded-full border border-line px-2 py-0.5">
-                {s}
-              </span>
-            ))}
-          </span>
+        <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-3 text-sm text-muted">
+          <span>{demo.shows.join(' · ')}</span>
           <a
             href={demoSrc(demo.slug)}
             target="_blank"

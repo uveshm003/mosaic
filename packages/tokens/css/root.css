@@ -1,36 +1,5 @@
-/* Root experience: playful, dark, developer-portfolio layout (design interview, 2026-10-31). */
-.theme-root {
-  --bg: #0a0c12;
-  --fg: #e8eaf0;
-  --muted: #8b93a4;
-  --accent: #5eead4;
-  --accent-2: #ff8a65;
-  --accent-fg: #0a0c12;
-  --line: rgb(255 255 255 / 0.08);
-  --surface: rgb(255 255 255 / 0.035);
-  color-scheme: dark;
-}
-
-.theme-root .glow {
-  background:
-    radial-gradient(
-      60% 40% at 15% 0%,
-      color-mix(in oklab, var(--accent) 14%, transparent),
-      transparent 70%
-    ),
-    radial-gradient(
-      50% 35% at 100% 30%,
-      color-mix(in oklab, var(--accent-2) 10%, transparent),
-      transparent 70%
-    );
-}
-
-.theme-root .card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 1.25rem;
-}
-
+/* Root experience: its own motion (the name rising in, the reveal, the wiggle and the
+   terminal caret). Colour, type and components come from base.css. */
 /* Letters of the name rise in one after another. */
 .theme-root .rise span span {
   display: inline-block;

@@ -92,7 +92,7 @@ export default async function PostPage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <header
-        className="mx-5 rounded-[1.5rem] px-6 pt-10 pb-12 sm:mx-10 sm:px-12 sm:pt-14"
+        className="mx-5 rounded-md px-6 pt-10 pb-12 sm:mx-10 sm:px-12 sm:pt-14"
         style={{ background: color.bg, color: color.fg }}
       >
         <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold tracking-wide uppercase">
@@ -125,7 +125,7 @@ export default async function PostPage({ params }: Props) {
           <YouTubeFacade
             url={post.youtubeUrl}
             title={displayTitle(post.title)}
-            className="rounded-[1.25rem] bg-surface"
+            className="rounded-md bg-surface"
           />
         </div>
       )}
@@ -157,7 +157,7 @@ export default async function PostPage({ params }: Props) {
       {post.tags && post.tags.length > 0 && (
         <ul className="mx-auto flex max-w-[46rem] flex-wrap gap-2 px-5 pb-12" aria-label="Tags">
           {post.tags.map((tag) => (
-            <li key={tag} className="rounded-full border border-line px-3 py-1 text-sm text-muted">
+            <li key={tag} className="rounded-sm border border-line px-3 py-1 text-sm text-muted">
               {tag}
             </li>
           ))}

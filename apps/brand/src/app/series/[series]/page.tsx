@@ -10,7 +10,6 @@ import {
   postPath,
   typeSingular,
 } from '../../../lib/content'
-import { typeColor } from '../../../lib/palette'
 
 interface Props {
   params: Promise<{ series: string }>
@@ -52,9 +51,7 @@ export default async function SeriesPage({ params }: Props) {
               href={postPath(p)}
               className="group grid grid-cols-[3rem_1fr] gap-x-6 gap-y-2 py-8 sm:grid-cols-[5rem_1fr_12rem]"
             >
-              <span className="font-serif text-5xl italic" style={{ color: typeColor[p.type].bg }}>
-                {i + 1}
-              </span>
+              <span className="font-serif text-5xl text-accent italic">{i + 1}</span>
               <span>
                 <span className="block text-[clamp(1.6rem,3vw,2.6rem)] leading-tight font-semibold tracking-tight group-hover:underline">
                   {displayTitle(p.title)}

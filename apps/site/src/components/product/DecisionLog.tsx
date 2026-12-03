@@ -14,7 +14,7 @@ export function DecisionLog({
 }) {
   const [open, setOpen] = useState(0)
   return (
-    <ol className="divide-y divide-line rounded-2xl border border-line bg-surface">
+    <ol className="divide-y divide-line rounded-md border border-line bg-surface">
       {decisions.map((d, n) => {
         const on = n === open
         return (
@@ -28,7 +28,9 @@ export function DecisionLog({
               <span className="font-mono text-xs text-muted">
                 D{String(n + 1).padStart(2, '0')}
               </span>
-              <span className="flex-1 font-display text-2xl leading-tight">{d.question}</span>
+              <span className="flex-1 font-display font-bold text-2xl leading-tight">
+                {d.question}
+              </span>
               <span aria-hidden className={`text-accent transition ${on ? 'rotate-45' : ''}`}>
                 +
               </span>
@@ -41,7 +43,7 @@ export function DecisionLog({
                     return (
                       <li
                         key={o}
-                        className={`flex items-center gap-3 rounded-lg border px-3 py-2 text-sm ${chosen ? 'border-accent bg-accent/10 font-semibold' : 'border-line text-muted line-through decoration-muted/50'}`}
+                        className={`flex items-center gap-3 rounded-md border px-3 py-2 text-sm ${chosen ? 'border-accent bg-accent/10 font-semibold' : 'border-line text-muted line-through decoration-muted/50'}`}
                       >
                         <span aria-hidden>{chosen ? '✓' : '·'}</span>
                         {o}

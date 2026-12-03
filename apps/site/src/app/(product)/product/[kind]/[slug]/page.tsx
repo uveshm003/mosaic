@@ -108,7 +108,7 @@ export default async function ProductPage({ params }: Props) {
               </>
             )}
           </dl>
-          <h1 className="mt-8 max-w-4xl font-display text-[clamp(2.4rem,6vw,4.6rem)] leading-[1] tracking-[-0.02em]">
+          <h1 className="mt-8 max-w-4xl font-display font-bold text-[clamp(2.4rem,6vw,4.6rem)] leading-[1] tracking-[-0.02em]">
             {strip(item.title)}
           </h1>
           {item.summary && <p className="mt-5 max-w-2xl text-xl text-muted">{item.summary}</p>}
@@ -143,7 +143,7 @@ export default async function ProductPage({ params }: Props) {
             </h2>
             <ul className="mt-3 grid gap-3 sm:grid-cols-2">
               {project.highlights.map((h) => (
-                <li key={h} className="rounded-xl bg-accent-2/40 p-4 text-lg">
+                <li key={h} className="rounded-md bg-highlight p-4 text-highlight-fg text-lg">
                   {h}
                 </li>
               ))}
@@ -153,7 +153,7 @@ export default async function ProductPage({ params }: Props) {
 
         {c && c.journey.length > 0 && (
           <section aria-labelledby="journey" className="mx-auto max-w-5xl px-5 py-10">
-            <h2 id="journey" className="mb-5 font-display text-3xl">
+            <h2 id="journey" className="mb-5 font-display font-bold text-3xl">
               The journey
             </h2>
             <JourneyMap journey={c.journey} />
@@ -162,7 +162,7 @@ export default async function ProductPage({ params }: Props) {
 
         {c && c.decisions.length > 0 && (
           <section aria-labelledby="decisions" className="mx-auto max-w-5xl px-5 py-10">
-            <h2 id="decisions" className="mb-5 font-display text-3xl">
+            <h2 id="decisions" className="mb-5 font-display font-bold text-3xl">
               {item.kind === 'case-study' ? 'Decisions' : 'What I’d decide'}
             </h2>
             <DecisionLog decisions={c.decisions} />
@@ -171,7 +171,7 @@ export default async function ProductPage({ params }: Props) {
 
         {c?.comparison && (
           <section aria-labelledby="compare" className="mx-auto max-w-5xl px-5 py-10">
-            <h2 id="compare" className="mb-5 font-display text-3xl">
+            <h2 id="compare" className="mb-5 font-display font-bold text-3xl">
               Before and after
             </h2>
             <BeforeAfter comparison={c.comparison} />
@@ -180,7 +180,7 @@ export default async function ProductPage({ params }: Props) {
 
         {item.body !== null && (
           <section aria-labelledby="writeup" className="mx-auto max-w-5xl px-5 py-10">
-            <h2 id="writeup" className="mb-5 font-display text-3xl">
+            <h2 id="writeup" className="mb-5 font-display font-bold text-3xl">
               The write-up
             </h2>
             <div className="max-w-[44rem] space-y-4 text-[1.12rem] leading-[1.75] [&_h2]:mt-8 [&_h2]:font-display [&_h2]:text-2xl [&_h3]:mt-6 [&_h3]:font-semibold">
@@ -196,7 +196,7 @@ export default async function ProductPage({ params }: Props) {
             </h2>
             <ul className="mt-2 flex flex-wrap gap-2">
               {project.tech.map((t) => (
-                <li key={t} className="rounded-full border border-line px-3 py-1 text-sm">
+                <li key={t} className="rounded-sm border border-line px-3 py-1 text-sm">
                   {t}
                 </li>
               ))}
@@ -209,12 +209,12 @@ export default async function ProductPage({ params }: Props) {
         <nav aria-label="Next" className="mx-auto max-w-5xl px-5 pt-10 pb-16">
           <Link
             href={productHref(next)}
-            className="group block rounded-2xl border border-line bg-surface p-6 hover:border-fg"
+            className="group block rounded-md border border-line bg-surface p-6 hover:border-fg"
           >
             <span className="font-mono text-xs text-muted uppercase">
               Next · {productKindLabel[next.kind]}
             </span>
-            <span className="mt-2 block font-display text-3xl group-hover:underline group-hover:decoration-accent">
+            <span className="mt-2 block font-display font-bold text-3xl group-hover:underline group-hover:decoration-accent">
               {strip(next.title)}
             </span>
           </Link>

@@ -91,10 +91,10 @@ export default async function FullstackCaseStudy({ params }: Props) {
         / <span className="text-fg">{project.slug.replace(/^sample-/, '')}</span>
       </nav>
 
-      <header className="grid gap-5 rounded-xl border border-line bg-surface p-5 sm:p-8 lg:grid-cols-[1.5fr_1fr]">
+      <header className="grid gap-5 rounded-md border border-line bg-surface p-5 sm:p-8 lg:grid-cols-[1.5fr_1fr]">
         <div>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-line px-2 py-0.5 font-mono text-[11px]">
-            <span className={`size-1.5 rounded-full ${live ? 'bg-[var(--ok)]' : 'bg-muted'}`} />
+          <span className="inline-flex items-center gap-1.5 rounded-sm border border-line px-2 py-0.5 font-mono text-[11px]">
+            <span className={`size-1.5 rounded-full ${live ? 'bg-ok' : 'bg-muted'}`} />
             {demoStatusLabel[project.demoStatus]}
           </span>
           <h1 className="mt-4 text-[clamp(2rem,4.5vw,3.5rem)] leading-[1.03] font-semibold tracking-[-0.03em]">
@@ -104,7 +104,7 @@ export default async function FullstackCaseStudy({ params }: Props) {
             <p className="mt-4 max-w-2xl text-lg text-muted">{project.summary}</p>
           )}
         </div>
-        <dl className="grid content-start grid-cols-[6rem_1fr] gap-y-1.5 rounded-lg bg-bg p-4 font-mono text-xs">
+        <dl className="grid content-start grid-cols-[6rem_1fr] gap-y-1.5 rounded-md bg-bg p-4 font-mono text-xs">
           {facts.map(([k, v]) => (
             <div key={k} className="contents">
               <dt className="text-muted">{k}</dt>
@@ -123,7 +123,7 @@ export default async function FullstackCaseStudy({ params }: Props) {
 
       <div className="grid gap-5 lg:grid-cols-[1.6fr_1fr]">
         {project.body !== null ? (
-          <article className="rounded-xl border border-line bg-surface p-5 sm:p-8">
+          <article className="rounded-md border border-line bg-surface p-5 sm:p-8">
             <div className="max-w-prose space-y-4 leading-[1.75] [&_h2]:mt-8 [&_h2]:text-xl [&_h2]:font-semibold [&_h2:first-child]:mt-0 [&_h3]:mt-6 [&_h3]:font-semibold">
               <RichText value={project.body} />
             </div>
@@ -135,7 +135,7 @@ export default async function FullstackCaseStudy({ params }: Props) {
           {(project.highlights.length > 0 || project.metrics.length > 0) && (
             <section
               aria-labelledby="results"
-              className="rounded-xl border border-line bg-surface p-4"
+              className="rounded-md border border-line bg-surface p-4"
             >
               <h2 id="results" className="font-mono text-xs text-muted uppercase">
                 Results
@@ -148,7 +148,7 @@ export default async function FullstackCaseStudy({ params }: Props) {
               {project.metrics.length > 0 && (
                 <dl className="mt-3 grid grid-cols-2 gap-2">
                   {project.metrics.map((m) => (
-                    <div key={m.label} className="rounded-lg bg-bg p-2">
+                    <div key={m.label} className="rounded-md bg-bg p-2">
                       <dt className="font-mono text-[10px] text-muted uppercase">{m.label}</dt>
                       <dd className="text-lg font-semibold">{m.value}</dd>
                     </div>
@@ -159,7 +159,7 @@ export default async function FullstackCaseStudy({ params }: Props) {
           )}
           <section
             aria-labelledby="stack-title"
-            className="rounded-xl border border-line bg-surface p-4"
+            className="rounded-md border border-line bg-surface p-4"
           >
             <h2 id="stack-title" className="font-mono text-xs text-muted uppercase">
               Stack
@@ -177,7 +177,7 @@ export default async function FullstackCaseStudy({ params }: Props) {
                   <li key={l.label}>
                     <a
                       href={l.href}
-                      className="inline-block rounded-lg border border-line px-3 py-1.5 font-mono text-xs hover:border-accent"
+                      className="inline-block rounded-md border border-line px-3 py-1.5 font-mono text-xs hover:border-accent"
                     >
                       {l.label} ↗
                     </a>
@@ -189,7 +189,7 @@ export default async function FullstackCaseStudy({ params }: Props) {
           {demo && (
             <section
               aria-labelledby="demo-title"
-              className="rounded-xl border-2 border-accent bg-surface p-4"
+              className="rounded-md border-2 border-accent bg-surface p-4"
             >
               <h2 id="demo-title" className="font-mono text-xs text-accent uppercase">
                 Try it: demo admin
@@ -197,16 +197,13 @@ export default async function FullstackCaseStudy({ params }: Props) {
               <p className="mt-2 text-sm">
                 Demo data, reset every night. Sign in as a read-only reviewer:
               </p>
-              <dl className="mt-3 grid grid-cols-[5rem_1fr] gap-y-1 rounded-lg bg-bg p-3 font-mono text-xs">
+              <dl className="mt-3 grid grid-cols-[5rem_1fr] gap-y-1 rounded-md bg-bg p-3 font-mono text-xs">
                 <dt className="text-muted">email</dt>
                 <dd className="select-all">{demoReviewer.email}</dd>
                 <dt className="text-muted">password</dt>
                 <dd className="select-all">{demoReviewer.password}</dd>
               </dl>
-              <a
-                href={demo}
-                className="mt-3 inline-block rounded-lg bg-accent px-3 py-2 text-sm font-semibold text-accent-fg"
-              >
+              <a href={demo} className="btn mt-3 min-h-9 px-3.5 text-sm">
                 Open the demo admin ↗
               </a>
             </section>

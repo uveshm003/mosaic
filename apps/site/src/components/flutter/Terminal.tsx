@@ -151,12 +151,9 @@ export function Terminal({ data }: { data: TerminalData }) {
   }
 
   return (
-    <div className="card overflow-hidden font-mono text-[13px] shadow-[0_30px_80px_-40px_var(--accent)]">
-      <div className="flex items-center gap-2 border-b border-line px-4 py-3">
-        <span className="size-3 rounded-full bg-[#ff5f57]" />
-        <span className="size-3 rounded-full bg-[#febc2e]" />
-        <span className="size-3 rounded-full bg-[#28c840]" />
-        <span className="ml-3 text-xs text-muted">~/portfolio — zsh</span>
+    <div className="inverse overflow-hidden font-mono text-[13px]">
+      <div className="border-b border-line px-4 py-3 text-xs text-muted">
+        <span>~/portfolio — zsh</span>
       </div>
       <div
         ref={screen}
@@ -199,7 +196,7 @@ export function Terminal({ data }: { data: TerminalData }) {
             key={chip}
             type="button"
             onClick={() => submit(chip)}
-            className="wiggle rounded-full border border-line px-3 py-1 text-xs text-muted transition hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-accent"
+            className="wiggle rounded-[3px] border border-line px-3 py-1 text-xs text-muted transition hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-accent"
           >
             {chip}
           </button>

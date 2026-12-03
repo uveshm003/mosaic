@@ -127,3 +127,22 @@ Answers from each checkpoint in `docs/SPEC.md`, recorded before work continues. 
 - Media: Vercel Blob instead of R2, with the export copying used images into the Pages build (ADR 0003).
 - Demo admin: both a live admin on Vercel Hobby and a YouTube walkthrough. The admin is live at https://mosaic-demo-admin.vercel.app (project `mosaic-demo-admin`, deployed by hand with `vercel deploy --prod`), and the nightly reset runs again.
 - Content: the 2026-11-28 update went into production (name, Flutter and native Android positioning, Anchor, Unreel, SyncIT bullets).
+
+## Hub and Flutter restyle
+
+2026-12-03. Uvesh found the colour grading and parts of the styling of the hub and the Flutter portfolio AI-generated-looking.
+
+- Kept: the layout and every interaction (terminal, work deck, tabs, skill filter, playground, demo lab, contact form).
+- Removed: teal on blue-black, glow blobs and the cursor glow, the Bricolage, Inter and JetBrains Mono trio, numbered section titles, the traffic-light terminal, pill buttons and chips, and rainbow mockups.
+- Two palettes were built on production content. Uvesh picked Brick (warm black, brick vermilion, brass) over Marigold. Type is Archivo expanded with IBM Plex.
+- The brand portfolio's labels moved to more professional terms: Brand & Marketing, brand analyses, campaign concepts, formats.
+
+## One look across every portfolio
+
+2026-12-03. Uvesh still found the restyled hub and Flutter pages generated-looking, and asked for every portfolio to look uniform while keeping its own style and structure, in one colour that suits every audience, with the important content first.
+
+- One palette, one type family (Archivo headlines, IBM Plex Sans, Mono and Serif) and shared buttons, cards, tags and labels for the hub, all four portfolios and the brand. Light and dark follow the visitor's setting. Cards and buttons share a 6px radius and tags a 4px one; no pills.
+- A shared bar on every portfolio page: the name back to the hub, and every live portfolio with the current one marked.
+- Important first. Hub: the portfolios sit right under the name; the terminal moved below About. Flutter: a top bar with GitHub (its primary action), then the work as a visible grid, experience, skills and contact; the terminal, playground and demo lab moved to `/flutter/lab`. The draggable work deck became a grid, so every project is visible at once. Product: the work list comes before the canvases. Full-stack: projects and the stack explorer come before the architecture diagram.
+- Kept: each portfolio's layout and signature interaction (hub terminal, Flutter demos, Product memo and canvases, Freelance blueprint and timeline, Full-stack app shell, request tracer and command palette, Brand poster wall).
+- Two palettes were built on production content. Uvesh picked Paper and Navy (warm paper, ink, a navy accent, brass for secondary marks) over Paper and Brick.

@@ -65,7 +65,7 @@ export function CommandPalette({ commands }: { commands: Command[] }) {
       <button
         type="button"
         onClick={open}
-        className="flex items-center gap-3 rounded-lg border border-line bg-surface px-3 py-1.5 text-sm text-muted hover:border-accent"
+        className="flex items-center gap-3 rounded-md border border-line bg-surface px-3 py-1.5 text-sm text-muted hover:border-accent"
       >
         <span>Search or jump to…</span>
         <kbd className="rounded border border-line px-1.5 font-mono text-[11px]">⌘K</kbd>
@@ -76,7 +76,7 @@ export function CommandPalette({ commands }: { commands: Command[] }) {
         onClick={(e) => {
           if (e.target === dialog.current) dialog.current.close()
         }}
-        className="m-auto mt-[12vh] w-[min(36rem,calc(100vw-2rem))] rounded-xl border border-line bg-surface p-0 text-fg shadow-2xl backdrop:bg-black/40 backdrop:backdrop-blur-[2px]"
+        className="m-auto mt-[12vh] w-[min(36rem,calc(100vw-2rem))] rounded-md border border-line bg-surface p-0 text-fg shadow-2xl backdrop:bg-black/40 backdrop:backdrop-blur-[2px]"
       >
         <input
           ref={input}

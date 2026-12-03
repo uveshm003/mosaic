@@ -18,7 +18,7 @@ export function Playground() {
   return (
     <div className="grid gap-6 md:grid-cols-[13rem_1fr]">
       <div
-        className="relative mx-auto flex h-[25rem] w-52 flex-col overflow-hidden rounded-[2rem] border-4 border-[#1b1d24] shadow-2xl transition-colors"
+        className="relative mx-auto flex h-[25rem] w-52 flex-col overflow-hidden rounded-[2rem] border-4 border-line transition-colors"
         style={{ background: surface, color: onSurface }}
         role="group"
         aria-label="Flutter counter app preview"
@@ -48,7 +48,7 @@ export function Playground() {
 
       <div className="space-y-5">
         <div className="grid gap-4 sm:grid-cols-2">
-          <label className="block font-mono text-xs text-muted">
+          <label className="block text-sm text-muted">
             Seed colour
             <input
               type="range"
@@ -59,7 +59,7 @@ export function Playground() {
               className="mt-2 w-full accent-accent"
             />
           </label>
-          <label className="block font-mono text-xs text-muted">
+          <label className="block text-sm text-muted">
             Button corner radius: {radius}px
             <input
               type="range"
@@ -76,14 +76,14 @@ export function Playground() {
             type="button"
             aria-pressed={dark}
             onClick={() => setDark((d) => !d)}
-            className="rounded-full border border-line px-3 py-1.5 font-mono text-xs transition hover:border-accent focus-visible:outline-2 focus-visible:outline-accent"
+            className="rounded-[3px] border border-line px-3 py-1.5 font-mono text-xs transition hover:border-accent focus-visible:outline-2 focus-visible:outline-accent"
           >
             {dark ? '☾ dark' : '☀ light'}
           </button>
           <button
             type="button"
             onClick={() => setCount(0)}
-            className="rounded-full border border-line px-3 py-1.5 font-mono text-xs transition hover:border-accent focus-visible:outline-2 focus-visible:outline-accent"
+            className="rounded-[3px] border border-line px-3 py-1.5 font-mono text-xs transition hover:border-accent focus-visible:outline-2 focus-visible:outline-accent"
           >
             hot restart ↺
           </button>
