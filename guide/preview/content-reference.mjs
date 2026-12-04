@@ -178,7 +178,7 @@ w(...((fl.audience ?? []).map((a) => `- ${a.text}`) || []), (fl.audience ?? []).
 w('### Services', '')
 const groupLabel = { build: 'Build something new', fix: 'Fix or improve what exists', embed: 'Work inside your team' }
 for (const [key, label] of Object.entries(groupLabel)) {
-  const list = c.services.filter((x) => live(x) && x.group === key).sort((a, b) => a.order - b.order)
+  const list = c.services.filter((x) => live(x) && x.group === key).sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
   if (!list.length) continue
   w(`**${label}**`, '')
   for (const x of list) w(`- **${x.title}**${tag(x)}: ${x.summary ?? ''}`)

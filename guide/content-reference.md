@@ -153,9 +153,9 @@ Sept 2023 – Jan 2025 · Ahmedabad, India
 
 ### Writing (latest three personal posts)
 
-- Why lunch orders take six taps too many (Nov 2026) **[DUMMY]**
 - Shipping one Flutter codebase to Android, iOS and Windows (Nov 2026) **[DUMMY]**
-- The onboarding that asks for everything (Oct 2026) **[DUMMY]**
+- BLE in Flutter without losing your mind (Nov 2026) **[DUMMY]**
+- What 30% faster local queries took (Nov 2026) **[DUMMY]**
 
 ### Lab (`/flutter/lab`)
 

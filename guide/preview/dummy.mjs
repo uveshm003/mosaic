@@ -326,12 +326,13 @@ export function withDummy(production) {
     }),
   )
 
-  // Flutter: writing, shown as a list on the Flutter page.
+  // Flutter: writing. The Flutter page lists the latest three personal posts of any profile,
+  // so these are dated after the Product posts above.
   c.posts.push(
     ...[
-      ['Shipping one Flutter codebase to Android, iOS and Windows', 'dummy-one-codebase', '2026-11-05T00:00:00.000Z'],
-      ['BLE in Flutter without losing your mind', 'dummy-ble-flutter', '2026-10-01T00:00:00.000Z'],
-      ['What 30% faster local queries took', 'dummy-faster-queries', '2026-08-22T00:00:00.000Z'],
+      ['Shipping one Flutter codebase to Android, iOS and Windows', 'dummy-one-codebase', '2026-11-30T00:00:00.000Z'],
+      ['BLE in Flutter without losing your mind', 'dummy-ble-flutter', '2026-11-25T00:00:00.000Z'],
+      ['What 30% faster local queries took', 'dummy-faster-queries', '2026-11-22T00:00:00.000Z'],
     ].map(([title, slug, publishedAt]) => ({
       id: nextId++,
       title,
