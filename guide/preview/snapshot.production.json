@@ -1,0 +1,5751 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-02T18:28:19.893Z",
+  "appEnv": "production",
+  "drafts": false,
+  "collections": {
+    "projects": [
+      {
+        "id": 9,
+        "title": "Anchor",
+        "slug": "anchor",
+        "summary": "Tap your phone on an NFC sticker or a printed QR code to start a focus mode that blocks the apps you choose; to end it, walk back and tap the anchor again. Runs entirely on the device, with no INTERNET permission.",
+        "body": null,
+        "role": "Sole developer and product owner",
+        "team": null,
+        "period": {
+          "start": "2026-11-01T00:00:00.000Z",
+          "end": null
+        },
+        "platforms": [
+          "android"
+        ],
+        "tech": [
+          {
+            "id": 24,
+            "name": "Kotlin",
+            "kind": "language",
+            "_seed": false,
+            "updatedAt": "2026-10-31T19:24:20.457Z",
+            "createdAt": "2026-10-31T19:17:00.780Z"
+          },
+          {
+            "id": 27,
+            "name": "Jetpack Compose",
+            "kind": "framework",
+            "_seed": false,
+            "updatedAt": "2026-11-29T12:51:44.091Z",
+            "createdAt": "2026-11-29T12:51:44.089Z"
+          },
+          {
+            "id": 28,
+            "name": "Hilt",
+            "kind": "tool",
+            "_seed": false,
+            "updatedAt": "2026-11-29T12:51:44.526Z",
+            "createdAt": "2026-11-29T12:51:44.526Z"
+          },
+          {
+            "id": 29,
+            "name": "Room",
+            "kind": "tool",
+            "_seed": false,
+            "updatedAt": "2026-11-29T12:51:44.959Z",
+            "createdAt": "2026-11-29T12:51:44.959Z"
+          },
+          {
+            "id": 30,
+            "name": "WorkManager",
+            "kind": "tool",
+            "_seed": false,
+            "updatedAt": "2026-11-29T12:51:45.404Z",
+            "createdAt": "2026-11-29T12:51:45.404Z"
+          },
+          {
+            "id": 31,
+            "name": "NFC",
+            "kind": "tool",
+            "_seed": false,
+            "updatedAt": "2026-11-29T12:51:45.826Z",
+            "createdAt": "2026-11-29T12:51:45.826Z"
+          }
+        ],
+        "links": {
+          "store": [],
+          "repo": "https://github.com/uveshm003/anchor-android",
+          "live": null,
+          "video": null,
+          "demoAdmin": false
+        },
+        "demoStatus": "repo-only",
+        "confidentiality": "public",
+        "kind": "personal",
+        "employer": null,
+        "metrics": [
+          {
+            "id": "6b0c1fe7fff505e5330fc00a",
+            "label": "Latest release",
+            "value": "v0.2.0 pre-release"
+          },
+          {
+            "id": "6b0c1fe7fff505e5330fc00b",
+            "label": "Gradle modules",
+            "value": "27"
+          }
+        ],
+        "media": [],
+        "canvas": {
+          "journey": [],
+          "decisions": [],
+          "comparison": {
+            "beforeTitle": null,
+            "afterTitle": null,
+            "before": [],
+            "after": [],
+            "beforeImage": null,
+            "afterImage": null
+          }
+        },
+        "resume": [
+          {
+            "id": "6b0c1fe7fff505e5330fc00f",
+            "title": null,
+            "order": null,
+            "tagline": "Kotlin, Jetpack Compose",
+            "variants": [
+              "android",
+              "product-company"
+            ],
+            "bullets": [
+              {
+                "id": "6b0c1fe7fff505e5330fc00c",
+                "text": "Owned it from a written product brief and a public roadmap to two pre-releases (v0.1.0 and v0.2.0): modes, app blocking, NFC and QR anchors, lost-anchor recovery and emergency unlocks."
+              },
+              {
+                "id": "6b0c1fe7fff505e5330fc00d",
+                "text": "27 Gradle modules on shared convention plugins, with Hilt, Room, DataStore and WorkManager."
+              },
+              {
+                "id": "6b0c1fe7fff505e5330fc00e",
+                "text": "Roborazzi screenshot tests, Kover coverage, and a build check that fails CI if any dependency adds the INTERNET permission. Big calls are written down as architecture decision records."
+              }
+            ]
+          }
+        ],
+        "architecture": {
+          "nodes": [],
+          "edges": [],
+          "trace": []
+        },
+        "profiles": [
+          "flutter",
+          "product"
+        ],
+        "overrides": [
+          {
+            "id": "6b0c1fe7fff505e5330fc013",
+            "profile": "flutter",
+            "title": null,
+            "summary": null,
+            "order": 2,
+            "featured": true,
+            "highlights": [
+              {
+                "id": "6b0c1fe7fff505e5330fc010",
+                "text": "Owned it from a written product brief and a public roadmap to two pre-releases (v0.1.0 and v0.2.0): modes, app blocking, NFC and QR anchors, lost-anchor recovery and emergency unlocks."
+              },
+              {
+                "id": "6b0c1fe7fff505e5330fc011",
+                "text": "27 Gradle modules on shared convention plugins, with Hilt, Room, DataStore and WorkManager."
+              },
+              {
+                "id": "6b0c1fe7fff505e5330fc012",
+                "text": "Roborazzi screenshot tests, Kover coverage, and a build check that fails CI if any dependency adds the INTERNET permission. Big calls are written down as architecture decision records."
+              }
+            ]
+          },
+          {
+            "id": "6b0c1fe7fff505e5330fc017",
+            "profile": "product",
+            "title": null,
+            "summary": null,
+            "order": null,
+            "featured": false,
+            "highlights": [
+              {
+                "id": "6b0c1fe7fff505e5330fc014",
+                "text": "Owned it from a written product brief and a public roadmap to two pre-releases (v0.1.0 and v0.2.0): modes, app blocking, NFC and QR anchors, lost-anchor recovery and emergency unlocks."
+              },
+              {
+                "id": "6b0c1fe7fff505e5330fc015",
+                "text": "27 Gradle modules on shared convention plugins, with Hilt, Room, DataStore and WorkManager."
+              },
+              {
+                "id": "6b0c1fe7fff505e5330fc016",
+                "text": "Roborazzi screenshot tests, Kover coverage, and a build check that fails CI if any dependency adds the INTERNET permission. Big calls are written down as architecture decision records."
+              }
+            ]
+          }
+        ],
+        "_seed": false,
+        "updatedAt": "2026-11-29T12:51:51.964Z",
+        "createdAt": "2026-11-29T12:51:51.964Z",
+        "_status": "published"
+      },
+      {
+        "id": 8,
+        "title": "Unreel",
+        "slug": "unreel",
+        "summary": "Blocks Instagram Reels and YouTube Shorts while DMs, search and normal videos keep working. An AccessibilityService recognises only the short-form feed and steps in there.",
+        "body": null,
+        "role": "Sole developer and product owner",
+        "team": null,
+        "period": {
+          "start": "2026-11-01T00:00:00.000Z",
+          "end": null
+        },
+        "platforms": [
+          "android"
+        ],
+        "tech": [
+          {
+            "id": 24,
+            "name": "Kotlin",
+            "kind": "language",
+            "_seed": false,
+            "updatedAt": "2026-10-31T19:24:20.457Z",
+            "createdAt": "2026-10-31T19:17:00.780Z"
+          },
+          {
+            "id": 27,
+            "name": "Jetpack Compose",
+            "kind": "framework",
+            "_seed": false,
+            "updatedAt": "2026-11-29T12:51:44.091Z",
+            "createdAt": "2026-11-29T12:51:44.089Z"
+          },
+          {
+            "id": 32,
+            "name": "AccessibilityService",
+            "kind": "tool",
+            "_seed": false,
+            "updatedAt": "2026-11-29T12:51:46.237Z",
+            "createdAt": "2026-11-29T12:51:46.237Z"
+          },
+          {
+            "id": 28,
+            "name": "Hilt",
+            "kind": "tool",
+            "_seed": false,
+            "updatedAt": "2026-11-29T12:51:44.526Z",
+            "createdAt": "2026-11-29T12:51:44.526Z"
+          },
+          {
+            "id": 30,
+            "name": "WorkManager",
+            "kind": "tool",
+            "_seed": false,
+            "updatedAt": "2026-11-29T12:51:45.404Z",
+            "createdAt": "2026-11-29T12:51:45.404Z"
+          }
+        ],
+        "links": {
+          "store": [],
+          "repo": "https://github.com/uveshm003/unreel-android",
+          "live": null,
+          "video": null,
+          "demoAdmin": false
+        },
+        "demoStatus": "repo-only",
+        "confidentiality": "public",
+        "kind": "personal",
+        "employer": null,
+        "metrics": [],
+        "media": [],
+        "canvas": {
+          "journey": [],
+          "decisions": [],
+          "comparison": {
+            "beforeTitle": null,
+            "afterTitle": null,
+            "before": [],
+            "after": [],
+            "beforeImage": null,
+            "afterImage": null
+          }
+        },
+        "resume": [
+          {
+            "id": "6b0c1fe6fff505e5330fc001",
+            "title": null,
+            "order": null,
+            "tagline": "Kotlin, Jetpack Compose",
+            "variants": [
+              "android",
+              "product-company"
+            ],
+            "bullets": [
+              {
+                "id": "6b0c1fe6fff505e5330fbffe",
+                "text": "Per-app protection levels (Pause, Budget, Hard block) and \"allow one, block the scroll\" for reels people send you."
+              },
+              {
+                "id": "6b0c1fe6fff505e5330fbfff",
+                "text": "Detection rules are versioned data, tested against real screen layouts."
+              },
+              {
+                "id": "6b0c1fe6fff505e5330fc000",
+                "text": "On-device only. Early debug builds already recognise the YouTube Shorts player."
+              }
+            ]
+          }
+        ],
+        "architecture": {
+          "nodes": [],
+          "edges": [],
+          "trace": []
+        },
+        "profiles": [
+          "flutter",
+          "product"
+        ],
+        "overrides": [
+          {
+            "id": "6b0c1fe6fff505e5330fc005",
+            "profile": "flutter",
+            "title": null,
+            "summary": null,
+            "order": 5,
+            "featured": false,
+            "highlights": [
+              {
+                "id": "6b0c1fe6fff505e5330fc002",
+                "text": "Per-app protection levels (Pause, Budget, Hard block) and \"allow one, block the scroll\" for reels people send you."
+              },
+              {
+                "id": "6b0c1fe6fff505e5330fc003",
+                "text": "Detection rules are versioned data, tested against real screen layouts."
+              },
+              {
+                "id": "6b0c1fe6fff505e5330fc004",
+                "text": "On-device only. Early debug builds already recognise the YouTube Shorts player."
+              }
+            ]
+          },
+          {
+            "id": "6b0c1fe6fff505e5330fc009",
+            "profile": "product",
+            "title": null,
+            "summary": null,
+            "order": null,
+            "featured": false,
+            "highlights": [
+              {
+                "id": "6b0c1fe6fff505e5330fc006",
+                "text": "Per-app protection levels (Pause, Budget, Hard block) and \"allow one, block the scroll\" for reels people send you."
+              },
+              {
+                "id": "6b0c1fe6fff505e5330fc007",
+                "text": "Detection rules are versioned data, tested against real screen layouts."
+              },
+              {
+                "id": "6b0c1fe6fff505e5330fc008",
+                "text": "On-device only. Early debug builds already recognise the YouTube Shorts player."
+              }
+            ]
+          }
+        ],
+        "_seed": false,
+        "updatedAt": "2026-11-29T12:51:50.083Z",
+        "createdAt": "2026-11-29T12:51:50.082Z",
+        "_status": "published"
+      },
+      {
+        "id": 7,
+        "title": "Odigo",
+        "slug": "odigo",
+        "summary": "An advertising robot with two mirrored displays and central control, with its app built in Flutter on ROS SDK, platform channels and Socket.IO.",
+        "body": {
+          "root": {
+            "type": "root",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "tag": "h2",
+                "type": "heading",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "The product",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": "ltr"
+              },
+              {
+                "type": "paragraph",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "Odigo is an advertising robot with two mirrored displays and central control, built at Kody Technolabs for a client.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": "ltr",
+                "textStyle": "",
+                "textFormat": 0
+              },
+              {
+                "tag": "h2",
+                "type": "heading",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "What I did",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": "ltr"
+              },
+              {
+                "type": "paragraph",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "I built the robot’s Flutter app and wired it to the hardware through ROS SDK, platform channels and Socket.IO.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": "ltr",
+                "textStyle": "",
+                "textFormat": 0
+              },
+              {
+                "tag": "h2",
+                "type": "heading",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "Where it went",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": "ltr"
+              },
+              {
+                "type": "paragraph",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "The company showed Odigo at GITEX 2024 and deployed it at LuLu Mall, DLF Mall and Jio World Drive.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": "ltr",
+                "textStyle": "",
+                "textFormat": 0
+              }
+            ],
+            "direction": "ltr"
+          }
+        },
+        "role": "Developer",
+        "team": null,
+        "period": {
+          "start": null,
+          "end": null
+        },
+        "platforms": [
+          "android"
+        ],
+        "tech": [
+          {
+            "id": 1,
+            "name": "Flutter",
+            "kind": "framework",
+            "_seed": false,
+            "updatedAt": "2026-10-31T19:24:07.896Z",
+            "createdAt": "2026-10-31T19:16:50.515Z"
+          },
+          {
+            "id": 25,
+            "name": "ROS SDK",
+            "kind": "tool",
+            "_seed": false,
+            "updatedAt": "2026-10-31T19:24:20.986Z",
+            "createdAt": "2026-10-31T19:17:01.243Z"
+          },
+          {
+            "id": 26,
+            "name": "Socket.IO",
+            "kind": "tool",
+            "_seed": false,
+            "updatedAt": "2026-10-31T19:24:21.521Z",
+            "createdAt": "2026-10-31T19:17:01.714Z"
+          }
+        ],
+        "links": {
+          "store": [],
+          "repo": null,
+          "live": null,
+          "video": null,
+          "demoAdmin": false
+        },
+        "demoStatus": "private",
+        "confidentiality": "public",
+        "kind": "work",
+        "employer": "Kody Technolabs",
+        "metrics": [],
+        "media": [],
+        "canvas": {
+          "journey": [],
+          "decisions": [],
+          "comparison": {
+            "beforeTitle": null,
+            "afterTitle": null,
+            "before": [],
+            "after": [],
+            "beforeImage": null,
+            "afterImage": null
+          }
+        },
+        "resume": [],
+        "architecture": {
+          "nodes": [],
+          "edges": [],
+          "trace": []
+        },
+        "profiles": [
+          "flutter",
+          "product"
+        ],
+        "overrides": [
+          {
+            "id": "6ae7177d6aa23d5d1fc26832",
+            "profile": "product",
+            "title": null,
+            "summary": null,
+            "order": null,
+            "featured": false,
+            "highlights": [
+              {
+                "id": "6ae7177d6aa23d5d1fc2682f",
+                "text": "Dual mirrored displays, one control"
+              },
+              {
+                "id": "6ae7177d6aa23d5d1fc26830",
+                "text": "Flutter wired to ROS SDK"
+              },
+              {
+                "id": "6ae7177d6aa23d5d1fc26831",
+                "text": "Shown at GITEX 2024"
+              }
+            ]
+          },
+          {
+            "id": "6b0c1ff5fff505e5330fc019",
+            "profile": "flutter",
+            "title": null,
+            "summary": null,
+            "order": 6,
+            "featured": false,
+            "highlights": []
+          }
+        ],
+        "_seed": false,
+        "updatedAt": "2026-11-29T12:52:05.399Z",
+        "createdAt": "2026-10-31T19:17:51.042Z",
+        "_status": "published"
+      },
+      {
+        "id": 6,
+        "title": "Dasher",
+        "slug": "dasher",
+        "summary": "A delivery robot with nine integrated display panels. I built the advertisement panel, with dynamic content scheduling and remote file transfer to the robot.",
+        "body": {
+          "root": {
+            "type": "root",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "tag": "h2",
+                "type": "heading",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "The product",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": "ltr"
+              },
+              {
+                "type": "paragraph",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "Dasher is a delivery robot with nine integrated display panels, built at Kody Technolabs for a client.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": "ltr",
+                "textStyle": "",
+                "textFormat": 0
+              },
+              {
+                "tag": "h2",
+                "type": "heading",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "What I did",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": "ltr"
+              },
+              {
+                "type": "paragraph",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "I was one of the core developers and the primary developer of the advertisement panel: it schedules content dynamically and receives files remotely, so the robot’s ads can change without anyone touching it.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": "ltr",
+                "textStyle": "",
+                "textFormat": 0
+              }
+            ],
+            "direction": "ltr"
+          }
+        },
+        "role": "Core developer; built the advertisement panel",
+        "team": null,
+        "period": {
+          "start": null,
+          "end": null
+        },
+        "platforms": [
+          "android"
+        ],
+        "tech": [
+          {
+            "id": 1,
+            "name": "Flutter",
+            "kind": "framework",
+            "_seed": false,
+            "updatedAt": "2026-10-31T19:24:07.896Z",
+            "createdAt": "2026-10-31T19:16:50.515Z"
+          },
+          {
+            "id": 24,
+            "name": "Kotlin",
+            "kind": "language",
+            "_seed": false,
+            "updatedAt": "2026-10-31T19:24:20.457Z",
+            "createdAt": "2026-10-31T19:17:00.780Z"
+          },
+          {
+            "id": 25,
+            "name": "ROS SDK",
+            "kind": "tool",
+            "_seed": false,
+            "updatedAt": "2026-10-31T19:24:20.986Z",
+            "createdAt": "2026-10-31T19:17:01.243Z"
+          }
+        ],
+        "links": {
+          "store": [],
+          "repo": null,
+          "live": null,
+          "video": null,
+          "demoAdmin": false
+        },
+        "demoStatus": "private",
+        "confidentiality": "public",
+        "kind": "work",
+        "employer": "Kody Technolabs",
+        "metrics": [],
+        "media": [],
+        "canvas": {
+          "journey": [],
+          "decisions": [
+            {
+              "id": "6ae7177a6aa23d5d1fc2682a",
+              "question": "How does new ad content reach a robot in the field?",
+              "chosen": "Remote file transfer with a schedule",
+              "why": "Content changes without a visit to the robot.",
+              "options": [
+                {
+                  "id": "6ae7177a6aa23d5d1fc26828",
+                  "text": "Load it on the device by hand"
+                },
+                {
+                  "id": "6ae7177a6aa23d5d1fc26829",
+                  "text": "Remote file transfer with a schedule"
+                }
+              ]
+            }
+          ],
+          "comparison": {
+            "beforeTitle": null,
+            "afterTitle": null,
+            "before": [],
+            "after": [],
+            "beforeImage": null,
+            "afterImage": null
+          }
+        },
+        "resume": [],
+        "architecture": {
+          "nodes": [],
+          "edges": [],
+          "trace": []
+        },
+        "profiles": [
+          "product"
+        ],
+        "overrides": [
+          {
+            "id": "6ae7177a6aa23d5d1fc2682e",
+            "profile": "product",
+            "title": null,
+            "summary": null,
+            "order": null,
+            "featured": false,
+            "highlights": [
+              {
+                "id": "6ae7177a6aa23d5d1fc2682b",
+                "text": "Nine-panel delivery robot"
+              },
+              {
+                "id": "6ae7177a6aa23d5d1fc2682c",
+                "text": "Built the advertisement panel"
+              },
+              {
+                "id": "6ae7177a6aa23d5d1fc2682d",
+                "text": "Remote content scheduling"
+              }
+            ]
+          }
+        ],
+        "_seed": false,
+        "updatedAt": "2026-11-01T10:42:02.209Z",
+        "createdAt": "2026-10-31T19:17:49.929Z",
+        "_status": "published"
+      },
+      {
+        "id": 5,
+        "title": "SyncIT",
+        "slug": "syncit",
+        "summary": "A cross-platform Flutter platform for Sensit’s gas-detection instruments that consolidates several legacy apps into one product, in two tiers: Lite for offline field use and Plus with cloud sync, reporting and integrations.",
+        "body": {
+          "root": {
+            "type": "root",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "tag": "h2",
+                "type": "heading",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "The problem",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": "ltr"
+              },
+              {
+                "type": "paragraph",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "Sensit’s gas-detection instruments were served by several separate legacy apps. Field users switched between them to download logs, read the data and export reports, and changing an instrument’s settings in production was done by hand, one menu at a time.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": "ltr",
+                "textStyle": "",
+                "textFormat": 0
+              },
+              {
+                "tag": "h2",
+                "type": "heading",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "What I did",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": "ltr"
+              },
+              {
+                "tag": "ul",
+                "type": "list",
+                "start": 1,
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "type": "listitem",
+                    "value": 1,
+                    "format": "",
+                    "indent": 0,
+                    "version": 1,
+                    "children": [
+                      {
+                        "mode": "normal",
+                        "text": "Took SyncIT from a proof of concept to a production MVP, owning scope, tiering and release readiness.",
+                        "type": "text",
+                        "style": "",
+                        "detail": 0,
+                        "format": 0,
+                        "version": 1
+                      }
+                    ],
+                    "direction": "ltr"
+                  },
+                  {
+                    "type": "listitem",
+                    "value": 2,
+                    "format": "",
+                    "indent": 0,
+                    "version": 1,
+                    "children": [
+                      {
+                        "mode": "normal",
+                        "text": "Consolidated the legacy apps into one Flutter product for Android, iOS and Windows, on a shared core package and log-parsing SDK.",
+                        "type": "text",
+                        "style": "",
+                        "detail": 0,
+                        "format": 0,
+                        "version": 1
+                      }
+                    ],
+                    "direction": "ltr"
+                  },
+                  {
+                    "type": "listitem",
+                    "value": 3,
+                    "format": "",
+                    "indent": 0,
+                    "version": 1,
+                    "children": [
+                      {
+                        "mode": "normal",
+                        "text": "Split it into two tiers on one codebase: Lite, free and offline-first for field use, and Plus, paid, with cloud sync, advanced reporting and integrations.",
+                        "type": "text",
+                        "style": "",
+                        "detail": 0,
+                        "format": 0,
+                        "version": 1
+                      }
+                    ],
+                    "direction": "ltr"
+                  },
+                  {
+                    "type": "listitem",
+                    "value": 4,
+                    "format": "",
+                    "indent": 0,
+                    "version": 1,
+                    "children": [
+                      {
+                        "mode": "normal",
+                        "text": "Proposed and built an automated settings tool that applies 50+ instrument settings over BLE, with the firmware team.",
+                        "type": "text",
+                        "style": "",
+                        "detail": 0,
+                        "format": 0,
+                        "version": 1
+                      }
+                    ],
+                    "direction": "ltr"
+                  },
+                  {
+                    "type": "listitem",
+                    "value": 5,
+                    "format": "",
+                    "indent": 0,
+                    "version": 1,
+                    "children": [
+                      {
+                        "mode": "normal",
+                        "text": "Coordinated requirements and releases across teams in India, Italy and the US.",
+                        "type": "text",
+                        "style": "",
+                        "detail": 0,
+                        "format": 0,
+                        "version": 1
+                      }
+                    ],
+                    "direction": "ltr"
+                  }
+                ],
+                "listType": "bullet",
+                "direction": "ltr"
+              },
+              {
+                "tag": "h2",
+                "type": "heading",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "What changed",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": "ltr"
+              },
+              {
+                "type": "paragraph",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "One app instead of several, a clear free and paid split, and roughly 99% less manual effort when instruments are configured in production. Reworking the local database schema and queries made the app about 30-35% faster.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": "ltr",
+                "textStyle": "",
+                "textFormat": 0
+              }
+            ],
+            "direction": "ltr"
+          }
+        },
+        "role": "Primary developer, owning product decisions with no dedicated product role",
+        "team": null,
+        "period": {
+          "start": "2025-10-01T00:00:00.000Z",
+          "end": null
+        },
+        "platforms": [
+          "android",
+          "ios",
+          "windows"
+        ],
+        "tech": [
+          {
+            "id": 1,
+            "name": "Flutter",
+            "kind": "framework",
+            "_seed": false,
+            "updatedAt": "2026-10-31T19:24:07.896Z",
+            "createdAt": "2026-10-31T19:16:50.515Z"
+          },
+          {
+            "id": 2,
+            "name": "Dart",
+            "kind": "language",
+            "_seed": false,
+            "updatedAt": "2026-10-31T19:24:08.582Z",
+            "createdAt": "2026-10-31T19:16:50.964Z"
+          },
+          {
+            "id": 22,
+            "name": "Melos",
+            "kind": "tool",
+            "_seed": false,
+            "updatedAt": "2026-10-31T19:24:19.399Z",
+            "createdAt": "2026-10-31T19:16:59.871Z"
+          },
+          {
+            "id": 23,
+            "name": "BLE",
+            "kind": "tool",
+            "_seed": false,
+            "updatedAt": "2026-10-31T19:24:19.929Z",
+            "createdAt": "2026-10-31T19:17:00.341Z"
+          },
+          {
+            "id": 11,
+            "name": "ObjectBox",
+            "kind": "tool",
+            "_seed": false,
+            "updatedAt": "2026-10-31T19:24:13.480Z",
+            "createdAt": "2026-10-31T19:16:55.059Z"
+          }
+        ],
+        "links": {
+          "store": [],
+          "repo": null,
+          "live": null,
+          "video": null,
+          "demoAdmin": false
+        },
+        "demoStatus": "private",
+        "confidentiality": "public",
+        "kind": "work",
+        "employer": "Halma India PLC",
+        "metrics": [],
+        "media": [],
+        "canvas": {
+          "journey": [
+            {
+              "id": "6ae717766aa23d5d1fc2680f",
+              "stage": "Connect",
+              "userDoes": "Pairs the instrument over BLE, Wi-Fi/LAN or serial",
+              "pain": "A different app per instrument family",
+              "fix": "One app for every supported instrument"
+            },
+            {
+              "id": "6ae717766aa23d5d1fc26810",
+              "stage": "Download",
+              "userDoes": "Pulls the instrument’s logs",
+              "pain": "Slow on large logs",
+              "fix": "Reworked schema and queries, about 30-35% faster"
+            },
+            {
+              "id": "6ae717766aa23d5d1fc26811",
+              "stage": "Review",
+              "userDoes": "Reads readings and events as charts",
+              "pain": null,
+              "fix": "Clearer navigation and data visualization"
+            },
+            {
+              "id": "6ae717766aa23d5d1fc26812",
+              "stage": "Report",
+              "userDoes": "Exports or schedules a report",
+              "pain": null,
+              "fix": "Multi-format export; scheduled reports on Windows"
+            },
+            {
+              "id": "6ae717766aa23d5d1fc26813",
+              "stage": "Configure",
+              "userDoes": "Changes instrument settings",
+              "pain": "50+ settings changed by hand in production",
+              "fix": "Applied automatically over BLE"
+            }
+          ],
+          "decisions": [
+            {
+              "id": "6ae717766aa23d5d1fc26816",
+              "question": "Keep the legacy apps or consolidate?",
+              "chosen": "One cross-platform product",
+              "why": "One product is simpler for customers and gives one roadmap instead of several.",
+              "options": [
+                {
+                  "id": "6ae717766aa23d5d1fc26814",
+                  "text": "Maintain each app"
+                },
+                {
+                  "id": "6ae717766aa23d5d1fc26815",
+                  "text": "One cross-platform product"
+                }
+              ]
+            },
+            {
+              "id": "6ae717766aa23d5d1fc2681a",
+              "question": "How do field users and enterprise customers get what they need?",
+              "chosen": "Two tiers on one codebase",
+              "why": "Lite stays offline and free for the field; Plus carries the paid cloud features. One codebase keeps both in step.",
+              "options": [
+                {
+                  "id": "6ae717766aa23d5d1fc26817",
+                  "text": "One app with everything"
+                },
+                {
+                  "id": "6ae717766aa23d5d1fc26818",
+                  "text": "Two tiers on one codebase"
+                },
+                {
+                  "id": "6ae717766aa23d5d1fc26819",
+                  "text": "Separate apps"
+                }
+              ]
+            },
+            {
+              "id": "6ae717766aa23d5d1fc2681d",
+              "question": "How are instrument settings changed in production?",
+              "chosen": "An automated BLE settings tool",
+              "why": "It cut manual production effort by roughly 99% and freed the internal and support teams.",
+              "options": [
+                {
+                  "id": "6ae717766aa23d5d1fc2681b",
+                  "text": "By hand, menu by menu"
+                },
+                {
+                  "id": "6ae717766aa23d5d1fc2681c",
+                  "text": "An automated BLE settings tool"
+                }
+              ]
+            }
+          ],
+          "comparison": {
+            "beforeTitle": "Before",
+            "afterTitle": "After",
+            "before": [
+              {
+                "id": "6ae717766aa23d5d1fc2681e",
+                "text": "Several legacy apps"
+              },
+              {
+                "id": "6ae717766aa23d5d1fc2681f",
+                "text": "Settings changed by hand"
+              },
+              {
+                "id": "6ae717766aa23d5d1fc26820",
+                "text": "One offering for everyone"
+              }
+            ],
+            "after": [
+              {
+                "id": "6ae717766aa23d5d1fc26821",
+                "text": "One app on Android, iOS and Windows"
+              },
+              {
+                "id": "6ae717766aa23d5d1fc26822",
+                "text": "50+ settings applied over BLE"
+              },
+              {
+                "id": "6ae717766aa23d5d1fc26823",
+                "text": "Free Lite and paid Plus tiers"
+              }
+            ],
+            "beforeImage": null,
+            "afterImage": null
+          }
+        },
+        "resume": [],
+        "architecture": {
+          "nodes": [],
+          "edges": [],
+          "trace": []
+        },
+        "profiles": [
+          "flutter",
+          "product"
+        ],
+        "overrides": [
+          {
+            "id": "6ae717766aa23d5d1fc26827",
+            "profile": "product",
+            "title": null,
+            "summary": null,
+            "order": null,
+            "featured": false,
+            "highlights": [
+              {
+                "id": "6ae717766aa23d5d1fc26824",
+                "text": "Proof of concept to production MVP"
+              },
+              {
+                "id": "6ae717766aa23d5d1fc26825",
+                "text": "Free and paid tiers on one codebase"
+              },
+              {
+                "id": "6ae717766aa23d5d1fc26826",
+                "text": "~99% less manual settings effort"
+              }
+            ]
+          },
+          {
+            "id": "6b0c1feafff505e5330fc018",
+            "profile": "flutter",
+            "title": null,
+            "summary": null,
+            "order": 1,
+            "featured": false,
+            "highlights": []
+          }
+        ],
+        "_seed": false,
+        "updatedAt": "2026-11-29T12:51:54.160Z",
+        "createdAt": "2026-10-31T19:17:48.799Z",
+        "_status": "published"
+      },
+      {
+        "id": 4,
+        "title": "Mosaic: this portfolio platform",
+        "slug": "mosaic",
+        "summary": "One monorepo for a personal site with several profiles, a brand site, a headless admin, a public demo admin and a contact service.",
+        "body": {
+          "root": {
+            "type": "root",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "tag": "h2",
+                "type": "heading",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "The problem",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": "ltr"
+              },
+              {
+                "type": "paragraph",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "Five portfolio profiles and a brand site, each with its own look, but one place to write content and no server to run or pay for.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": "ltr",
+                "textStyle": "",
+                "textFormat": 0
+              },
+              {
+                "tag": "h2",
+                "type": "heading",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "The approach",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": "ltr"
+              },
+              {
+                "type": "paragraph",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "Payload is the only writer. A build step exports published content into a typed snapshot, and both Next.js sites are static exports built from it, so nothing calls the admin at runtime.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": "ltr",
+                "textStyle": "",
+                "textFormat": 0
+              },
+              {
+                "type": "paragraph",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "Environments are separated by code, not care: seeded documents carry a flag, the seed refuses the production database, and a production build fails if the snapshot contains seed data.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": "ltr",
+                "textStyle": "",
+                "textFormat": 0
+              },
+              {
+                "type": "paragraph",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "The contact form posts to a Cloudflare Worker that checks Turnstile and a honeypot, validates with Zod, inserts into Postgres as a role that can only insert inquiries, and sends one email.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": "ltr",
+                "textStyle": "",
+                "textFormat": 0
+              },
+              {
+                "tag": "h2",
+                "type": "heading",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "The outcome",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": "ltr"
+              },
+              {
+                "type": "paragraph",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "Publishing is a button in the local admin that starts a GitHub Actions deploy to GitHub Pages. A public demo admin, reset every night, lets anyone look around as a read-only reviewer.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": "ltr",
+                "textStyle": "",
+                "textFormat": 0
+              }
+            ],
+            "direction": "ltr"
+          }
+        },
+        "role": "Sole developer",
+        "team": null,
+        "period": {
+          "start": "2026-10-01T00:00:00.000Z",
+          "end": null
+        },
+        "platforms": [
+          "web"
+        ],
+        "tech": [
+          {
+            "id": 14,
+            "name": "Next.js",
+            "kind": "framework",
+            "_seed": false,
+            "updatedAt": "2026-10-31T19:24:15.101Z",
+            "createdAt": "2026-10-31T19:16:56.366Z"
+          },
+          {
+            "id": 18,
+            "name": "Payload",
+            "kind": "framework",
+            "_seed": false,
+            "updatedAt": "2026-10-31T19:24:17.238Z",
+            "createdAt": "2026-10-31T19:16:58.125Z"
+          },
+          {
+            "id": 19,
+            "name": "PostgreSQL",
+            "kind": "tool",
+            "_seed": false,
+            "updatedAt": "2026-10-31T19:24:17.762Z",
+            "createdAt": "2026-10-31T19:16:58.567Z"
+          },
+          {
+            "id": 20,
+            "name": "Cloudflare Workers",
+            "kind": "platform",
+            "_seed": false,
+            "updatedAt": "2026-10-31T19:24:18.301Z",
+            "createdAt": "2026-10-31T19:16:58.998Z"
+          },
+          {
+            "id": 15,
+            "name": "TypeScript",
+            "kind": "language",
+            "_seed": false,
+            "updatedAt": "2026-10-31T19:24:15.631Z",
+            "createdAt": "2026-10-31T19:16:56.801Z"
+          },
+          {
+            "id": 21,
+            "name": "GitHub Actions",
+            "kind": "tool",
+            "_seed": false,
+            "updatedAt": "2026-10-31T19:24:18.855Z",
+            "createdAt": "2026-10-31T19:16:59.421Z"
+          }
+        ],
+        "links": {
+          "store": [],
+          "repo": "https://github.com/uveshm003/mosaic",
+          "live": "https://uveshm003.github.io",
+          "video": null,
+          "demoAdmin": true
+        },
+        "demoStatus": "live",
+        "confidentiality": "public",
+        "kind": "open-source",
+        "employer": null,
+        "metrics": [],
+        "media": [],
+        "canvas": {
+          "journey": [],
+          "decisions": [],
+          "comparison": {
+            "beforeTitle": null,
+            "afterTitle": null,
+            "before": [],
+            "after": [],
+            "beforeImage": null,
+            "afterImage": null
+          }
+        },
+        "resume": [],
+        "architecture": {
+          "nodes": [
+            {
+              "id": "6ae640c5ac18f52d27899522",
+              "key": "admin",
+              "label": "Local admin",
+              "tech": "Payload",
+              "kind": "client",
+              "column": 0,
+              "row": 0
+            },
+            {
+              "id": "6ae640c5ac18f52d27899523",
+              "key": "db",
+              "label": "Neon Postgres",
+              "tech": "PostgreSQL",
+              "kind": "data",
+              "column": 1,
+              "row": 1
+            },
+            {
+              "id": "6ae640c5ac18f52d27899524",
+              "key": "ci",
+              "label": "Export & build",
+              "tech": "GitHub Actions",
+              "kind": "service",
+              "column": 2,
+              "row": 0
+            },
+            {
+              "id": "6ae640c5ac18f52d27899525",
+              "key": "pages",
+              "label": "GitHub Pages",
+              "tech": "Next.js",
+              "kind": "external",
+              "column": 3,
+              "row": 0
+            },
+            {
+              "id": "6ae640c5ac18f52d27899526",
+              "key": "visitor",
+              "label": "Visitor",
+              "tech": null,
+              "kind": "client",
+              "column": 3,
+              "row": 1
+            },
+            {
+              "id": "6ae640c5ac18f52d27899527",
+              "key": "worker",
+              "label": "Contact Worker",
+              "tech": "Cloudflare Workers",
+              "kind": "service",
+              "column": 2,
+              "row": 2
+            },
+            {
+              "id": "6ae640c5ac18f52d27899528",
+              "key": "email",
+              "label": "Resend",
+              "tech": null,
+              "kind": "external",
+              "column": 3,
+              "row": 2
+            }
+          ],
+          "edges": [
+            {
+              "id": "6ae640c5ac18f52d27899529",
+              "from": "admin",
+              "to": "db",
+              "label": "writes"
+            },
+            {
+              "id": "6ae640c5ac18f52d2789952a",
+              "from": "admin",
+              "to": "ci",
+              "label": "Publish"
+            },
+            {
+              "id": "6ae640c5ac18f52d2789952b",
+              "from": "ci",
+              "to": "db",
+              "label": "reads published"
+            },
+            {
+              "id": "6ae640c5ac18f52d2789952c",
+              "from": "ci",
+              "to": "pages",
+              "label": "deploys"
+            },
+            {
+              "id": "6ae640c5ac18f52d2789952d",
+              "from": "visitor",
+              "to": "worker",
+              "label": "contact form"
+            },
+            {
+              "id": "6ae640c5ac18f52d2789952e",
+              "from": "worker",
+              "to": "db",
+              "label": "INSERT"
+            },
+            {
+              "id": "6ae640c5ac18f52d2789952f",
+              "from": "worker",
+              "to": "email",
+              "label": "notify"
+            }
+          ],
+          "trace": [
+            {
+              "id": "6ae640c5ac18f52d27899530",
+              "from": "visitor",
+              "to": "worker",
+              "label": "Submit the contact form",
+              "code": null
+            },
+            {
+              "id": "6ae640c5ac18f52d27899531",
+              "from": "worker",
+              "to": "db",
+              "label": "Store the inquiry",
+              "code": null
+            },
+            {
+              "id": "6ae640c5ac18f52d27899532",
+              "from": "worker",
+              "to": "email",
+              "label": "Send one notification",
+              "code": null
+            },
+            {
+              "id": "6ae640c5ac18f52d27899533",
+              "from": "worker",
+              "to": "visitor",
+              "label": "200, message received",
+              "code": null
+            }
+          ]
+        },
+        "profiles": [
+          "fullstack"
+        ],
+        "overrides": [],
+        "_seed": false,
+        "updatedAt": "2026-11-29T13:20:09.650Z",
+        "createdAt": "2026-10-31T19:17:47.055Z",
+        "_status": "published"
+      },
+      {
+        "id": 3,
+        "title": "Atomic Dev Tools",
+        "slug": "atomic-dev-tools",
+        "summary": "44 developer utilities in one fast web app, from JSON and JWT tools to cron and timezone helpers. 43 of them run entirely in the browser.",
+        "body": {
+          "root": {
+            "type": "root",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "tag": "h2",
+                "type": "heading",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "The problem",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": "ltr"
+              },
+              {
+                "type": "paragraph",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "Small, everyday jobs like decoding a JWT, formatting JSON, checking a CIDR range or converting a timestamp meant opening a slow desktop app or pasting tokens and API responses into an ad-heavy third-party site. I wanted one place with no load time, no account and no data leaving the browser.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": "ltr",
+                "textStyle": "",
+                "textFormat": 0
+              },
+              {
+                "tag": "h2",
+                "type": "heading",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "The approach",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": "ltr"
+              },
+              {
+                "tag": "ul",
+                "type": "list",
+                "start": 1,
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "type": "listitem",
+                    "value": 1,
+                    "format": "",
+                    "indent": 0,
+                    "version": 1,
+                    "children": [
+                      {
+                        "mode": "normal",
+                        "text": "A Next.js and TypeScript app in a Turborepo and pnpm monorepo, with a shared tool registry and a fixed set of nine categories.",
+                        "type": "text",
+                        "style": "",
+                        "detail": 0,
+                        "format": 0,
+                        "version": 1
+                      }
+                    ],
+                    "direction": "ltr"
+                  },
+                  {
+                    "type": "listitem",
+                    "value": 2,
+                    "format": "",
+                    "indent": 0,
+                    "version": 1,
+                    "children": [
+                      {
+                        "mode": "normal",
+                        "text": "43 of the 44 tools run client-side, including bcrypt, Argon2, HMAC and JWT signing. The one exception is the port checker, which needs a server to open a TCP socket.",
+                        "type": "text",
+                        "style": "",
+                        "detail": 0,
+                        "format": 0,
+                        "version": 1
+                      }
+                    ],
+                    "direction": "ltr"
+                  },
+                  {
+                    "type": "listitem",
+                    "value": 3,
+                    "format": "",
+                    "indent": 0,
+                    "version": 1,
+                    "children": [
+                      {
+                        "mode": "normal",
+                        "text": "Heavy dependencies, such as a tokenizer of about 1 MB, are imported only by the page that needs them, so they don’t bloat the shared bundle.",
+                        "type": "text",
+                        "style": "",
+                        "detail": 0,
+                        "format": 0,
+                        "version": 1
+                      }
+                    ],
+                    "direction": "ltr"
+                  },
+                  {
+                    "type": "listitem",
+                    "value": 4,
+                    "format": "",
+                    "indent": 0,
+                    "version": 1,
+                    "children": [
+                      {
+                        "mode": "normal",
+                        "text": "The FFmpeg tools build commands rather than process video in the browser, which keeps the app fully static.",
+                        "type": "text",
+                        "style": "",
+                        "detail": 0,
+                        "format": 0,
+                        "version": 1
+                      }
+                    ],
+                    "direction": "ltr"
+                  },
+                  {
+                    "type": "listitem",
+                    "value": 5,
+                    "format": "",
+                    "indent": 0,
+                    "version": 1,
+                    "children": [
+                      {
+                        "mode": "normal",
+                        "text": "A generator command scaffolds each new tool with the same two-file pattern.",
+                        "type": "text",
+                        "style": "",
+                        "detail": 0,
+                        "format": 0,
+                        "version": 1
+                      }
+                    ],
+                    "direction": "ltr"
+                  }
+                ],
+                "listType": "bullet",
+                "direction": "ltr"
+              },
+              {
+                "tag": "h2",
+                "type": "heading",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "Where it is",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": "ltr"
+              },
+              {
+                "type": "paragraph",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "Feature-complete and in daily use locally. Not deployed publicly yet.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": "ltr",
+                "textStyle": "",
+                "textFormat": 0
+              }
+            ],
+            "direction": "ltr"
+          }
+        },
+        "role": "Sole developer",
+        "team": null,
+        "period": {
+          "start": null,
+          "end": null
+        },
+        "platforms": [
+          "web"
+        ],
+        "tech": [
+          {
+            "id": 14,
+            "name": "Next.js",
+            "kind": "framework",
+            "_seed": false,
+            "updatedAt": "2026-10-31T19:24:15.101Z",
+            "createdAt": "2026-10-31T19:16:56.366Z"
+          },
+          {
+            "id": 15,
+            "name": "TypeScript",
+            "kind": "language",
+            "_seed": false,
+            "updatedAt": "2026-10-31T19:24:15.631Z",
+            "createdAt": "2026-10-31T19:16:56.801Z"
+          },
+          {
+            "id": 16,
+            "name": "Turborepo",
+            "kind": "tool",
+            "_seed": false,
+            "updatedAt": "2026-10-31T19:24:16.170Z",
+            "createdAt": "2026-10-31T19:16:57.246Z"
+          },
+          {
+            "id": 17,
+            "name": "pnpm",
+            "kind": "tool",
+            "_seed": false,
+            "updatedAt": "2026-10-31T19:24:16.707Z",
+            "createdAt": "2026-10-31T19:16:57.701Z"
+          }
+        ],
+        "links": {
+          "store": [],
+          "repo": null,
+          "live": null,
+          "video": null,
+          "demoAdmin": false
+        },
+        "demoStatus": "private",
+        "confidentiality": "public",
+        "kind": "personal",
+        "employer": null,
+        "metrics": [],
+        "media": [],
+        "canvas": {
+          "journey": [],
+          "decisions": [],
+          "comparison": {
+            "beforeTitle": null,
+            "afterTitle": null,
+            "before": [],
+            "after": [],
+            "beforeImage": null,
+            "afterImage": null
+          }
+        },
+        "resume": [
+          {
+            "id": "6ae640c4ac18f52d27899519",
+            "title": null,
+            "order": 2,
+            "tagline": "developer product, Next.js",
+            "variants": [
+              "product-company"
+            ],
+            "bullets": [
+              {
+                "id": "6ae640c4ac18f52d27899518",
+                "text": "Built a zero-install web suite of 44 developer utilities so common tasks live in one fast, ad-free place."
+              }
+            ]
+          },
+          {
+            "id": "6ae640c4ac18f52d2789951b",
+            "title": null,
+            "order": 7,
+            "tagline": "Next.js, TypeScript, Turborepo, pnpm",
+            "variants": [
+              "flutter",
+              "android",
+              "fullstack"
+            ],
+            "bullets": [
+              {
+                "id": "6ae640c4ac18f52d2789951a",
+                "text": "Browser-based suite of 44 developer utilities (JSON and CSV formatting, JWT and hash tools, timezone and cron helpers), 43 running fully client-side, built in a Turborepo monorepo with a CLI generator that scaffolds each new tool in minutes."
+              }
+            ]
+          },
+          {
+            "id": "6ae640c4ac18f52d2789951d",
+            "title": null,
+            "order": 9,
+            "tagline": "Next.js, TypeScript, Turborepo",
+            "variants": [
+              "broad"
+            ],
+            "bullets": [
+              {
+                "id": "6ae640c4ac18f52d2789951c",
+                "text": "Browser-based suite of 44 developer utilities, 43 fully client-side, in a Turborepo monorepo with a tool-scaffolding CLI."
+              }
+            ]
+          }
+        ],
+        "architecture": {
+          "nodes": [],
+          "edges": [],
+          "trace": []
+        },
+        "profiles": [
+          "fullstack"
+        ],
+        "overrides": [
+          {
+            "id": "6ae640c4ac18f52d27899521",
+            "profile": "fullstack",
+            "title": null,
+            "summary": null,
+            "order": null,
+            "featured": false,
+            "highlights": [
+              {
+                "id": "6ae640c4ac18f52d2789951e",
+                "text": "44 tools, 43 fully client-side"
+              },
+              {
+                "id": "6ae640c4ac18f52d2789951f",
+                "text": "Per-route code splitting for heavy dependencies"
+              },
+              {
+                "id": "6ae640c4ac18f52d27899520",
+                "text": "A generator that scaffolds each new tool"
+              }
+            ]
+          }
+        ],
+        "_seed": false,
+        "updatedAt": "2026-11-01T10:32:22.224Z",
+        "createdAt": "2026-10-31T19:17:45.044Z",
+        "_status": "published"
+      },
+      {
+        "id": 2,
+        "title": "SpeakUp",
+        "slug": "speakup",
+        "summary": "An offline-first Flutter app for practising spoken English in timed card-draw sessions. No account and no internet needed.",
+        "body": {
+          "root": {
+            "type": "root",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "tag": "h2",
+                "type": "heading",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "The problem",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": "ltr"
+              },
+              {
+                "type": "paragraph",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "Speaking practice works best as short, repeatable drills: a prompt, a time limit and a way to listen back. Most language apps need a connection, an account or a subscription before you can start.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": "ltr",
+                "textStyle": "",
+                "textFormat": 0
+              },
+              {
+                "type": "paragraph",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "SpeakUp works entirely offline, so a session is never held up by a connection, a login or a server.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": "ltr",
+                "textStyle": "",
+                "textFormat": 0
+              },
+              {
+                "tag": "h2",
+                "type": "heading",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "The approach",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": "ltr"
+              },
+              {
+                "tag": "ul",
+                "type": "list",
+                "start": 1,
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "type": "listitem",
+                    "value": 1,
+                    "format": "",
+                    "indent": 0,
+                    "version": 1,
+                    "children": [
+                      {
+                        "mode": "normal",
+                        "text": "Feature-based clean architecture across 11 features, with the presentation layer talking only to BLoC and domain entities, never to the data layer.",
+                        "type": "text",
+                        "style": "",
+                        "detail": 0,
+                        "format": 0,
+                        "version": 1
+                      }
+                    ],
+                    "direction": "ltr"
+                  },
+                  {
+                    "type": "listitem",
+                    "value": 2,
+                    "format": "",
+                    "indent": 0,
+                    "version": 1,
+                    "children": [
+                      {
+                        "mode": "normal",
+                        "text": "Storage picked per access pattern: ObjectBox for the 242-card deck, session history and custom categories; Hive for settings and challenge progress.",
+                        "type": "text",
+                        "style": "",
+                        "detail": 0,
+                        "format": 0,
+                        "version": 1
+                      }
+                    ],
+                    "direction": "ltr"
+                  },
+                  {
+                    "type": "listitem",
+                    "value": 3,
+                    "format": "",
+                    "indent": 0,
+                    "version": 1,
+                    "children": [
+                      {
+                        "mode": "normal",
+                        "text": "One codebase for Android, iOS, web and desktop. ObjectBox doesn’t run on the web, so a conditional import lets the web build fall back cleanly.",
+                        "type": "text",
+                        "style": "",
+                        "detail": 0,
+                        "format": 0,
+                        "version": 1
+                      }
+                    ],
+                    "direction": "ltr"
+                  },
+                  {
+                    "type": "listitem",
+                    "value": 4,
+                    "format": "",
+                    "indent": 0,
+                    "version": 1,
+                    "children": [
+                      {
+                        "mode": "normal",
+                        "text": "One GoRouter route tree drives a bottom bar on phones and a navigation rail on wider screens.",
+                        "type": "text",
+                        "style": "",
+                        "detail": 0,
+                        "format": 0,
+                        "version": 1
+                      }
+                    ],
+                    "direction": "ltr"
+                  },
+                  {
+                    "type": "listitem",
+                    "value": 5,
+                    "format": "",
+                    "indent": 0,
+                    "version": 1,
+                    "children": [
+                      {
+                        "mode": "normal",
+                        "text": "On-device audio recording and playback for self-review, with no network calls anywhere in the core app.",
+                        "type": "text",
+                        "style": "",
+                        "detail": 0,
+                        "format": 0,
+                        "version": 1
+                      }
+                    ],
+                    "direction": "ltr"
+                  },
+                  {
+                    "type": "listitem",
+                    "value": 6,
+                    "format": "",
+                    "indent": 0,
+                    "version": 1,
+                    "children": [
+                      {
+                        "mode": "normal",
+                        "text": "BLoC logic tested with bloc_test and mocktail.",
+                        "type": "text",
+                        "style": "",
+                        "detail": 0,
+                        "format": 0,
+                        "version": 1
+                      }
+                    ],
+                    "direction": "ltr"
+                  }
+                ],
+                "listType": "bullet",
+                "direction": "ltr"
+              },
+              {
+                "tag": "h2",
+                "type": "heading",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "Where it is",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": "ltr"
+              },
+              {
+                "type": "paragraph",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "In active development; not in the stores yet.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": "ltr",
+                "textStyle": "",
+                "textFormat": 0
+              }
+            ],
+            "direction": "ltr"
+          }
+        },
+        "role": "Sole developer",
+        "team": null,
+        "period": {
+          "start": null,
+          "end": null
+        },
+        "platforms": [
+          "android",
+          "ios"
+        ],
+        "tech": [
+          {
+            "id": 1,
+            "name": "Flutter",
+            "kind": "framework",
+            "_seed": false,
+            "updatedAt": "2026-10-31T19:24:07.896Z",
+            "createdAt": "2026-10-31T19:16:50.515Z"
+          },
+          {
+            "id": 2,
+            "name": "Dart",
+            "kind": "language",
+            "_seed": false,
+            "updatedAt": "2026-10-31T19:24:08.582Z",
+            "createdAt": "2026-10-31T19:16:50.964Z"
+          },
+          {
+            "id": 10,
+            "name": "BLoC",
+            "kind": "framework",
+            "_seed": false,
+            "updatedAt": "2026-10-31T19:24:12.949Z",
+            "createdAt": "2026-10-31T19:16:54.607Z"
+          },
+          {
+            "id": 11,
+            "name": "ObjectBox",
+            "kind": "tool",
+            "_seed": false,
+            "updatedAt": "2026-10-31T19:24:13.480Z",
+            "createdAt": "2026-10-31T19:16:55.059Z"
+          },
+          {
+            "id": 12,
+            "name": "Hive",
+            "kind": "tool",
+            "_seed": false,
+            "updatedAt": "2026-10-31T19:24:14.023Z",
+            "createdAt": "2026-10-31T19:16:55.491Z"
+          },
+          {
+            "id": 13,
+            "name": "GoRouter",
+            "kind": "tool",
+            "_seed": false,
+            "updatedAt": "2026-10-31T19:24:14.563Z",
+            "createdAt": "2026-10-31T19:16:55.929Z"
+          }
+        ],
+        "links": {
+          "store": [],
+          "repo": "https://github.com/uveshm003/speakup",
+          "live": null,
+          "video": null,
+          "demoAdmin": false
+        },
+        "demoStatus": "repo-only",
+        "confidentiality": "public",
+        "kind": "personal",
+        "employer": null,
+        "metrics": [],
+        "media": [],
+        "canvas": {
+          "journey": [],
+          "decisions": [
+            {
+              "id": "6ae717846aa23d5d1fc26844",
+              "question": "Does practice need an account or a connection?",
+              "chosen": "Fully offline, no account",
+              "why": "A drill should start in a second, anywhere, with nothing in the way.",
+              "options": [
+                {
+                  "id": "6ae717846aa23d5d1fc26842",
+                  "text": "Account and sync"
+                },
+                {
+                  "id": "6ae717846aa23d5d1fc26843",
+                  "text": "Fully offline, no account"
+                }
+              ]
+            }
+          ],
+          "comparison": {
+            "beforeTitle": "Typical language app",
+            "afterTitle": "SpeakUp",
+            "before": [
+              {
+                "id": "6ae717846aa23d5d1fc26845",
+                "text": "Needs a connection"
+              },
+              {
+                "id": "6ae717846aa23d5d1fc26846",
+                "text": "Account before the first lesson"
+              },
+              {
+                "id": "6ae717846aa23d5d1fc26847",
+                "text": "Often a subscription"
+              }
+            ],
+            "after": [
+              {
+                "id": "6ae717846aa23d5d1fc26848",
+                "text": "Works fully offline"
+              },
+              {
+                "id": "6ae717846aa23d5d1fc26849",
+                "text": "No account"
+              },
+              {
+                "id": "6ae717846aa23d5d1fc2684a",
+                "text": "Record and play back on the device"
+              }
+            ],
+            "beforeImage": null,
+            "afterImage": null
+          }
+        },
+        "resume": [
+          {
+            "id": "6ae640c3ac18f52d2789950f",
+            "title": null,
+            "order": 1,
+            "tagline": "consumer app, Flutter",
+            "variants": [
+              "product-company"
+            ],
+            "bullets": [
+              {
+                "id": "6ae640c3ac18f52d2789950e",
+                "text": "Designed an offline-first spoken-English practice app that needs no account or internet, built for low-friction daily practice for learners."
+              }
+            ]
+          },
+          {
+            "id": "6ae640c3ac18f52d27899511",
+            "title": null,
+            "order": 6,
+            "tagline": "Flutter, BLoC, ObjectBox, Hive",
+            "variants": [
+              "broad",
+              "flutter",
+              "android"
+            ],
+            "bullets": [
+              {
+                "id": "6ae640c3ac18f52d27899510",
+                "text": "Offline-first spoken-English practice app for Android and iOS that runs with no account or internet: feature-based architecture across 11 features, ObjectBox for the 242-card deck and session history, Hive for light settings, and on-device audio record and playback for self-review."
+              }
+            ]
+          },
+          {
+            "id": "6ae640c3ac18f52d27899513",
+            "title": null,
+            "order": 8,
+            "tagline": "Flutter, BLoC, ObjectBox, Hive",
+            "variants": [
+              "fullstack"
+            ],
+            "bullets": [
+              {
+                "id": "6ae640c3ac18f52d27899512",
+                "text": "Offline-first spoken-English practice app for Android and iOS that runs with no account or internet: feature-based architecture across 11 features, ObjectBox for the 242-card deck and session history, Hive for light settings, and on-device audio record and playback for self-review."
+              }
+            ]
+          }
+        ],
+        "architecture": {
+          "nodes": [],
+          "edges": [],
+          "trace": []
+        },
+        "profiles": [
+          "flutter",
+          "product"
+        ],
+        "overrides": [
+          {
+            "id": "6ae640c3ac18f52d27899517",
+            "profile": "flutter",
+            "title": null,
+            "summary": null,
+            "order": 4,
+            "featured": false,
+            "highlights": [
+              {
+                "id": "6ae640c3ac18f52d27899514",
+                "text": "Works fully offline, with no account"
+              },
+              {
+                "id": "6ae640c3ac18f52d27899515",
+                "text": "11 features on a layered architecture"
+              },
+              {
+                "id": "6ae640c3ac18f52d27899516",
+                "text": "ObjectBox and Hive, chosen per access pattern"
+              }
+            ]
+          },
+          {
+            "id": "6ae717846aa23d5d1fc2684e",
+            "profile": "product",
+            "title": null,
+            "summary": null,
+            "order": null,
+            "featured": false,
+            "highlights": [
+              {
+                "id": "6ae717846aa23d5d1fc2684b",
+                "text": "Offline-first by design"
+              },
+              {
+                "id": "6ae717846aa23d5d1fc2684c",
+                "text": "No account, no friction"
+              },
+              {
+                "id": "6ae717846aa23d5d1fc2684d",
+                "text": "On-device self-review"
+              }
+            ]
+          }
+        ],
+        "_seed": false,
+        "updatedAt": "2026-11-29T12:52:01.667Z",
+        "createdAt": "2026-10-31T19:17:43.072Z",
+        "_status": "published"
+      },
+      {
+        "id": 1,
+        "title": "QuickServe",
+        "slug": "quickserve",
+        "summary": "A two-sided home-services marketplace: a Flutter app where customers book and pay for a service, and a Spring Boot backend that dispatches each order to service partners.",
+        "body": {
+          "root": {
+            "type": "root",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "tag": "h2",
+                "type": "heading",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "The problem",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": "ltr"
+              },
+              {
+                "type": "paragraph",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "Booking a cleaning, repair or appliance service usually means calling around or using a classifieds listing, with no guaranteed availability, no clear pricing and no accountability once someone turns up.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": "ltr",
+                "textStyle": "",
+                "textFormat": 0
+              },
+              {
+                "type": "paragraph",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "QuickServe models the alternative end to end: the customer picks a service with a price checked on the server, books a slot, pays online or cash on delivery, and the order goes to a pool of partners who can accept or decline. The customer then chooses among the partners who accepted.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": "ltr",
+                "textStyle": "",
+                "textFormat": 0
+              },
+              {
+                "tag": "h2",
+                "type": "heading",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "The approach",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": "ltr"
+              },
+              {
+                "tag": "ul",
+                "type": "list",
+                "start": 1,
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "type": "listitem",
+                    "value": 1,
+                    "format": "",
+                    "indent": 0,
+                    "version": 1,
+                    "children": [
+                      {
+                        "mode": "normal",
+                        "text": "The backend uses clean, hexagonal architecture (Spring Boot 3, Java 21). Orders, payments, partners and users have no framework dependencies; MySQL, Redis, Razorpay, AWS SQS and Firebase each sit behind a port with an adapter.",
+                        "type": "text",
+                        "style": "",
+                        "detail": 0,
+                        "format": 0,
+                        "version": 1
+                      }
+                    ],
+                    "direction": "ltr"
+                  },
+                  {
+                    "type": "listitem",
+                    "value": 2,
+                    "format": "",
+                    "indent": 0,
+                    "version": 1,
+                    "children": [
+                      {
+                        "mode": "normal",
+                        "text": "Dispatch is a real matching workflow on an explicit state machine, from pending through dispatching, partner assigned and confirmed, ongoing, to completed or cancelled. Payment status is tracked separately from order status.",
+                        "type": "text",
+                        "style": "",
+                        "detail": 0,
+                        "format": 0,
+                        "version": 1
+                      }
+                    ],
+                    "direction": "ltr"
+                  },
+                  {
+                    "type": "listitem",
+                    "value": 3,
+                    "format": "",
+                    "indent": 0,
+                    "version": 1,
+                    "children": [
+                      {
+                        "mode": "normal",
+                        "text": "The catalogue is read from Redis, rebuilt on a miss and invalidated by events when a banner or price changes, so cached data doesn’t go stale silently.",
+                        "type": "text",
+                        "style": "",
+                        "detail": 0,
+                        "format": 0,
+                        "version": 1
+                      }
+                    ],
+                    "direction": "ltr"
+                  },
+                  {
+                    "type": "listitem",
+                    "value": 4,
+                    "format": "",
+                    "indent": 0,
+                    "version": 1,
+                    "children": [
+                      {
+                        "mode": "normal",
+                        "text": "Razorpay payments are HMAC-verified twice: the checkout callback from the app and the asynchronous webhook, which is the source of truth.",
+                        "type": "text",
+                        "style": "",
+                        "detail": 0,
+                        "format": 0,
+                        "version": 1
+                      }
+                    ],
+                    "direction": "ltr"
+                  },
+                  {
+                    "type": "listitem",
+                    "value": 5,
+                    "format": "",
+                    "indent": 0,
+                    "version": 1,
+                    "children": [
+                      {
+                        "mode": "normal",
+                        "text": "OTP login issues JWT access and refresh tokens typed at the claim level, so a refresh token can’t be replayed as an access token.",
+                        "type": "text",
+                        "style": "",
+                        "detail": 0,
+                        "format": 0,
+                        "version": 1
+                      }
+                    ],
+                    "direction": "ltr"
+                  },
+                  {
+                    "type": "listitem",
+                    "value": 6,
+                    "format": "",
+                    "indent": 0,
+                    "version": 1,
+                    "children": [
+                      {
+                        "mode": "normal",
+                        "text": "The Flutter app runs on its own design system (colour, type, spacing, radius and shadow tokens) across all 14 screens, with a five-tab shell that keeps each tab’s state and scroll.",
+                        "type": "text",
+                        "style": "",
+                        "detail": 0,
+                        "format": 0,
+                        "version": 1
+                      }
+                    ],
+                    "direction": "ltr"
+                  }
+                ],
+                "listType": "bullet",
+                "direction": "ltr"
+              },
+              {
+                "type": "paragraph",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "One fix worth keeping: newer releases of the Razorpay Flutter plugin broke the Android manifest merge and older ones used a removed API, so the plugin and its native checkout are pinned to a known-good pair, with the reason written down in the repo.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": "ltr",
+                "textStyle": "",
+                "textFormat": 0
+              },
+              {
+                "tag": "h2",
+                "type": "heading",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "Where it is",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": "ltr"
+              },
+              {
+                "type": "paragraph",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "A side project. The backend has been deployed, but there are no real users yet.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": "ltr",
+                "textStyle": "",
+                "textFormat": 0
+              }
+            ],
+            "direction": "ltr"
+          }
+        },
+        "role": "Designed and built the client and the backend",
+        "team": null,
+        "period": {
+          "start": null,
+          "end": null
+        },
+        "platforms": [
+          "android"
+        ],
+        "tech": [
+          {
+            "id": 1,
+            "name": "Flutter",
+            "kind": "framework",
+            "_seed": false,
+            "updatedAt": "2026-10-31T19:24:07.896Z",
+            "createdAt": "2026-10-31T19:16:50.515Z"
+          },
+          {
+            "id": 2,
+            "name": "Dart",
+            "kind": "language",
+            "_seed": false,
+            "updatedAt": "2026-10-31T19:24:08.582Z",
+            "createdAt": "2026-10-31T19:16:50.964Z"
+          },
+          {
+            "id": 3,
+            "name": "Spring Boot",
+            "kind": "framework",
+            "_seed": false,
+            "updatedAt": "2026-10-31T19:24:09.135Z",
+            "createdAt": "2026-10-31T19:16:51.420Z"
+          },
+          {
+            "id": 4,
+            "name": "Java",
+            "kind": "language",
+            "_seed": false,
+            "updatedAt": "2026-10-31T19:24:09.684Z",
+            "createdAt": "2026-10-31T19:16:51.879Z"
+          },
+          {
+            "id": 5,
+            "name": "MySQL",
+            "kind": "tool",
+            "_seed": false,
+            "updatedAt": "2026-10-31T19:24:10.221Z",
+            "createdAt": "2026-10-31T19:16:52.333Z"
+          },
+          {
+            "id": 6,
+            "name": "Redis",
+            "kind": "tool",
+            "_seed": false,
+            "updatedAt": "2026-10-31T19:24:10.757Z",
+            "createdAt": "2026-10-31T19:16:52.768Z"
+          },
+          {
+            "id": 7,
+            "name": "AWS SQS",
+            "kind": "platform",
+            "_seed": false,
+            "updatedAt": "2026-10-31T19:24:11.307Z",
+            "createdAt": "2026-10-31T19:16:53.226Z"
+          },
+          {
+            "id": 8,
+            "name": "Razorpay",
+            "kind": "tool",
+            "_seed": false,
+            "updatedAt": "2026-10-31T19:24:11.850Z",
+            "createdAt": "2026-10-31T19:16:53.661Z"
+          },
+          {
+            "id": 9,
+            "name": "Firebase",
+            "kind": "platform",
+            "_seed": false,
+            "updatedAt": "2026-10-31T19:24:12.398Z",
+            "createdAt": "2026-10-31T19:16:54.159Z"
+          }
+        ],
+        "links": {
+          "store": [],
+          "repo": null,
+          "live": null,
+          "video": null,
+          "demoAdmin": false
+        },
+        "demoStatus": "private",
+        "confidentiality": "public",
+        "kind": "personal",
+        "employer": null,
+        "metrics": [],
+        "media": [],
+        "canvas": {
+          "journey": [
+            {
+              "id": "6ae7177f6aa23d5d1fc26833",
+              "stage": "Discover",
+              "userDoes": "Browses verified services",
+              "pain": "Calling around or classifieds listings",
+              "fix": "A catalogue of verified services"
+            },
+            {
+              "id": "6ae7177f6aa23d5d1fc26834",
+              "stage": "Book",
+              "userDoes": "Picks a service and a slot",
+              "pain": "Unclear pricing",
+              "fix": "The price is checked on the server"
+            },
+            {
+              "id": "6ae7177f6aa23d5d1fc26835",
+              "stage": "Pay",
+              "userDoes": "Pays online or cash on delivery",
+              "pain": null,
+              "fix": "Razorpay, verified on the callback and the webhook"
+            },
+            {
+              "id": "6ae7177f6aa23d5d1fc26836",
+              "stage": "Match",
+              "userDoes": "Chooses from partners who accepted",
+              "pain": "One unverified provider",
+              "fix": "The order goes to a pool; the customer picks"
+            },
+            {
+              "id": "6ae7177f6aa23d5d1fc26837",
+              "stage": "Service",
+              "userDoes": "Tracks the job to completion",
+              "pain": "No accountability once someone turns up",
+              "fix": "Every order moves through explicit states"
+            }
+          ],
+          "decisions": [
+            {
+              "id": "6ae7177f6aa23d5d1fc2683a",
+              "question": "How does an order find a partner?",
+              "chosen": "Send to a pool; the customer chooses among those who accept",
+              "why": "Partners keep the choice to decline, and the customer still picks who comes.",
+              "options": [
+                {
+                  "id": "6ae7177f6aa23d5d1fc26838",
+                  "text": "Assign one automatically"
+                },
+                {
+                  "id": "6ae7177f6aa23d5d1fc26839",
+                  "text": "Send to a pool; the customer chooses among those who accept"
+                }
+              ]
+            },
+            {
+              "id": "6ae7177f6aa23d5d1fc2683d",
+              "question": "Where is the price decided?",
+              "chosen": "On the server",
+              "why": "The client can’t be trusted with what it charges.",
+              "options": [
+                {
+                  "id": "6ae7177f6aa23d5d1fc2683b",
+                  "text": "In the app"
+                },
+                {
+                  "id": "6ae7177f6aa23d5d1fc2683c",
+                  "text": "On the server"
+                }
+              ]
+            }
+          ],
+          "comparison": {
+            "beforeTitle": null,
+            "afterTitle": null,
+            "before": [],
+            "after": [],
+            "beforeImage": null,
+            "afterImage": null
+          }
+        },
+        "resume": [
+          {
+            "id": "6ae640c1ac18f52d278994ea",
+            "title": null,
+            "order": 0,
+            "tagline": "two-sided marketplace, Flutter, Spring Boot",
+            "variants": [
+              "product-company"
+            ],
+            "bullets": [
+              {
+                "id": "6ae640c1ac18f52d278994e8",
+                "text": "Designed a two-sided home-services marketplace from scratch, defining the core flows: service discovery, slot booking, in-app payment, and live job tracking."
+              },
+              {
+                "id": "6ae640c1ac18f52d278994e9",
+                "text": "Built the product end to end, client and backend, including the payments integration and a reusable 14-screen design system."
+              }
+            ]
+          },
+          {
+            "id": "6ae640c1ac18f52d278994ed",
+            "title": null,
+            "order": 3,
+            "tagline": "Spring Boot (Java 21), Flutter, MySQL, Redis, Razorpay",
+            "variants": [
+              "fullstack"
+            ],
+            "bullets": [
+              {
+                "id": "6ae640c1ac18f52d278994eb",
+                "text": "Designed and built a Spring Boot backend and Flutter client for a two-sided home-services marketplace, using clean and hexagonal architecture with a framework-free domain and ports and adapters for MySQL, Redis, Razorpay, and Firebase."
+              },
+              {
+                "id": "6ae640c1ac18f52d278994ec",
+                "text": "Modeled order dispatch as an asynchronous, queue-based state machine with independently tracked payment status, and secured payments with HMAC verification of the client callback and webhook plus JWT access and refresh tokens."
+              }
+            ]
+          },
+          {
+            "id": "6ae640c1ac18f52d278994f0",
+            "title": null,
+            "order": 4,
+            "tagline": "Flutter, Dart, Razorpay, Clean Architecture",
+            "variants": [
+              "flutter",
+              "android"
+            ],
+            "bullets": [
+              {
+                "id": "6ae640c1ac18f52d278994ee",
+                "text": "Built the customer app for an Urban-Company-style home-services marketplace: browse verified services, book a slot, pay in-app, and track the job live."
+              },
+              {
+                "id": "6ae640c1ac18f52d278994ef",
+                "text": "Shipped a reusable 14-screen design system, a state-preserving tab shell, OTP login, and Razorpay checkout, and fixed a stubborn Android build failure in the payments SDK to keep releases stable across dependency updates."
+              }
+            ]
+          },
+          {
+            "id": "6ae640c1ac18f52d278994f2",
+            "title": null,
+            "order": 5,
+            "tagline": "Flutter, Spring Boot, MySQL, Redis, Razorpay",
+            "variants": [
+              "broad"
+            ],
+            "bullets": [
+              {
+                "id": "6ae640c1ac18f52d278994f1",
+                "text": "Two-sided home-services marketplace built end to end: a Spring Boot backend (clean and hexagonal architecture, queue-based order dispatch, HMAC-secured Razorpay payments, JWT) and a Flutter client with a 14-screen design system."
+              }
+            ]
+          }
+        ],
+        "architecture": {
+          "nodes": [
+            {
+              "id": "6ae640c1ac18f52d278994f3",
+              "key": "app",
+              "label": "Customer app",
+              "tech": "Flutter",
+              "kind": "client",
+              "column": 0,
+              "row": 0
+            },
+            {
+              "id": "6ae640c1ac18f52d278994f4",
+              "key": "api",
+              "label": "Spring Boot API",
+              "tech": "Spring Boot",
+              "kind": "service",
+              "column": 1,
+              "row": 0
+            },
+            {
+              "id": "6ae640c1ac18f52d278994f5",
+              "key": "db",
+              "label": "MySQL",
+              "tech": "MySQL",
+              "kind": "data",
+              "column": 2,
+              "row": 0
+            },
+            {
+              "id": "6ae640c1ac18f52d278994f6",
+              "key": "cache",
+              "label": "Catalogue cache",
+              "tech": "Redis",
+              "kind": "data",
+              "column": 2,
+              "row": 1
+            },
+            {
+              "id": "6ae640c1ac18f52d278994f7",
+              "key": "queue",
+              "label": "Order dispatch",
+              "tech": "AWS SQS",
+              "kind": "queue",
+              "column": 1,
+              "row": 1
+            },
+            {
+              "id": "6ae640c1ac18f52d278994f8",
+              "key": "pay",
+              "label": "Razorpay",
+              "tech": "Razorpay",
+              "kind": "external",
+              "column": 0,
+              "row": 1
+            },
+            {
+              "id": "6ae640c1ac18f52d278994f9",
+              "key": "fb",
+              "label": "Firebase",
+              "tech": "Firebase",
+              "kind": "external",
+              "column": 2,
+              "row": 2
+            }
+          ],
+          "edges": [
+            {
+              "id": "6ae640c1ac18f52d278994fa",
+              "from": "app",
+              "to": "api",
+              "label": "REST, JWT"
+            },
+            {
+              "id": "6ae640c1ac18f52d278994fb",
+              "from": "api",
+              "to": "db",
+              "label": "orders, users"
+            },
+            {
+              "id": "6ae640c1ac18f52d278994fc",
+              "from": "api",
+              "to": "cache",
+              "label": "catalogue"
+            },
+            {
+              "id": "6ae640c1ac18f52d278994fd",
+              "from": "api",
+              "to": "queue",
+              "label": "dispatch"
+            },
+            {
+              "id": "6ae640c1ac18f52d278994fe",
+              "from": "app",
+              "to": "pay",
+              "label": "checkout"
+            },
+            {
+              "id": "6ae640c1ac18f52d278994ff",
+              "from": "pay",
+              "to": "api",
+              "label": "webhook"
+            },
+            {
+              "id": "6ae640c1ac18f52d27899500",
+              "from": "api",
+              "to": "fb",
+              "label": null
+            }
+          ],
+          "trace": [
+            {
+              "id": "6ae640c1ac18f52d27899501",
+              "from": "app",
+              "to": "api",
+              "label": "Place the order; the server checks the price",
+              "code": null
+            },
+            {
+              "id": "6ae640c1ac18f52d27899502",
+              "from": "api",
+              "to": "db",
+              "label": "Save the order as pending",
+              "code": null
+            },
+            {
+              "id": "6ae640c1ac18f52d27899503",
+              "from": "api",
+              "to": "queue",
+              "label": "Send it to partners to accept or decline",
+              "code": null
+            },
+            {
+              "id": "6ae640c1ac18f52d27899504",
+              "from": "app",
+              "to": "pay",
+              "label": "Pay at checkout",
+              "code": null
+            },
+            {
+              "id": "6ae640c1ac18f52d27899505",
+              "from": "pay",
+              "to": "api",
+              "label": "Webhook, HMAC-verified, marks it paid",
+              "code": null
+            }
+          ]
+        },
+        "profiles": [
+          "fullstack",
+          "flutter",
+          "product"
+        ],
+        "overrides": [
+          {
+            "id": "6ae640c1ac18f52d27899509",
+            "profile": "fullstack",
+            "title": null,
+            "summary": null,
+            "order": null,
+            "featured": false,
+            "highlights": [
+              {
+                "id": "6ae640c1ac18f52d27899506",
+                "text": "Clean, hexagonal Spring Boot backend with ports and adapters"
+              },
+              {
+                "id": "6ae640c1ac18f52d27899507",
+                "text": "Queue-based dispatch on an explicit order state machine"
+              },
+              {
+                "id": "6ae640c1ac18f52d27899508",
+                "text": "Payments HMAC-verified on both the callback and the webhook"
+              }
+            ]
+          },
+          {
+            "id": "6ae640c1ac18f52d2789950d",
+            "profile": "flutter",
+            "title": null,
+            "summary": null,
+            "order": 3,
+            "featured": false,
+            "highlights": [
+              {
+                "id": "6ae640c1ac18f52d2789950a",
+                "text": "14 screens on one design system"
+              },
+              {
+                "id": "6ae640c1ac18f52d2789950b",
+                "text": "Five-tab shell that keeps each tab’s state and scroll"
+              },
+              {
+                "id": "6ae640c1ac18f52d2789950c",
+                "text": "OTP login and Razorpay checkout"
+              }
+            ]
+          },
+          {
+            "id": "6ae7177f6aa23d5d1fc26841",
+            "profile": "product",
+            "title": null,
+            "summary": null,
+            "order": null,
+            "featured": false,
+            "highlights": [
+              {
+                "id": "6ae7177f6aa23d5d1fc2683e",
+                "text": "Two-sided marketplace, designed from scratch"
+              },
+              {
+                "id": "6ae7177f6aa23d5d1fc2683f",
+                "text": "Customer picks from partners who accept"
+              },
+              {
+                "id": "6ae7177f6aa23d5d1fc26840",
+                "text": "Server-checked pricing"
+              }
+            ]
+          }
+        ],
+        "_seed": false,
+        "updatedAt": "2026-11-29T12:51:57.551Z",
+        "createdAt": "2026-10-31T19:17:40.658Z",
+        "_status": "published"
+      }
+    ],
+    "posts": [
+      {
+        "id": 3,
+        "title": "Say it out loud: a campaign for SpeakUp",
+        "slug": "speakup-campaign",
+        "site": "brand",
+        "type": "campaign-concept",
+        "body": {
+          "root": {
+            "type": "root",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "type": "paragraph",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "SpeakUp is my offline app for practising spoken English. This is a concept for how I’d launch it.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": "ltr",
+                "textStyle": "",
+                "textFormat": 0
+              },
+              {
+                "tag": "h2",
+                "type": "heading",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "The insight",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": "ltr"
+              },
+              {
+                "type": "paragraph",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "People don’t fail to speak a language because they lack words. They fail because they never practise out loud, and most apps let you avoid it.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": "ltr",
+                "textStyle": "",
+                "textFormat": 0
+              },
+              {
+                "tag": "h2",
+                "type": "heading",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "The idea",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": "ltr"
+              },
+              {
+                "type": "paragraph",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "Say it out loud. Short films of people practising in the places they actually have a spare minute: a bus stop, a queue, a lift. No signal needed, no account, just a card, a timer and your own voice.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": "ltr",
+                "textStyle": "",
+                "textFormat": 0
+              }
+            ],
+            "direction": "ltr"
+          }
+        },
+        "profiles": [],
+        "tags": [
+          "campaign",
+          "speakup"
+        ],
+        "cover": null,
+        "youtubeUrl": null,
+        "references": [],
+        "subject": null,
+        "series": null,
+        "canvas": {
+          "journey": [],
+          "decisions": [],
+          "comparison": {
+            "beforeTitle": null,
+            "afterTitle": null,
+            "before": [],
+            "after": [],
+            "beforeImage": null,
+            "afterImage": null
+          }
+        },
+        "publishedAt": "2026-10-30T00:00:00.000Z",
+        "_seed": false,
+        "updatedAt": "2026-11-01T10:42:17.836Z",
+        "createdAt": "2026-11-01T10:42:17.836Z",
+        "_status": "published"
+      },
+      {
+        "id": 2,
+        "title": "Why an engineer cares about brand",
+        "slug": "engineers-and-brand",
+        "site": "brand",
+        "type": "essay",
+        "body": {
+          "root": {
+            "type": "root",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "type": "paragraph",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "I build apps for a living. Every app is a promise about how something will feel: fast, calm, trustworthy, fun. The brand makes that promise; the product keeps it.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": "ltr",
+                "textStyle": "",
+                "textFormat": 0
+              },
+              {
+                "type": "paragraph",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "When the two drift apart, people notice. A brand that says “effortless” on top of a sign-up form with nine fields is a brand people stop believing.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": "ltr",
+                "textStyle": "",
+                "textFormat": 0
+              },
+              {
+                "type": "paragraph",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "That’s why I care about both. The best work happens when the people writing the promise and the people building it are in the same room.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": "ltr",
+                "textStyle": "",
+                "textFormat": 0
+              }
+            ],
+            "direction": "ltr"
+          }
+        },
+        "profiles": [],
+        "tags": [
+          "brand",
+          "product"
+        ],
+        "cover": null,
+        "youtubeUrl": null,
+        "references": [],
+        "subject": null,
+        "series": null,
+        "canvas": {
+          "journey": [],
+          "decisions": [],
+          "comparison": {
+            "beforeTitle": null,
+            "afterTitle": null,
+            "before": [],
+            "after": [],
+            "beforeImage": null,
+            "afterImage": null
+          }
+        },
+        "publishedAt": "2026-10-31T00:00:00.000Z",
+        "_seed": false,
+        "updatedAt": "2026-11-01T10:42:17.051Z",
+        "createdAt": "2026-11-01T10:42:17.051Z",
+        "_status": "published"
+      },
+      {
+        "id": 1,
+        "title": "Starting with ideas",
+        "slug": "starting-with-ideas",
+        "site": "brand",
+        "type": "essay",
+        "body": {
+          "root": {
+            "type": "root",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "type": "paragraph",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "Most brands start with a logo and a price list. This one starts with ideas: essays, breakdowns of brands I admire, campaign concepts and notes on what I read.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": "ltr",
+                "textStyle": "",
+                "textFormat": 0
+              },
+              {
+                "type": "paragraph",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "For the first year there’s no newsletter, no accounts and nothing for sale. Just the work, in public, so anyone can see how I think about brands before I ever ask them for anything.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": "ltr",
+                "textStyle": "",
+                "textFormat": 0
+              },
+              {
+                "type": "paragraph",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "If it turns into a studio one day, this is where it started.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": "ltr",
+                "textStyle": "",
+                "textFormat": 0
+              }
+            ],
+            "direction": "ltr"
+          }
+        },
+        "profiles": [],
+        "tags": [
+          "brand",
+          "notes"
+        ],
+        "cover": null,
+        "youtubeUrl": null,
+        "references": [],
+        "subject": null,
+        "series": null,
+        "canvas": {
+          "journey": [],
+          "decisions": [],
+          "comparison": {
+            "beforeTitle": null,
+            "afterTitle": null,
+            "before": [],
+            "after": [],
+            "beforeImage": null,
+            "afterImage": null
+          }
+        },
+        "publishedAt": "2026-11-01T00:00:00.000Z",
+        "_seed": false,
+        "updatedAt": "2026-11-01T10:42:16.257Z",
+        "createdAt": "2026-11-01T10:42:16.257Z",
+        "_status": "published"
+      }
+    ],
+    "services": [
+      {
+        "id": 7,
+        "title": "AI-assisted development",
+        "summary": "Ship faster with AI-assisted workflows and automation, with the review and ownership still mine.",
+        "deliverables": [],
+        "typicalTimeline": null,
+        "group": "embed",
+        "order": 6,
+        "_seed": false,
+        "updatedAt": "2026-11-01T10:32:28.581Z",
+        "createdAt": "2026-10-31T19:17:56.185Z",
+        "_status": "published"
+      },
+      {
+        "id": 6,
+        "title": "Forward deployed engineer",
+        "summary": "Work inside your team, close to your users, shipping what they need.",
+        "deliverables": [],
+        "typicalTimeline": null,
+        "group": "embed",
+        "order": 5,
+        "_seed": false,
+        "updatedAt": "2026-11-01T10:32:29.464Z",
+        "createdAt": "2026-10-31T19:17:55.516Z",
+        "_status": "published"
+      },
+      {
+        "id": 5,
+        "title": "Vibe-code cleanup",
+        "summary": "Turn an app written quickly with AI tools into code a team can maintain.",
+        "deliverables": [],
+        "typicalTimeline": null,
+        "group": "fix",
+        "order": 4,
+        "_seed": false,
+        "updatedAt": "2026-11-01T10:32:30.311Z",
+        "createdAt": "2026-10-31T19:17:54.841Z",
+        "_status": "published"
+      },
+      {
+        "id": 4,
+        "title": "MVPs & maintenance",
+        "summary": "Take an idea to a first release, then keep it updated and running.",
+        "deliverables": [],
+        "typicalTimeline": null,
+        "group": "build",
+        "order": 3,
+        "_seed": false,
+        "updatedAt": "2026-11-01T10:32:31.136Z",
+        "createdAt": "2026-10-31T19:17:54.195Z",
+        "_status": "published"
+      },
+      {
+        "id": 3,
+        "title": "Backends & APIs",
+        "summary": "REST and real-time APIs in NestJS, Node.js or Spring Boot, on PostgreSQL, MySQL or MongoDB.",
+        "deliverables": [],
+        "typicalTimeline": null,
+        "group": "build",
+        "order": 2,
+        "_seed": false,
+        "updatedAt": "2026-11-01T10:32:31.943Z",
+        "createdAt": "2026-10-31T19:17:53.515Z",
+        "_status": "published"
+      },
+      {
+        "id": 2,
+        "title": "Web apps & dashboards",
+        "summary": "Web apps and admin dashboards in Next.js or Angular.",
+        "deliverables": [],
+        "typicalTimeline": null,
+        "group": "build",
+        "order": 1,
+        "_seed": false,
+        "updatedAt": "2026-11-01T10:32:32.749Z",
+        "createdAt": "2026-10-31T19:17:52.861Z",
+        "_status": "published"
+      },
+      {
+        "id": 1,
+        "title": "Mobile apps",
+        "summary": "Flutter apps for Android, iOS, Windows and macOS, with native Android where a feature needs it.",
+        "deliverables": [],
+        "typicalTimeline": null,
+        "group": "build",
+        "order": 0,
+        "_seed": false,
+        "updatedAt": "2026-11-29T12:51:49.303Z",
+        "createdAt": "2026-10-31T19:17:52.195Z",
+        "_status": "published"
+      }
+    ],
+    "testimonials": [],
+    "experience": [
+      {
+        "id": 3,
+        "title": "Junior Mobile Consultant",
+        "employer": "Kody Technolabs",
+        "employerDetail": "Software and robotics products",
+        "location": "Ahmedabad, India",
+        "period": {
+          "start": "2023-09-01T00:00:00.000Z",
+          "end": "2025-01-01T00:00:00.000Z"
+        },
+        "highlights": [
+          {
+            "id": "6ae64068ac18f52d278994df",
+            "text": "Delivered robotics products (Dasher, Odigo) from requirements through release, owning the on-device app experience.",
+            "variants": [
+              "product-company"
+            ]
+          },
+          {
+            "id": "6ae64068ac18f52d278994e0",
+            "text": "Shipped client apps end to end, translating client needs into working features.",
+            "variants": [
+              "product-company"
+            ]
+          },
+          {
+            "id": "6ae64068ac18f52d278994e1",
+            "text": "Built REST API integrations and real-time Socket.IO communication for client apps and robotics control.",
+            "variants": [
+              "fullstack"
+            ]
+          },
+          {
+            "id": "6ae64068ac18f52d278994e2",
+            "text": "Delivered robotics control apps (Dasher, Odigo), wiring Flutter to hardware via ROS SDK and platform channels.",
+            "variants": [
+              "fullstack"
+            ]
+          },
+          {
+            "id": "6ae64068ac18f52d278994e3",
+            "text": "Core developer on Dasher, a 9-panel delivery robot; built the advertisement panel with dynamic content scheduling and remote file transfer to the robot.",
+            "variants": [
+              "flutter",
+              "android"
+            ]
+          },
+          {
+            "id": "6ae64068ac18f52d278994e4",
+            "text": "Delivered Odigo, a dual-display advertising robot, wiring the Flutter app to robot hardware through ROS SDK, platform channels, and Socket.IO.",
+            "variants": [
+              "flutter",
+              "android"
+            ]
+          },
+          {
+            "id": "6ae64068ac18f52d278994e5",
+            "text": "Enabled device-to-device communication over BLE and Android's Nearby Connections API, bridging native Android and Flutter.",
+            "variants": [
+              "flutter",
+              "android"
+            ]
+          },
+          {
+            "id": "6ae64068ac18f52d278994e6",
+            "text": "Core developer on Dasher (9-panel delivery robot) and Odigo (dual-display advertising robot), wiring Flutter to hardware via ROS SDK, platform channels, and Socket.IO.",
+            "variants": [
+              "broad"
+            ]
+          },
+          {
+            "id": "6ae64068ac18f52d278994e7",
+            "text": "Built REST API integrations, real-time Socket.IO communication, and device-to-device BLE and Nearby Connections across native Android and Flutter.",
+            "variants": [
+              "broad"
+            ]
+          }
+        ],
+        "variants": [],
+        "order": 2,
+        "_seed": false,
+        "updatedAt": "2026-11-01T10:32:10.683Z",
+        "createdAt": "2026-10-31T19:17:03.431Z"
+      },
+      {
+        "id": 2,
+        "title": "Flutter Developer",
+        "employer": "Kaymatech",
+        "employerDetail": "Cross-platform product studio",
+        "location": "Ahmedabad, India",
+        "period": {
+          "start": "2025-01-01T00:00:00.000Z",
+          "end": "2025-09-01T00:00:00.000Z"
+        },
+        "highlights": [
+          {
+            "id": "6ae64067ac18f52d278994d7",
+            "text": "Launched a new Windows in-app purchase revenue channel, owning the monetization approach end to end from RevenueCat integration to the purchase surface.",
+            "variants": [
+              "product-company"
+            ]
+          },
+          {
+            "id": "6ae64067ac18f52d278994d8",
+            "text": "Shipped 12-15 apps; the portfolio averaged 4-5K installs at a 5-6% paid-conversion rate, informing product and pricing decisions.",
+            "variants": [
+              "product-company"
+            ]
+          },
+          {
+            "id": "6ae64067ac18f52d278994d9",
+            "text": "Built the company's entire Windows in-app purchase infrastructure, integrating RevenueCat and opening a new revenue channel.",
+            "variants": [
+              "fullstack"
+            ]
+          },
+          {
+            "id": "6ae64067ac18f52d278994da",
+            "text": "Shipped 12-15 cross-platform apps (Android, iOS, macOS, Windows) across the full lifecycle, and cut about a day of setup per app against a two-week release cadence.",
+            "variants": [
+              "flutter",
+              "android"
+            ]
+          },
+          {
+            "id": "6ae64067ac18f52d278994db",
+            "text": "Built the company's entire Windows in-app purchase infrastructure, opening a new revenue channel, and extended it into a web-purchase experiment on RevenueCat's web support.",
+            "variants": [
+              "flutter",
+              "android"
+            ]
+          },
+          {
+            "id": "6ae64067ac18f52d278994dc",
+            "text": "Averaged roughly 4-5K installs per app at a 5-6% paid-conversion rate across the portfolio.",
+            "variants": [
+              "flutter",
+              "android"
+            ]
+          },
+          {
+            "id": "6ae64067ac18f52d278994dd",
+            "text": "Shipped 12-15 cross-platform apps across the full lifecycle, averaging 4-5K installs at a 5-6% paid-conversion rate.",
+            "variants": [
+              "broad",
+              "fullstack"
+            ]
+          },
+          {
+            "id": "6ae64067ac18f52d278994de",
+            "text": "Built the company's entire Windows in-app purchase infrastructure, opening a new revenue channel via RevenueCat.",
+            "variants": [
+              "broad"
+            ]
+          }
+        ],
+        "variants": [],
+        "order": 1,
+        "_seed": false,
+        "updatedAt": "2026-11-01T10:32:11.630Z",
+        "createdAt": "2026-10-31T19:17:02.810Z"
+      },
+      {
+        "id": 1,
+        "title": "Software Engineer",
+        "employer": "Halma India PLC",
+        "employerDetail": "Sensit Technologies",
+        "location": "Ahmedabad, India",
+        "period": {
+          "start": "2025-10-01T00:00:00.000Z",
+          "end": null
+        },
+        "highlights": [
+          {
+            "id": "6ae64066ac18f52d278994c0",
+            "text": "Took SyncIT from proof of concept to a production MVP, owning product decisions in the absence of a dedicated product role: scope, tiering, and release readiness.",
+            "variants": [
+              "product-company"
+            ]
+          },
+          {
+            "id": "6ae64066ac18f52d278994c1",
+            "text": "Defined two product tiers, Lite (free, offline field use) and Plus (paid: cloud sync, advanced reporting, premium integrations), shaping the monetization model.",
+            "variants": [
+              "product-company"
+            ]
+          },
+          {
+            "id": "6ae64066ac18f52d278994c2",
+            "text": "Consolidated several legacy apps into a single product, simplifying the customer experience and the roadmap.",
+            "variants": [
+              "product-company"
+            ]
+          },
+          {
+            "id": "6ae64066ac18f52d278994c3",
+            "text": "Coordinated requirements and delivery across India, Italy, and US teams, and drove app store submissions and release readiness.",
+            "variants": [
+              "product-company"
+            ]
+          },
+          {
+            "id": "6ae64066ac18f52d278994c4",
+            "text": "Automated a 50+ option BLE settings workflow with the firmware team, cutting manual production effort by roughly 99%.",
+            "variants": [
+              "product-company"
+            ]
+          },
+          {
+            "id": "6ae64066ac18f52d278994c5",
+            "text": "Built data-visualization features and API-connected views on an Angular and NestJS web platform for instrument data.",
+            "variants": [
+              "fullstack"
+            ]
+          },
+          {
+            "id": "6ae64066ac18f52d278994c6",
+            "text": "Optimized the database schema and query patterns, lifting application performance by about 30-35%.",
+            "variants": [
+              "fullstack"
+            ]
+          },
+          {
+            "id": "6ae64066ac18f52d278994c7",
+            "text": "Engineered a device-data ingestion pipeline (BLE, Wi-Fi/LAN, serial) with a dedicated log-parsing SDK for parsing, storage, and multi-format export.",
+            "variants": [
+              "fullstack"
+            ]
+          },
+          {
+            "id": "6ae64066ac18f52d278994c8",
+            "text": "Architected SyncIT in a Melos monorepo with a shared core package, consolidating several legacy apps and taking it from proof of concept to production.",
+            "variants": [
+              "fullstack"
+            ]
+          },
+          {
+            "id": "6ae64066ac18f52d278994c9",
+            "text": "Designed an automated BLE settings-update system across 50+ configuration options, cutting manual production effort by roughly 99%.",
+            "variants": [
+              "fullstack"
+            ]
+          },
+          {
+            "id": "6ae64066ac18f52d278994ca",
+            "text": "Owned the end-to-end release pipeline across platforms and added n8n and AI-assisted automation.",
+            "variants": [
+              "fullstack"
+            ]
+          },
+          {
+            "id": "6ae64066ac18f52d278994cb",
+            "text": "Architected SyncIT, a cross-platform Flutter platform (Android, iOS, Windows) in a Melos monorepo that consolidated several legacy applications into one product, and drove it from proof of concept to a production-ready release.",
+            "variants": [
+              "flutter",
+              "android"
+            ]
+          },
+          {
+            "id": "6ae64066ac18f52d278994cc",
+            "text": "Designed an automated BLE settings-update system spanning 50+ instrument configuration options, cutting manual production effort by roughly 99% alongside the firmware team.",
+            "variants": [
+              "flutter",
+              "android"
+            ]
+          },
+          {
+            "id": "6ae64066ac18f52d278994cd",
+            "text": "Lifted app performance by about 30-35% by reworking the local database schema and query patterns.",
+            "variants": [
+              "flutter",
+              "android"
+            ]
+          },
+          {
+            "id": "6ae64066ac18f52d278994ce",
+            "text": "Built two product tiers from one codebase, SyncIT Lite (offline-first field use) and SyncIT Plus (cloud sync, advanced reporting, premium integrations), on a shared core package and log-parsing SDK.",
+            "variants": [
+              "flutter",
+              "android"
+            ]
+          },
+          {
+            "id": "6ae64066ac18f52d278994cf",
+            "text": "Engineered the device-communication layer (BLE, Wi-Fi/LAN, serial) for log download, parsing, visualization, over-the-air firmware updates, and multi-format export.",
+            "variants": [
+              "flutter",
+              "android"
+            ]
+          },
+          {
+            "id": "6ae64066ac18f52d278994d0",
+            "text": "Owned the end-to-end release pipeline across platforms and added n8n and AI-assisted automation to accelerate delivery.",
+            "variants": [
+              "flutter",
+              "android"
+            ]
+          },
+          {
+            "id": "6ae64066ac18f52d278994d1",
+            "text": "Architected SyncIT, a cross-platform Flutter platform (Android, iOS, Windows) in a Melos monorepo, consolidating several legacy apps and taking it from proof of concept to a production MVP.",
+            "variants": [
+              "broad"
+            ]
+          },
+          {
+            "id": "6ae64066ac18f52d278994d2",
+            "text": "Designed an automated BLE settings-update system across 50+ options, cutting manual production effort by roughly 99% with the firmware team.",
+            "variants": [
+              "broad"
+            ]
+          },
+          {
+            "id": "6ae64066ac18f52d278994d3",
+            "text": "Lifted app performance by about 30-35% through database schema and query optimization.",
+            "variants": [
+              "broad"
+            ]
+          },
+          {
+            "id": "6ae64066ac18f52d278994d4",
+            "text": "Defined two product tiers, Lite (offline field use) and Plus (paid cloud sync, reporting, integrations), on a shared core package and log-parsing SDK.",
+            "variants": [
+              "broad"
+            ]
+          },
+          {
+            "id": "6ae64066ac18f52d278994d5",
+            "text": "Engineered the device-communication and ingestion layer (BLE, Wi-Fi/LAN, serial) and contributed API-connected views to an Angular and NestJS web platform.",
+            "variants": [
+              "broad"
+            ]
+          },
+          {
+            "id": "6ae64066ac18f52d278994d6",
+            "text": "Owned the end-to-end release pipeline, added n8n and AI-assisted automation, and coordinated across India, Italy, and US teams.",
+            "variants": [
+              "broad"
+            ]
+          },
+          {
+            "id": "6b0c1ff8fff505e5330fc01a",
+            "text": "Replaced 5 legacy apps with one product in two tiers (Lite and Plus).",
+            "variants": [
+              "flutter",
+              "android"
+            ]
+          },
+          {
+            "id": "6b0c1ff8fff505e5330fc01b",
+            "text": "Built the offline-first ObjectBox store with two-way cloud sync and reconciliation on reconnect.",
+            "variants": [
+              "flutter",
+              "android"
+            ]
+          },
+          {
+            "id": "6b0c1ff8fff505e5330fc01c",
+            "text": "Built real-time charts, Gantt timelines and multi-template reports.",
+            "variants": [
+              "flutter",
+              "android"
+            ]
+          },
+          {
+            "id": "6b0c1ff8fff505e5330fc01d",
+            "text": "Own releases on all three platforms through Azure DevOps; plan, size and distribute the team's work in Wrike; mentor junior engineers.",
+            "variants": [
+              "flutter",
+              "android"
+            ]
+          },
+          {
+            "id": "6b0c1ff8fff505e5330fc01e",
+            "text": "Built a custom LLM agent harness and n8n automations the team uses, and introduced the BMAD and GSD agentic workflows.",
+            "variants": [
+              "flutter",
+              "android"
+            ]
+          }
+        ],
+        "variants": [],
+        "order": 0,
+        "_seed": false,
+        "updatedAt": "2026-11-29T12:52:08.084Z",
+        "createdAt": "2026-10-31T19:17:02.149Z"
+      }
+    ],
+    "education": [
+      {
+        "id": 1,
+        "institution": "SAL College of Engineering",
+        "degree": "B.Tech",
+        "field": "Information Technology",
+        "location": "Ahmedabad, India",
+        "period": {
+          "start": "2020-01-01T00:00:00.000Z",
+          "end": "2023-01-01T00:00:00.000Z"
+        },
+        "highlights": [],
+        "variants": [],
+        "order": 0,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:24:24.990Z",
+        "createdAt": "2026-10-31T19:17:03.998Z"
+      }
+    ],
+    "skills": [
+      {
+        "id": 194,
+        "name": "AI-assisted development",
+        "category": "Tooling & Delivery",
+        "variants": [
+          "broad",
+          "flutter",
+          "android",
+          "fullstack"
+        ],
+        "order": 96,
+        "_seed": false,
+        "updatedAt": "2026-11-01T10:32:13.620Z",
+        "createdAt": "2026-10-31T19:25:53.024Z"
+      },
+      {
+        "id": 193,
+        "name": "Razorpay",
+        "category": "Tooling & Delivery",
+        "variants": [
+          "broad",
+          "flutter",
+          "android"
+        ],
+        "order": 95,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:52.694Z",
+        "createdAt": "2026-10-31T19:25:52.694Z"
+      },
+      {
+        "id": 192,
+        "name": "RevenueCat",
+        "category": "Tooling & Delivery",
+        "variants": [
+          "broad",
+          "flutter",
+          "android"
+        ],
+        "order": 94,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:52.366Z",
+        "createdAt": "2026-10-31T19:25:52.366Z"
+      },
+      {
+        "id": 191,
+        "name": "n8n",
+        "category": "Tooling & Delivery",
+        "variants": [
+          "broad",
+          "flutter",
+          "android",
+          "fullstack"
+        ],
+        "order": 93,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:52.025Z",
+        "createdAt": "2026-10-31T19:25:52.025Z"
+      },
+      {
+        "id": 190,
+        "name": "Postman",
+        "category": "Tooling & Delivery",
+        "variants": [
+          "broad",
+          "flutter",
+          "android",
+          "fullstack"
+        ],
+        "order": 92,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:51.695Z",
+        "createdAt": "2026-10-31T19:25:51.695Z"
+      },
+      {
+        "id": 189,
+        "name": "CI/CD",
+        "category": "Tooling & Delivery",
+        "variants": [
+          "broad",
+          "flutter",
+          "android",
+          "fullstack"
+        ],
+        "order": 91,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:51.347Z",
+        "createdAt": "2026-10-31T19:25:51.347Z"
+      },
+      {
+        "id": 188,
+        "name": "GitHub Actions",
+        "category": "Tooling & Delivery",
+        "variants": [
+          "broad",
+          "flutter",
+          "android",
+          "fullstack"
+        ],
+        "order": 90,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:50.980Z",
+        "createdAt": "2026-10-31T19:25:50.980Z"
+      },
+      {
+        "id": 187,
+        "name": "Git",
+        "category": "Tooling & Delivery",
+        "variants": [
+          "broad",
+          "flutter",
+          "android",
+          "fullstack"
+        ],
+        "order": 89,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:50.639Z",
+        "createdAt": "2026-10-31T19:25:50.639Z"
+      },
+      {
+        "id": 186,
+        "name": "SQL Server",
+        "category": "Databases",
+        "variants": [
+          "flutter",
+          "android"
+        ],
+        "order": 88,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:50.291Z",
+        "createdAt": "2026-10-31T19:25:50.291Z"
+      },
+      {
+        "id": 185,
+        "name": "PostgreSQL",
+        "category": "Databases",
+        "variants": [
+          "flutter",
+          "android"
+        ],
+        "order": 87,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:49.948Z",
+        "createdAt": "2026-10-31T19:25:49.948Z"
+      },
+      {
+        "id": 184,
+        "name": "MongoDB",
+        "category": "Databases",
+        "variants": [
+          "flutter",
+          "android"
+        ],
+        "order": 86,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:49.611Z",
+        "createdAt": "2026-10-31T19:25:49.611Z"
+      },
+      {
+        "id": 183,
+        "name": "Firebase",
+        "category": "Databases",
+        "variants": [
+          "flutter",
+          "android"
+        ],
+        "order": 85,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:49.265Z",
+        "createdAt": "2026-10-31T19:25:49.265Z"
+      },
+      {
+        "id": 182,
+        "name": "SQLite",
+        "category": "Databases",
+        "variants": [
+          "flutter",
+          "android"
+        ],
+        "order": 84,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:48.917Z",
+        "createdAt": "2026-10-31T19:25:48.917Z"
+      },
+      {
+        "id": 181,
+        "name": "Hive",
+        "category": "Databases",
+        "variants": [
+          "flutter",
+          "android"
+        ],
+        "order": 83,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:48.569Z",
+        "createdAt": "2026-10-31T19:25:48.569Z"
+      },
+      {
+        "id": 180,
+        "name": "ObjectBox",
+        "category": "Databases",
+        "variants": [
+          "flutter",
+          "android"
+        ],
+        "order": 82,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:48.226Z",
+        "createdAt": "2026-10-31T19:25:48.226Z"
+      },
+      {
+        "id": 179,
+        "name": "JWT",
+        "category": "Backend & APIs",
+        "variants": [
+          "flutter",
+          "android"
+        ],
+        "order": 81,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:47.891Z",
+        "createdAt": "2026-10-31T19:25:47.891Z"
+      },
+      {
+        "id": 178,
+        "name": "Socket.IO",
+        "category": "Backend & APIs",
+        "variants": [
+          "flutter",
+          "android"
+        ],
+        "order": 80,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:47.540Z",
+        "createdAt": "2026-10-31T19:25:47.540Z"
+      },
+      {
+        "id": 177,
+        "name": "WebSocket",
+        "category": "Backend & APIs",
+        "variants": [
+          "flutter",
+          "android"
+        ],
+        "order": 79,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:47.192Z",
+        "createdAt": "2026-10-31T19:25:47.192Z"
+      },
+      {
+        "id": 176,
+        "name": "REST",
+        "category": "Backend & APIs",
+        "variants": [
+          "flutter",
+          "android"
+        ],
+        "order": 78,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:46.849Z",
+        "createdAt": "2026-10-31T19:25:46.849Z"
+      },
+      {
+        "id": 175,
+        "name": "Express",
+        "category": "Backend & APIs",
+        "variants": [
+          "flutter",
+          "android"
+        ],
+        "order": 77,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:46.516Z",
+        "createdAt": "2026-10-31T19:25:46.516Z"
+      },
+      {
+        "id": 174,
+        "name": "NestJS",
+        "category": "Backend & APIs",
+        "variants": [
+          "flutter",
+          "android"
+        ],
+        "order": 76,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:46.171Z",
+        "createdAt": "2026-10-31T19:25:46.171Z"
+      },
+      {
+        "id": 173,
+        "name": "Node.js",
+        "category": "Backend & APIs",
+        "variants": [
+          "flutter",
+          "android"
+        ],
+        "order": 75,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:45.813Z",
+        "createdAt": "2026-10-31T19:25:45.813Z"
+      },
+      {
+        "id": 172,
+        "name": "Provider",
+        "category": "Architecture",
+        "variants": [
+          "flutter",
+          "android"
+        ],
+        "order": 74,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:45.462Z",
+        "createdAt": "2026-10-31T19:25:45.461Z"
+      },
+      {
+        "id": 171,
+        "name": "Riverpod",
+        "category": "Architecture",
+        "variants": [
+          "flutter",
+          "android"
+        ],
+        "order": 73,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:45.104Z",
+        "createdAt": "2026-10-31T19:25:45.104Z"
+      },
+      {
+        "id": 170,
+        "name": "BLoC",
+        "category": "Architecture",
+        "variants": [
+          "flutter",
+          "android"
+        ],
+        "order": 72,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:44.761Z",
+        "createdAt": "2026-10-31T19:25:44.761Z"
+      },
+      {
+        "id": 169,
+        "name": "Next.js",
+        "category": "Frontend & Mobile",
+        "variants": [
+          "fullstack"
+        ],
+        "order": 71,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:44.417Z",
+        "createdAt": "2026-10-31T19:25:44.417Z"
+      },
+      {
+        "id": 168,
+        "name": "Angular",
+        "category": "Frontend & Mobile",
+        "variants": [
+          "fullstack"
+        ],
+        "order": 70,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:44.070Z",
+        "createdAt": "2026-10-31T19:25:44.070Z"
+      },
+      {
+        "id": 164,
+        "name": "Flutter (Android, iOS, desktop, web)",
+        "category": "Frontend & Mobile",
+        "variants": [
+          "fullstack"
+        ],
+        "order": 66,
+        "_seed": false,
+        "updatedAt": "2026-12-02T18:27:33.661Z",
+        "createdAt": "2026-10-31T19:25:42.641Z"
+      },
+      {
+        "id": 163,
+        "name": "Melos monorepo",
+        "category": "Architecture",
+        "variants": [
+          "broad",
+          "flutter",
+          "android",
+          "fullstack"
+        ],
+        "order": 65,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:42.294Z",
+        "createdAt": "2026-10-31T19:25:42.294Z"
+      },
+      {
+        "id": 162,
+        "name": "event-driven design",
+        "category": "Architecture",
+        "variants": [
+          "broad",
+          "fullstack"
+        ],
+        "order": 64,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:41.908Z",
+        "createdAt": "2026-10-31T19:25:41.908Z"
+      },
+      {
+        "id": 161,
+        "name": "MVVM",
+        "category": "Architecture",
+        "variants": [
+          "broad",
+          "flutter",
+          "android",
+          "fullstack"
+        ],
+        "order": 63,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:41.553Z",
+        "createdAt": "2026-10-31T19:25:41.551Z"
+      },
+      {
+        "id": 160,
+        "name": "DDD",
+        "category": "Architecture",
+        "variants": [
+          "broad",
+          "flutter",
+          "android",
+          "fullstack"
+        ],
+        "order": 62,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:41.166Z",
+        "createdAt": "2026-10-31T19:25:41.166Z"
+      },
+      {
+        "id": 159,
+        "name": "Clean and Hexagonal architecture",
+        "category": "Architecture",
+        "variants": [
+          "broad",
+          "fullstack"
+        ],
+        "order": 61,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:40.808Z",
+        "createdAt": "2026-10-31T19:25:40.807Z"
+      },
+      {
+        "id": 158,
+        "name": "Firebase",
+        "category": "Databases",
+        "variants": [
+          "broad",
+          "fullstack"
+        ],
+        "order": 60,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:40.445Z",
+        "createdAt": "2026-10-31T19:25:40.445Z"
+      },
+      {
+        "id": 157,
+        "name": "SQLite",
+        "category": "Databases",
+        "variants": [
+          "broad",
+          "fullstack"
+        ],
+        "order": 59,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:40.100Z",
+        "createdAt": "2026-10-31T19:25:40.100Z"
+      },
+      {
+        "id": 156,
+        "name": "Hive",
+        "category": "Databases",
+        "variants": [
+          "broad"
+        ],
+        "order": 58,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:39.760Z",
+        "createdAt": "2026-10-31T19:25:39.760Z"
+      },
+      {
+        "id": 155,
+        "name": "ObjectBox",
+        "category": "Databases",
+        "variants": [
+          "broad",
+          "fullstack"
+        ],
+        "order": 57,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:39.399Z",
+        "createdAt": "2026-10-31T19:25:39.399Z"
+      },
+      {
+        "id": 154,
+        "name": "SQL Server",
+        "category": "Databases",
+        "variants": [
+          "broad",
+          "fullstack"
+        ],
+        "order": 56,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:39.058Z",
+        "createdAt": "2026-10-31T19:25:39.058Z"
+      },
+      {
+        "id": 153,
+        "name": "Redis",
+        "category": "Databases",
+        "variants": [
+          "broad",
+          "fullstack"
+        ],
+        "order": 55,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:38.704Z",
+        "createdAt": "2026-10-31T19:25:38.704Z"
+      },
+      {
+        "id": 152,
+        "name": "MongoDB",
+        "category": "Databases",
+        "variants": [
+          "broad",
+          "fullstack"
+        ],
+        "order": 54,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:38.359Z",
+        "createdAt": "2026-10-31T19:25:38.359Z"
+      },
+      {
+        "id": 151,
+        "name": "MySQL",
+        "category": "Databases",
+        "variants": [
+          "broad",
+          "fullstack"
+        ],
+        "order": 53,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:38.010Z",
+        "createdAt": "2026-10-31T19:25:38.009Z"
+      },
+      {
+        "id": 150,
+        "name": "PostgreSQL",
+        "category": "Databases",
+        "variants": [
+          "broad",
+          "fullstack"
+        ],
+        "order": 52,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:37.665Z",
+        "createdAt": "2026-10-31T19:25:37.665Z"
+      },
+      {
+        "id": 149,
+        "name": "JWT",
+        "category": "Backend & APIs",
+        "variants": [
+          "broad",
+          "fullstack"
+        ],
+        "order": 51,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:37.331Z",
+        "createdAt": "2026-10-31T19:25:37.331Z"
+      },
+      {
+        "id": 148,
+        "name": "Socket.IO",
+        "category": "Backend & APIs",
+        "variants": [
+          "broad",
+          "fullstack"
+        ],
+        "order": 50,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:36.987Z",
+        "createdAt": "2026-10-31T19:25:36.987Z"
+      },
+      {
+        "id": 147,
+        "name": "WebSocket",
+        "category": "Backend & APIs",
+        "variants": [
+          "broad",
+          "fullstack"
+        ],
+        "order": 49,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:36.624Z",
+        "createdAt": "2026-10-31T19:25:36.624Z"
+      },
+      {
+        "id": 146,
+        "name": "REST",
+        "category": "Backend & APIs",
+        "variants": [
+          "broad",
+          "fullstack"
+        ],
+        "order": 48,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:36.277Z",
+        "createdAt": "2026-10-31T19:25:36.277Z"
+      },
+      {
+        "id": 145,
+        "name": "Express",
+        "category": "Backend & APIs",
+        "variants": [
+          "broad",
+          "fullstack"
+        ],
+        "order": 47,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:35.932Z",
+        "createdAt": "2026-10-31T19:25:35.932Z"
+      },
+      {
+        "id": 144,
+        "name": "NestJS",
+        "category": "Backend & APIs",
+        "variants": [
+          "broad",
+          "fullstack"
+        ],
+        "order": 46,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:35.586Z",
+        "createdAt": "2026-10-31T19:25:35.586Z"
+      },
+      {
+        "id": 143,
+        "name": "Node.js",
+        "category": "Backend & APIs",
+        "variants": [
+          "broad",
+          "fullstack"
+        ],
+        "order": 45,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:35.243Z",
+        "createdAt": "2026-10-31T19:25:35.243Z"
+      },
+      {
+        "id": 142,
+        "name": "Spring Boot",
+        "category": "Backend & APIs",
+        "variants": [
+          "broad",
+          "fullstack"
+        ],
+        "order": 44,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:34.902Z",
+        "createdAt": "2026-10-31T19:25:34.902Z"
+      },
+      {
+        "id": 141,
+        "name": "Clean Architecture",
+        "category": "Architecture",
+        "variants": [
+          "flutter",
+          "android"
+        ],
+        "order": 43,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:34.556Z",
+        "createdAt": "2026-10-31T19:25:34.556Z"
+      },
+      {
+        "id": 140,
+        "name": "native Android/iOS",
+        "category": "Mobile",
+        "variants": [
+          "broad",
+          "flutter",
+          "android"
+        ],
+        "order": 42,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:34.214Z",
+        "createdAt": "2026-10-31T19:25:34.213Z"
+      },
+      {
+        "id": 139,
+        "name": "ROS SDK",
+        "category": "Mobile",
+        "variants": [
+          "broad",
+          "flutter",
+          "android"
+        ],
+        "order": 41,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:33.867Z",
+        "createdAt": "2026-10-31T19:25:33.866Z"
+      },
+      {
+        "id": 138,
+        "name": "BLE",
+        "category": "Mobile",
+        "variants": [
+          "broad",
+          "flutter",
+          "android"
+        ],
+        "order": 40,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:33.525Z",
+        "createdAt": "2026-10-31T19:25:33.525Z"
+      },
+      {
+        "id": 137,
+        "name": "Platform Channels",
+        "category": "Mobile",
+        "variants": [
+          "broad",
+          "flutter",
+          "android"
+        ],
+        "order": 39,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:33.187Z",
+        "createdAt": "2026-10-31T19:25:33.186Z"
+      },
+      {
+        "id": 132,
+        "name": "Flutter (Android, iOS, Windows, macOS, Web)",
+        "category": "Mobile",
+        "variants": [
+          "broad",
+          "flutter",
+          "android"
+        ],
+        "order": 34,
+        "_seed": false,
+        "updatedAt": "2026-12-01T20:03:04.094Z",
+        "createdAt": "2026-10-31T19:25:31.450Z"
+      },
+      {
+        "id": 131,
+        "name": "SQL",
+        "category": "Languages",
+        "variants": [
+          "fullstack"
+        ],
+        "order": 33,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:31.116Z",
+        "createdAt": "2026-10-31T19:25:31.115Z"
+      },
+      {
+        "id": 130,
+        "name": "Python",
+        "category": "Languages",
+        "variants": [
+          "broad",
+          "flutter",
+          "android",
+          "fullstack"
+        ],
+        "order": 32,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:30.766Z",
+        "createdAt": "2026-10-31T19:25:30.766Z"
+      },
+      {
+        "id": 129,
+        "name": "SQL",
+        "category": "Languages",
+        "variants": [
+          "broad",
+          "flutter",
+          "android"
+        ],
+        "order": 31,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:30.403Z",
+        "createdAt": "2026-10-31T19:25:30.403Z"
+      },
+      {
+        "id": 128,
+        "name": "Kotlin",
+        "category": "Languages",
+        "variants": [
+          "fullstack"
+        ],
+        "order": 30,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:30.062Z",
+        "createdAt": "2026-10-31T19:25:30.062Z"
+      },
+      {
+        "id": 127,
+        "name": "JavaScript",
+        "category": "Languages",
+        "variants": [
+          "broad",
+          "flutter",
+          "android",
+          "fullstack"
+        ],
+        "order": 29,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:29.725Z",
+        "createdAt": "2026-10-31T19:25:29.724Z"
+      },
+      {
+        "id": 126,
+        "name": "TypeScript",
+        "category": "Languages",
+        "variants": [
+          "broad",
+          "flutter",
+          "android",
+          "fullstack"
+        ],
+        "order": 28,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:29.371Z",
+        "createdAt": "2026-10-31T19:25:29.371Z"
+      },
+      {
+        "id": 125,
+        "name": "Swift",
+        "category": "Languages",
+        "variants": [
+          "broad",
+          "flutter",
+          "android"
+        ],
+        "order": 27,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:29.027Z",
+        "createdAt": "2026-10-31T19:25:29.027Z"
+      },
+      {
+        "id": 124,
+        "name": "Java",
+        "category": "Languages",
+        "variants": [
+          "flutter",
+          "android"
+        ],
+        "order": 26,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:28.685Z",
+        "createdAt": "2026-10-31T19:25:28.685Z"
+      },
+      {
+        "id": 123,
+        "name": "Kotlin",
+        "category": "Languages",
+        "variants": [
+          "broad",
+          "flutter",
+          "android"
+        ],
+        "order": 25,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:28.320Z",
+        "createdAt": "2026-10-31T19:25:28.320Z"
+      },
+      {
+        "id": 122,
+        "name": "Dart",
+        "category": "Languages",
+        "variants": [
+          "fullstack"
+        ],
+        "order": 24,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:27.981Z",
+        "createdAt": "2026-10-31T19:25:27.980Z"
+      },
+      {
+        "id": 121,
+        "name": "Java",
+        "category": "Languages",
+        "variants": [
+          "broad",
+          "fullstack"
+        ],
+        "order": 23,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:27.634Z",
+        "createdAt": "2026-10-31T19:25:27.633Z"
+      },
+      {
+        "id": 120,
+        "name": "Dart",
+        "category": "Languages",
+        "variants": [
+          "broad",
+          "flutter",
+          "android"
+        ],
+        "order": 22,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:27.296Z",
+        "createdAt": "2026-10-31T19:25:27.296Z"
+      },
+      {
+        "id": 119,
+        "name": "AI-assisted development",
+        "category": "Data & Delivery",
+        "variants": [
+          "product-company"
+        ],
+        "order": 21,
+        "_seed": false,
+        "updatedAt": "2026-11-01T10:32:14.268Z",
+        "createdAt": "2026-10-31T19:25:26.955Z"
+      },
+      {
+        "id": 118,
+        "name": "n8n automation",
+        "category": "Data & Delivery",
+        "variants": [
+          "product-company"
+        ],
+        "order": 20,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:26.591Z",
+        "createdAt": "2026-10-31T19:25:26.590Z"
+      },
+      {
+        "id": 117,
+        "name": "CI/CD",
+        "category": "Data & Delivery",
+        "variants": [
+          "product-company"
+        ],
+        "order": 19,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:26.233Z",
+        "createdAt": "2026-10-31T19:25:26.233Z"
+      },
+      {
+        "id": 116,
+        "name": "Git",
+        "category": "Data & Delivery",
+        "variants": [
+          "product-company"
+        ],
+        "order": 18,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:25.881Z",
+        "createdAt": "2026-10-31T19:25:25.880Z"
+      },
+      {
+        "id": 115,
+        "name": "Analytics",
+        "category": "Data & Delivery",
+        "variants": [
+          "product-company"
+        ],
+        "order": 17,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:25.541Z",
+        "createdAt": "2026-10-31T19:25:25.541Z"
+      },
+      {
+        "id": 114,
+        "name": "Firebase",
+        "category": "Data & Delivery",
+        "variants": [
+          "product-company"
+        ],
+        "order": 16,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:25.186Z",
+        "createdAt": "2026-10-31T19:25:25.186Z"
+      },
+      {
+        "id": 113,
+        "name": "REST APIs",
+        "category": "Engineering",
+        "variants": [
+          "product-company"
+        ],
+        "order": 15,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:24.843Z",
+        "createdAt": "2026-10-31T19:25:24.843Z"
+      },
+      {
+        "id": 112,
+        "name": "BLE and hardware integration",
+        "category": "Engineering",
+        "variants": [
+          "product-company"
+        ],
+        "order": 14,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:24.507Z",
+        "createdAt": "2026-10-31T19:25:24.507Z"
+      },
+      {
+        "id": 107,
+        "name": "Cross-platform (Android, iOS, Windows, macOS, Web)",
+        "category": "Engineering",
+        "variants": [
+          "product-company"
+        ],
+        "order": 9,
+        "_seed": false,
+        "updatedAt": "2026-12-01T20:03:01.106Z",
+        "createdAt": "2026-10-31T19:25:22.737Z"
+      },
+      {
+        "id": 106,
+        "name": "Flutter",
+        "category": "Engineering",
+        "variants": [
+          "product-company"
+        ],
+        "order": 8,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:22.394Z",
+        "createdAt": "2026-10-31T19:25:22.394Z"
+      },
+      {
+        "id": 105,
+        "name": "Release management",
+        "category": "Product & Ownership",
+        "variants": [
+          "product-company"
+        ],
+        "order": 7,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:22.057Z",
+        "createdAt": "2026-10-31T19:25:22.057Z"
+      },
+      {
+        "id": 102,
+        "name": "App store operations (Play, App Store, Microsoft Store)",
+        "category": "Product & Ownership",
+        "variants": [
+          "product-company"
+        ],
+        "order": 4,
+        "_seed": false,
+        "updatedAt": "2026-12-01T20:02:59.232Z",
+        "createdAt": "2026-10-31T19:25:21.001Z"
+      },
+      {
+        "id": 101,
+        "name": "Cross-geo stakeholder coordination",
+        "category": "Product & Ownership",
+        "variants": [
+          "product-company"
+        ],
+        "order": 3,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:20.651Z",
+        "createdAt": "2026-10-31T19:25:20.651Z"
+      },
+      {
+        "id": 100,
+        "name": "Roadmap input",
+        "category": "Product & Ownership",
+        "variants": [
+          "product-company"
+        ],
+        "order": 2,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:20.302Z",
+        "createdAt": "2026-10-31T19:25:20.302Z"
+      },
+      {
+        "id": 99,
+        "name": "Requirements and scoping",
+        "category": "Product & Ownership",
+        "variants": [
+          "product-company"
+        ],
+        "order": 1,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:19.954Z",
+        "createdAt": "2026-10-31T19:25:19.954Z"
+      },
+      {
+        "id": 98,
+        "name": "Product tiering and monetization",
+        "category": "Product & Ownership",
+        "variants": [
+          "product-company"
+        ],
+        "order": 0,
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:25:19.610Z",
+        "createdAt": "2026-10-31T19:25:19.609Z"
+      }
+    ],
+    "tech": [
+      {
+        "id": 32,
+        "name": "AccessibilityService",
+        "kind": "tool",
+        "_seed": false,
+        "updatedAt": "2026-11-29T12:51:46.237Z",
+        "createdAt": "2026-11-29T12:51:46.237Z"
+      },
+      {
+        "id": 31,
+        "name": "NFC",
+        "kind": "tool",
+        "_seed": false,
+        "updatedAt": "2026-11-29T12:51:45.826Z",
+        "createdAt": "2026-11-29T12:51:45.826Z"
+      },
+      {
+        "id": 30,
+        "name": "WorkManager",
+        "kind": "tool",
+        "_seed": false,
+        "updatedAt": "2026-11-29T12:51:45.404Z",
+        "createdAt": "2026-11-29T12:51:45.404Z"
+      },
+      {
+        "id": 29,
+        "name": "Room",
+        "kind": "tool",
+        "_seed": false,
+        "updatedAt": "2026-11-29T12:51:44.959Z",
+        "createdAt": "2026-11-29T12:51:44.959Z"
+      },
+      {
+        "id": 28,
+        "name": "Hilt",
+        "kind": "tool",
+        "_seed": false,
+        "updatedAt": "2026-11-29T12:51:44.526Z",
+        "createdAt": "2026-11-29T12:51:44.526Z"
+      },
+      {
+        "id": 27,
+        "name": "Jetpack Compose",
+        "kind": "framework",
+        "_seed": false,
+        "updatedAt": "2026-11-29T12:51:44.091Z",
+        "createdAt": "2026-11-29T12:51:44.089Z"
+      },
+      {
+        "id": 26,
+        "name": "Socket.IO",
+        "kind": "tool",
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:24:21.521Z",
+        "createdAt": "2026-10-31T19:17:01.714Z"
+      },
+      {
+        "id": 25,
+        "name": "ROS SDK",
+        "kind": "tool",
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:24:20.986Z",
+        "createdAt": "2026-10-31T19:17:01.243Z"
+      },
+      {
+        "id": 24,
+        "name": "Kotlin",
+        "kind": "language",
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:24:20.457Z",
+        "createdAt": "2026-10-31T19:17:00.780Z"
+      },
+      {
+        "id": 23,
+        "name": "BLE",
+        "kind": "tool",
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:24:19.929Z",
+        "createdAt": "2026-10-31T19:17:00.341Z"
+      },
+      {
+        "id": 22,
+        "name": "Melos",
+        "kind": "tool",
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:24:19.399Z",
+        "createdAt": "2026-10-31T19:16:59.871Z"
+      },
+      {
+        "id": 21,
+        "name": "GitHub Actions",
+        "kind": "tool",
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:24:18.855Z",
+        "createdAt": "2026-10-31T19:16:59.421Z"
+      },
+      {
+        "id": 20,
+        "name": "Cloudflare Workers",
+        "kind": "platform",
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:24:18.301Z",
+        "createdAt": "2026-10-31T19:16:58.998Z"
+      },
+      {
+        "id": 19,
+        "name": "PostgreSQL",
+        "kind": "tool",
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:24:17.762Z",
+        "createdAt": "2026-10-31T19:16:58.567Z"
+      },
+      {
+        "id": 18,
+        "name": "Payload",
+        "kind": "framework",
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:24:17.238Z",
+        "createdAt": "2026-10-31T19:16:58.125Z"
+      },
+      {
+        "id": 17,
+        "name": "pnpm",
+        "kind": "tool",
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:24:16.707Z",
+        "createdAt": "2026-10-31T19:16:57.701Z"
+      },
+      {
+        "id": 16,
+        "name": "Turborepo",
+        "kind": "tool",
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:24:16.170Z",
+        "createdAt": "2026-10-31T19:16:57.246Z"
+      },
+      {
+        "id": 15,
+        "name": "TypeScript",
+        "kind": "language",
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:24:15.631Z",
+        "createdAt": "2026-10-31T19:16:56.801Z"
+      },
+      {
+        "id": 14,
+        "name": "Next.js",
+        "kind": "framework",
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:24:15.101Z",
+        "createdAt": "2026-10-31T19:16:56.366Z"
+      },
+      {
+        "id": 13,
+        "name": "GoRouter",
+        "kind": "tool",
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:24:14.563Z",
+        "createdAt": "2026-10-31T19:16:55.929Z"
+      },
+      {
+        "id": 12,
+        "name": "Hive",
+        "kind": "tool",
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:24:14.023Z",
+        "createdAt": "2026-10-31T19:16:55.491Z"
+      },
+      {
+        "id": 11,
+        "name": "ObjectBox",
+        "kind": "tool",
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:24:13.480Z",
+        "createdAt": "2026-10-31T19:16:55.059Z"
+      },
+      {
+        "id": 10,
+        "name": "BLoC",
+        "kind": "framework",
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:24:12.949Z",
+        "createdAt": "2026-10-31T19:16:54.607Z"
+      },
+      {
+        "id": 9,
+        "name": "Firebase",
+        "kind": "platform",
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:24:12.398Z",
+        "createdAt": "2026-10-31T19:16:54.159Z"
+      },
+      {
+        "id": 8,
+        "name": "Razorpay",
+        "kind": "tool",
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:24:11.850Z",
+        "createdAt": "2026-10-31T19:16:53.661Z"
+      },
+      {
+        "id": 7,
+        "name": "AWS SQS",
+        "kind": "platform",
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:24:11.307Z",
+        "createdAt": "2026-10-31T19:16:53.226Z"
+      },
+      {
+        "id": 6,
+        "name": "Redis",
+        "kind": "tool",
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:24:10.757Z",
+        "createdAt": "2026-10-31T19:16:52.768Z"
+      },
+      {
+        "id": 5,
+        "name": "MySQL",
+        "kind": "tool",
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:24:10.221Z",
+        "createdAt": "2026-10-31T19:16:52.333Z"
+      },
+      {
+        "id": 4,
+        "name": "Java",
+        "kind": "language",
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:24:09.684Z",
+        "createdAt": "2026-10-31T19:16:51.879Z"
+      },
+      {
+        "id": 3,
+        "name": "Spring Boot",
+        "kind": "framework",
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:24:09.135Z",
+        "createdAt": "2026-10-31T19:16:51.420Z"
+      },
+      {
+        "id": 2,
+        "name": "Dart",
+        "kind": "language",
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:24:08.582Z",
+        "createdAt": "2026-10-31T19:16:50.964Z"
+      },
+      {
+        "id": 1,
+        "name": "Flutter",
+        "kind": "framework",
+        "_seed": false,
+        "updatedAt": "2026-10-31T19:24:07.896Z",
+        "createdAt": "2026-10-31T19:16:50.515Z"
+      }
+    ],
+    "media": []
+  },
+  "globals": {
+    "person": {
+      "id": 1,
+      "name": "Uvesh Menpur",
+      "headlines": [
+        {
+          "id": "6ae640cfac18f52d27899534",
+          "text": "Software engineer · Flutter and native Android, plus full-stack"
+        },
+        {
+          "id": "6ae640cfac18f52d27899535",
+          "text": "Based in Ahmedabad · open to Bengaluru, Hyderabad, Pune, Mumbai and remote"
+        }
+      ],
+      "location": "Ahmedabad, India",
+      "contactLinks": [
+        {
+          "id": "6ae640cfac18f52d27899536",
+          "label": "Email",
+          "url": "mailto:uveshmenpur.03@gmail.com"
+        },
+        {
+          "id": "6ae640cfac18f52d27899537",
+          "label": "LinkedIn",
+          "url": "https://www.linkedin.com/in/muhammaduvesh/"
+        },
+        {
+          "id": "6ae640cfac18f52d27899538",
+          "label": "GitHub",
+          "url": "https://github.com/uveshm003"
+        }
+      ],
+      "about": {
+        "root": {
+          "type": "root",
+          "format": "",
+          "indent": 0,
+          "version": 1,
+          "children": [
+            {
+              "type": "paragraph",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "children": [
+                {
+                  "mode": "normal",
+                  "text": "I’m a software engineer with about three years of experience, mostly in Flutter across mobile and desktop, with native Android and backend work alongside it.",
+                  "type": "text",
+                  "style": "",
+                  "detail": 0,
+                  "format": 0,
+                  "version": 1
+                }
+              ],
+              "direction": "ltr",
+              "textStyle": "",
+              "textFormat": 0
+            },
+            {
+              "type": "paragraph",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "children": [
+                {
+                  "mode": "normal",
+                  "text": "I think about the product as well as the code, and I’d rather bring a solution than a problem. I like exploring new tools and doing R&D, I take ownership of what I ship, and I work well in a team.",
+                  "type": "text",
+                  "style": "",
+                  "detail": 0,
+                  "format": 0,
+                  "version": 1
+                }
+              ],
+              "direction": "ltr",
+              "textStyle": "",
+              "textFormat": 0
+            }
+          ],
+          "direction": "ltr"
+        }
+      },
+      "resume": {
+        "name": "Muhammad Uvesh",
+        "phone": null,
+        "languages": "English, Hindi, Spanish (learning)",
+        "headlines": [
+          {
+            "id": "6ae640cfac18f52d27899539",
+            "variant": "broad",
+            "text": "Software Engineer · 3 YoE · Cross-Platform Mobile + Full-Stack / Product-minded"
+          },
+          {
+            "id": "6ae640cfac18f52d2789953a",
+            "variant": "flutter",
+            "text": "Mobile Engineer · 3 YoE · Flutter / Cross-Platform / BLE & Hardware Integration"
+          },
+          {
+            "id": "6ae640cfac18f52d2789953b",
+            "variant": "android",
+            "text": "Mobile Engineer · 3 YoE · Flutter / Cross-Platform / BLE & Hardware Integration"
+          },
+          {
+            "id": "6ae640cfac18f52d2789953c",
+            "variant": "fullstack",
+            "text": "Full-Stack Engineer · 3 YoE · Backend & APIs / Java + Node / Cross-Platform"
+          },
+          {
+            "id": "6ae640cfac18f52d2789953d",
+            "variant": "product-company",
+            "text": "Product Engineer · 3 YoE · 0-to-1 Products / Ownership / Monetization"
+          }
+        ]
+      },
+      "_seed": false,
+      "_status": "published",
+      "updatedAt": "2026-11-29T12:51:46.835Z",
+      "createdAt": "2026-11-01T10:32:34.446Z",
+      "globalType": "person"
+    },
+    "profiles": {
+      "id": 1,
+      "root": {
+        "enabled": true,
+        "title": null,
+        "tagline": "Flutter and native Android apps, owned from the first sketch to the release.",
+        "themeKey": "root",
+        "seo": {
+          "title": null,
+          "description": "Apps for phones, desktops, delivery robots and gas-detection instruments."
+        },
+        "primaryAction": {
+          "label": null,
+          "url": null
+        }
+      },
+      "flutter": {
+        "enabled": true,
+        "title": "Flutter",
+        "tagline": "Flutter across Android, iOS, Windows and macOS, with native Android in Kotlin and Jetpack Compose.",
+        "themeKey": "flutter",
+        "seo": {
+          "title": "Flutter",
+          "description": "Flutter across Android, iOS, Windows and macOS, with native Android and BLE hardware."
+        },
+        "primaryAction": {
+          "label": "GitHub",
+          "url": "https://github.com/uveshm003"
+        }
+      },
+      "product": {
+        "enabled": true,
+        "title": "Product",
+        "tagline": "Taking products from proof of concept to release.",
+        "themeKey": "product",
+        "seo": {
+          "title": "Product",
+          "description": "Taking products from proof of concept to release."
+        },
+        "primaryAction": {
+          "label": null,
+          "url": null
+        }
+      },
+      "freelance": {
+        "enabled": true,
+        "title": "Freelance",
+        "tagline": "Mobile apps, web apps and backends, built end to end.",
+        "themeKey": "freelance",
+        "seo": {
+          "title": "Freelance",
+          "description": "Mobile apps, web apps and backends, built end to end."
+        },
+        "primaryAction": {
+          "label": "Start a conversation",
+          "url": "#contact"
+        },
+        "audience": [],
+        "engagement": [],
+        "principles": [],
+        "faq": []
+      },
+      "fullstack": {
+        "enabled": true,
+        "title": "Full-stack",
+        "tagline": "Backends, APIs and the apps on top of them.",
+        "themeKey": "fullstack",
+        "seo": {
+          "title": "Full-stack",
+          "description": "Backends, APIs and the apps on top of them."
+        },
+        "primaryAction": {
+          "label": "GitHub",
+          "url": "https://github.com/uveshm003"
+        },
+        "demoAdminUrl": "https://mosaic-demo-admin.vercel.app"
+      },
+      "_seed": false,
+      "updatedAt": "2026-11-29T13:20:08.718Z",
+      "createdAt": "2026-10-31T19:17:57.876Z",
+      "globalType": "profiles"
+    },
+    "brandSettings": {
+      "id": 1,
+      "name": "Menpur Studio",
+      "domain": null,
+      "voiceNotes": null,
+      "_seed": false,
+      "updatedAt": "2026-11-01T10:42:15.796Z",
+      "createdAt": "2026-11-01T10:42:15.796Z",
+      "globalType": "brandSettings"
+    },
+    "siteSettings": {
+      "footerLinks": [],
+      "_seed": false
+    }
+  }
+}
