@@ -6,3 +6,6 @@ apps/cms/src/migrations/
 
 # Flutter fills in this template at build time.
 demos/flutter/*/web/flutter_bootstrap.js
+
+# Project notes, generated content files and screenshots, not source.
+guide/

@@ -1,0 +1,42 @@
+# Pending
+
+In order. Checked on 2026-12-03. The ₹0 plan and what each step needs are in [release-plan.md](release-plan.md).
+
+## 1. In progress (me)
+
+Nothing right now.
+
+## 2. Only you can do
+
+- [ ] Replace the dummy content (21 items marked **[DUMMY]** in [content-reference.md](content-reference.md)) with your own in the admin, then remove each from `preview/dummy.mjs`. Preview everything locally with `bash guide/preview/preview.sh`.
+- [ ] Cloudflare Web Analytics token: dashboard → Web Analytics → add `uveshm003.github.io`, then send me the token (I put it in the admin's Site settings).
+- [ ] Google Search Console: URL-prefix property `https://uveshm003.github.io/`, HTML-tag method, then send me the `content` value (it goes in the `GOOGLE_SITE_VERIFICATION` repo variable). Then submit `sitemap.xml` there.
+- [ ] One real contact-form submission from your browser, to prove the email arrives. A scripted check on 2026-11-30 confirmed the Worker refuses foreign origins, bad fields and fake Turnstile tokens.
+- [ ] Record the demo walkthrough ([demo-walkthrough.md](demo-walkthrough.md)) and send me the YouTube link.
+- [ ] SyncIT, Dasher, Odigo: confirm the credit wording and that resume-level facts are OK to show.
+- [ ] SyncIT bullets: the 5 new ones went on the Flutter and Android wording. Two overlap older bullets there ("several legacy apps", "two tiers"), so tell me which to keep.
+- [ ] Brand: replace or approve the 3 starter posts, and pick the name (working name: Menpur Studio). `noindex` stays on until then.
+- [ ] Mosaic case study (`docs/case-studies/mosaic.md`): approve the wording. The project is already live on Full-stack.
+- [ ] Freelance "how I work" text (audience, process, principles, FAQ): write your own.
+- [ ] About-me file for the root page (spec: About-me checkpoint).
+- [ ] Sensit web panel: confidentiality checkpoint before it appears on Full-stack.
+- [ ] Resume employer line: the export prints "Software Engineer · Sensit Technologies"; the spec wants "Software Engineer (Sensit Technologies)". Pick one.
+
+## 3. Proposals (your call)
+
+- **Native section on the Flutter page.** The spec's Phase 2 lists one, and the page doesn't have it. With Anchor and Unreel live, it could hold the native Android work (Kotlin, Compose), the BLE and platform-channel work inside Flutter apps, and later BitChord. It changes the approved Flutter design and would repeat two Featured work cards, so it waits for you.
+
+## 4. Housekeeping (optional)
+
+- [ ] Delete the merged remote branches (my attempt was blocked by permissions):
+      `git push origin --delete chore/next-security test/quality-gates feat/restyle-hub-and-flutter feat/one-look-across-portfolios`. Keep `design/directions` (old design history).
+- [ ] Publish button token (fine-grained, Actions read and write) in `apps/cms/.env.prod`, if you want one-click deploys from the admin.
+
+## Done
+
+- 2026-12-03: one look across every portfolio is live (#67, Paper and Navy): shared palette, type and components,
+  a shared top bar, important content first, Flutter's terminal, playground and demos on /flutter/lab. #65 closed as
+  superseded.
+- 2026-12-03: production migration applied and deploys working again. Dependabot alerts on. Split skills merged in production (e.g. "Flutter (Android, iOS, Windows, macOS, Web)" is one skill again). Restyle screenshots in [design-review/](design-review/).
+- 2026-11-30: dependency advisories fixed (#61, `pnpm audit` clean). The spec's acceptance boxes that pass are ticked (#63). The seven left open each need you.
+- 2026-11-29: `.env.prod` created and `PAYLOAD_SECRET` rotated. CI green (#49). Content update live (#51, #57). Analytics and Search Console code (#53). Media on Vercel Blob (#55, ADR 0003). Demo admin live at https://mosaic-demo-admin.vercel.app, reset nightly (#59). Issues #13 and #16 closed.
