@@ -10,7 +10,7 @@ site: personal                     # [Site] keep as is
 profiles: [product]                # [Profiles] keep as is
 title: Why checkout takes six taps too many   # [Title] the finding, as a sentence
 subject: Company name              # [Subject] the company or product, exactly as it should be named
-date: 2026-12-01                   # [Published at] YYYY-MM-DD; newest shows first
+date: 2026-12-01                   # [Published at] YYYY-MM-DD, required; newest shows first
 tags: [checkout, retention]        # [Tags] optional
 
 journey:                           # [Canvas → Journey] the steps you walked through, 3-6

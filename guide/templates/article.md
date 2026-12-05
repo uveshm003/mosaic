@@ -9,7 +9,7 @@ type: essay                         # [Type] keep as is
 site: personal                      # [Site] keep as is
 profiles: [flutter]                 # [Profiles] the portfolio it belongs to
 title: Shipping one Flutter codebase to three platforms   # [Title]
-date: 2026-12-01                    # [Published at] YYYY-MM-DD
+date: 2026-12-01                    # [Published at] YYYY-MM-DD, required; undated posts are left out of lists
 tags: [flutter]                     # [Tags] optional
 ---
 <!-- One paragraph: the point of the article. -->

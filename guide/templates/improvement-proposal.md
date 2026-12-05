@@ -11,7 +11,7 @@ site: personal                      # [Site] keep as is
 profiles: [product]                 # [Profiles] keep as is
 title: Offline-first search for a field app   # [Title] the proposal, as a short phrase
 subject: Company name               # [Subject] the company or product
-date: 2026-12-01                    # [Published at] YYYY-MM-DD
+date: 2026-12-01                    # [Published at] YYYY-MM-DD, required; undated posts are left out of lists
 tags: [offline, search]             # [Tags] optional
 
 journey:                            # [Canvas → Journey] the steps the proposal changes

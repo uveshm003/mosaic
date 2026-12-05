@@ -14,14 +14,15 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { parse as parseYaml } from 'yaml'
 
-const now = new Date().toISOString()
+// A fixed stamp, so rerunning the preview doesn't rewrite the committed preview snapshot.
+const now = '2026-01-01T00:00:00.000Z'
 let rowId = 0
 const rid = () => `c0ffee${String(++rowId).padStart(18, '0')}`
 
 // ── Files ─────────────────────────────────────────────────────────────────────────────────
 function readContentFile(file) {
-  const raw = readFileSync(file, 'utf8')
-  const match = raw.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/)
+  const raw = readFileSync(file, 'utf8').replace(/\r\n?/g, '\n')
+  const match = raw.match(/^---\n([\s\S]*?)\n?---\n?([\s\S]*)$/)
   if (!match) throw new Error(`${file}: expected YAML front matter between --- lines`)
   const data = parseYaml(match[1]) ?? {}
   return { file, data, body: match[2].trim() }
@@ -71,55 +72,69 @@ function inline(line) {
 
 export function markdownToLexical(md) {
   const children = []
-  for (const block of md.split(/\n\s*\n/)) {
-    // One-line <!-- comments --> (template guidance) never reach the page.
-    const lines = block
-      .split('\n')
-      .map((l) => l.trimEnd())
-      .filter((l) => l.trim() && !/^\s*<!--.*-->\s*$/.test(l))
-    if (!lines.length) continue
-    const heading = lines[0].match(/^(#{2,4})\s+(.*)$/)
-    if (heading && lines.length === 1) {
-      children.push({ ...base, type: 'heading', tag: `h${heading[1].length}`, children: inline(heading[2]) })
-      continue
-    }
-    const bullet = /^\s*[-*]\s+/
-    const numbered = /^\s*\d+\.\s+/
-    if (lines.every((l) => bullet.test(l)) || lines.every((l) => numbered.test(l))) {
-      const ordered = numbered.test(lines[0])
+  const bullet = /^\s*[-*]\s+/
+  const numbered = /^\s*\d+\.\s+/
+  let paragraph = []
+  let items = []
+  let ordered = false
+  const flushParagraph = () => {
+    if (paragraph.length)
+      children.push({ ...base, type: 'paragraph', textFormat: 0, textStyle: '', children: inline(paragraph.join(' ')) })
+    paragraph = []
+  }
+  const flushList = () => {
+    if (items.length)
       children.push({
         ...base,
         type: 'list',
         listType: ordered ? 'number' : 'bullet',
         start: 1,
         tag: ordered ? 'ol' : 'ul',
-        children: lines.map((l, i) => ({
-          ...base,
-          type: 'listitem',
-          value: i + 1,
-          children: inline(l.replace(ordered ? numbered : bullet, '')),
-        })),
+        children: items.map((text, i) => ({ ...base, type: 'listitem', value: i + 1, children: inline(text) })),
       })
+    items = []
+  }
+  for (const raw of md.split('\n')) {
+    const line = raw.trimEnd()
+    // One-line <!-- comments --> (template guidance) never reach the page.
+    if (/^\s*<!--.*-->\s*$/.test(line)) continue
+    if (!line.trim()) {
+      flushParagraph()
+      flushList()
       continue
     }
-    children.push({
-      ...base,
-      type: 'paragraph',
-      textFormat: 0,
-      textStyle: '',
-      children: inline(lines.join(' ')),
-    })
+    const heading = line.match(/^(#{2,4})\s+(.*)$/)
+    if (heading) {
+      flushParagraph()
+      flushList()
+      children.push({ ...base, type: 'heading', tag: `h${heading[1].length}`, children: inline(heading[2]) })
+      continue
+    }
+    const isBullet = bullet.test(line)
+    const isNumbered = numbered.test(line)
+    if (isBullet || isNumbered) {
+      flushParagraph()
+      if (items.length && ordered !== isNumbered) flushList()
+      ordered = isNumbered
+      items.push(line.replace(isNumbered ? numbered : bullet, ''))
+      continue
+    }
+    flushList()
+    paragraph.push(line.trim())
   }
+  flushParagraph()
+  flushList()
   return { root: { ...base, type: 'root', children } }
 }
 
 // ── Field mapping ─────────────────────────────────────────────────────────────────────────
 /** "2025-10", "2025-10-01" or a Date (YAML) to an ISO string; empty means ongoing. */
-function iso(value) {
+function iso(value, where) {
   if (value == null || value === '') return null
-  if (value instanceof Date) return value.toISOString()
-  const [y, m = '01', d = '01'] = String(value).split('-')
-  return new Date(Date.UTC(+y, +m - 1, +d)).toISOString()
+  if (value instanceof Date && !Number.isNaN(value.getTime())) return value.toISOString()
+  const match = String(value).match(/^(\d{4})-(\d{2})(?:-(\d{2}))?$/)
+  if (!match) throw new Error(`${where}: "${String(value)}" should be YYYY-MM or YYYY-MM-DD`)
+  return new Date(Date.UTC(+match[1], +match[2] - 1, +(match[3] ?? 1))).toISOString()
 }
 
 const list = (value) => (Array.isArray(value) ? value : value == null ? [] : [value])
@@ -163,7 +178,7 @@ function canvasFrom(data, current) {
 const CANVAS_KEYS = ['journey', 'decisions', 'compare']
 
 // ── Builders ──────────────────────────────────────────────────────────────────────────────
-function applyProject(doc, data, body, techDoc) {
+function applyProject(doc, data, body, techDoc, file) {
   const set = (key, value) => {
     doc[key] = value
   }
@@ -173,18 +188,17 @@ function applyProject(doc, data, body, techDoc) {
   if ('tech' in data) set('tech', list(data.tech).map(techDoc))
   if ('start' in data || 'end' in data)
     set('period', {
-      start: 'start' in data ? iso(data.start) : (doc.period?.start ?? null),
-      end: 'end' in data ? iso(data.end) : (doc.period?.end ?? null),
+      start: 'start' in data ? iso(data.start, `${file}: start`) : (doc.period?.start ?? null),
+      end: 'end' in data ? iso(data.end, `${file}: end`) : (doc.period?.end ?? null),
     })
   if ('links' in data) {
+    // Only the links the file lists change; the rest stay as they are in the admin.
     const l = data.links ?? {}
-    set('links', {
-      store: rows(l.store, (s) => ({ label: s.label, url: s.url })),
-      repo: l.repo ?? null,
-      live: l.live ?? null,
-      video: l.video ?? null,
-      demoAdmin: Boolean(l.demoAdmin),
-    })
+    const links = { store: [], repo: null, live: null, video: null, demoAdmin: false, ...doc.links }
+    if ('store' in l) links.store = rows(l.store, (s) => ({ store: s.store ?? 'other', url: s.url }))
+    for (const key of ['repo', 'live', 'video']) if (key in l) links[key] = l[key] ?? null
+    if ('demoAdmin' in l) links.demoAdmin = Boolean(l.demoAdmin)
+    set('links', links)
   }
   if ('profiles' in data) set('profiles', list(data.profiles))
   if ('metrics' in data) set('metrics', rows(data.metrics, (m) => ({ label: m.label, value: String(m.value) })))
@@ -211,12 +225,12 @@ function applyProject(doc, data, body, techDoc) {
   if (body) set('body', markdownToLexical(body))
 }
 
-function applyPost(doc, data, body) {
+function applyPost(doc, data, body, file) {
   for (const key of ['title', 'type', 'site', 'subject', 'series'])
     if (key in data) doc[key] = data[key] ?? null
   if ('profiles' in data) doc.profiles = list(data.profiles)
   if ('tags' in data) doc.tags = list(data.tags).map(String)
-  if ('date' in data) doc.publishedAt = iso(data.date)
+  if ('date' in data) doc.publishedAt = iso(data.date, `${file}: date`)
   if ('youtube' in data) doc.youtubeUrl = data.youtube ?? null
   if ('references' in data) doc.references = rows(data.references, (r) => ({ title: r.title, url: r.url }))
   if (CANVAS_KEYS.some((k) => k in data)) doc.canvas = canvasFrom(data, doc.canvas)
@@ -289,21 +303,22 @@ export function withContent(production, contentDir) {
       }
       c.projects.push(doc)
     }
-    applyProject(doc, data, body, techDoc)
+    applyProject(doc, data, body, techDoc, file)
     mark(doc, data, body, isNew)
   }
 
   // Posts (teardowns, proposals, articles, brand posts).
   for (const { data, body, file } of mdFiles(path.join(contentDir, 'posts'))) {
     const slug = data.slug ?? path.basename(file, '.md')
-    let doc = c.posts.find((p) => p.slug === slug && (!data.site || p.site === data.site))
+    const site = data.site ?? 'personal'
+    let doc = c.posts.find((p) => p.slug === slug && p.site === site)
     const isNew = !doc
     if (isNew) {
       doc = {
         ...stamp(),
         slug,
         title: slug,
-        site: 'personal',
+        site,
         type: 'essay',
         body: null,
         profiles: [],
@@ -314,11 +329,12 @@ export function withContent(production, contentDir) {
         subject: null,
         series: null,
         canvas: canvasFrom({}, null),
-        publishedAt: now,
+        // Undated posts stay undated, so they never jump to the top of a list.
+        publishedAt: null,
       }
       c.posts.push(doc)
     }
-    applyPost(doc, data, body)
+    applyPost(doc, data, body, file)
     mark(doc, data, body, isNew)
   }
 
@@ -335,7 +351,8 @@ export function withContent(production, contentDir) {
         role: t.role ?? null,
         company: t.company ?? null,
         project,
-        consentConfirmed: t.consent !== false,
+        // Shown only with consent recorded, as on the site.
+        consentConfirmed: t.consent === true,
         _seed: true,
         _dummy: t.dummy ?? data.dummy !== false,
         _notInAdmin: (t.dummy ?? data.dummy) === false,
@@ -369,6 +386,5 @@ export function withContent(production, contentDir) {
     }
   }
 
-  s.generatedAt = now
   return s
 }

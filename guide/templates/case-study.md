@@ -23,6 +23,9 @@ links:                            # [Links] leave empty for private work
   repo: https://github.com/…      # [Links → Repo]
   live:                           # [Links → Live]
   video:                          # [Links → Video]
+  # store:                        # [Links → Store] uncomment to set store badges:
+  #   - { store: play-store, url: https://… }   # app-store | play-store | microsoft-store | mac-app-store | other
+# Links you leave out keep their value from the admin.
 
 profiles: [flutter, product]      # [Profiles] where it appears: flutter | product | freelance | fullstack
 

@@ -15,7 +15,7 @@ slug: a-name-is-a-promise           # [Slug] the page is /brand/<type folder>/<s
 type: essay                         # [Type] see above
 site: brand                         # [Site] keep as is
 title: A name is a promise you can say out loud   # [Title] shown in italic on the poster
-date: 2026-12-01                    # [Published at] YYYY-MM-DD; newest shows first
+date: 2026-12-01                    # [Published at] YYYY-MM-DD, required; newest shows first
 subject:                            # [Subject] brand analyses: the brand, exactly as named
 series:                             # [Series] optional: posts with the same series are grouped and numbered
 tags: [naming]                      # [Tags] optional
