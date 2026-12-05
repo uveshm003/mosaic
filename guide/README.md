@@ -15,8 +15,10 @@ My portfolio platform. This folder holds notes about the project: status, plans,
 | [content-update.md](content-update.md) | The exact wording for the production content update |
 | [runbook.md](runbook.md) | How to edit content, ship it and run checks |
 | [demo-walkthrough.md](demo-walkthrough.md) | Shot list for the demo admin video |
-| [content-reference.md](content-reference.md) | Everything on the site, page by page; dummy items marked **[DUMMY]** |
-| [preview/](preview/) | Local preview with dummy content: `bash guide/preview/preview.sh`, then http://localhost:4317 |
+| [content-reference.md](content-reference.md) | Everything on the site, page by page and in full; dummy items marked **[DUMMY]** |
+| [templates/](templates/) | One template per kind of content (case study, teardown, proposal, article, brand post, testimonial, freelance words), with how to add it |
+| [content/](content/) | Content as files: dummy placeholders now, your own drafts later. The preview reads them |
+| [preview/](preview/) | Local preview of the site with the files in content/: `bash guide/preview/preview.sh`, then http://localhost:4317 |
 
 ## How it fits together
 

@@ -26,6 +26,7 @@
   "devDependencies": {
     "@mosaic/config": "workspace:*",
     "prettier": "catalog:",
-    "turbo": "catalog:"
+    "turbo": "catalog:",
+    "yaml": "catalog:"
   }
 }
