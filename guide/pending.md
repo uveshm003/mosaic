@@ -8,7 +8,7 @@ Nothing right now.
 
 ## 2. Only you can do
 
-- [ ] Replace the dummy content (21 items marked **[DUMMY]** in [content-reference.md](content-reference.md)) with your own in the admin, then remove each from `preview/dummy.mjs`. Preview everything locally with `bash guide/preview/preview.sh`.
+- [ ] Replace the dummy content with your own: every file in [content/](content/) with `dummy: true` (marked **[DUMMY]** in [content-reference.md](content-reference.md)). Case-study write-ups for your real projects are drafted from your own bullets and need your approval. New content: copy a template from [templates/](templates/). See [templates/README.md](templates/README.md).
 - [ ] Cloudflare Web Analytics token: dashboard → Web Analytics → add `uveshm003.github.io`, then send me the token (I put it in the admin's Site settings).
 - [ ] Google Search Console: URL-prefix property `https://uveshm003.github.io/`, HTML-tag method, then send me the `content` value (it goes in the `GOOGLE_SITE_VERIFICATION` repo variable). Then submit `sitemap.xml` there.
 - [ ] One real contact-form submission from your browser, to prove the email arrives. A scripted check on 2026-11-30 confirmed the Worker refuses foreign origins, bad fields and fake Turnstile tokens.
