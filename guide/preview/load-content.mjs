@@ -386,5 +386,27 @@ export function withContent(production, contentDir) {
     }
   }
 
+  // The top of each site's home page.
+  const heroFile = path.join(contentDir, 'heroes.md')
+  if (existsSync(heroFile)) {
+    const { data } = readContentFile(heroFile)
+    const profiles = { ...s.globals.profiles }
+    for (const [key, hero] of Object.entries(data)) {
+      if (key === 'dummy' || typeof hero !== 'object' || !profiles[key]) continue
+      profiles[key] = {
+        ...profiles[key],
+        hero: {
+          status: hero.status ?? null,
+          headline: hero.headline ?? null,
+          text: hero.text ?? null,
+          badges: rows(hero.badges, (b) => ({ label: b.label, tone: b.tone ?? 'plain', icon: b.icon ?? null })),
+          talkTitle: hero.talkTitle ?? null,
+          talkText: hero.talkText ?? null,
+        },
+      }
+    }
+    s.globals.profiles = { ...profiles, _seed: true }
+  }
+
   return s
 }

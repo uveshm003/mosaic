@@ -4,7 +4,7 @@ import {
   productionSnapshotError,
   SNAPSHOT_PATH,
 } from '@mosaic/content/snapshot'
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { getPayload } from 'payload'
 import { parseCmsEnv } from '../src/env'
@@ -24,8 +24,15 @@ if (env.APP_ENV === 'production') {
 }
 
 const repoRoot = path.resolve(import.meta.dirname, '../../..')
-// Images published content uses are copied into the personal site, which serves them for both.
-const localized = await localizeMedia(snapshot, path.join(repoRoot, 'apps/site/public/media'))
+// Images published content uses are copied into the personal site, which serves them for itself
+// and the brand, and into each standalone site.
+const media = path.join(repoRoot, 'apps/site/public/media')
+const localized = await localizeMedia(snapshot, media)
+for (const app of ['flutter']) {
+  const copy = path.join(repoRoot, 'apps', app, 'public/media')
+  rmSync(copy, { recursive: true, force: true })
+  if (existsSync(media)) cpSync(media, copy, { recursive: true })
+}
 const file = path.join(repoRoot, SNAPSHOT_PATH)
 mkdirSync(path.dirname(file), { recursive: true })
 writeFileSync(file, `${JSON.stringify(localized, null, 2)}\n`)

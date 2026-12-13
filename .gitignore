@@ -13,8 +13,9 @@ build/
 # Payload uploads stored locally until R2 is set up
 apps/cms/media/
 
-# Generated content snapshot (built in CI, never committed)
+# Generated content snapshot (built in CI, never committed), and the images it uses
 packages/content/snapshot/
+apps/*/public/media/
 
 # Flutter
 demos/flutter/**/.dart_tool/
@@ -48,7 +49,7 @@ next-env.d.ts
 .neon
 
 # Flutter demo builds (pnpm demos:build)
-apps/site/public/flutter/demos/
+apps/flutter/public/demos/
 
 # Images copied from the media store by the content export (ADR 0003)
 apps/site/public/media/

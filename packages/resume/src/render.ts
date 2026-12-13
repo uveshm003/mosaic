@@ -84,10 +84,85 @@ export function linkLabel(url: string): string {
     .replace(/\/$/, '')
 }
 
-function bullets(rows: Rows, variant: ResumeVariant) {
-  return (rows ?? [])
-    .filter((row) => inVariant(row.variants, variant))
-    .map((row) => `- ${row.text}`)
+const texts = (rows: Rows, variant: ResumeVariant) =>
+  (rows ?? []).filter((row) => inVariant(row.variants, variant)).map((row) => row.text)
+
+/** One resume variant as data: what the Markdown export and the sites' resume pages show. */
+export interface ResumeModel {
+  name: string
+  headline: string | null
+  phone: string | null
+  contact: { label: string; url: string }[]
+  jobs: {
+    employer: string
+    role: string
+    location: string | null
+    dates: string
+    current: boolean
+    bullets: string[]
+  }[]
+  skills: { category: string; names: string[] }[]
+  projects: { name: string; tagline: string | null; bullets: string[] }[]
+  schools: {
+    institution: string
+    degree: string
+    location: string | null
+    dates: string
+    bullets: string[]
+  }[]
+  languages: string | null
+}
+
+export function resumeModel(content: ResumeContent, variant: ResumeVariant): ResumeModel {
+  const { person } = content
+  const resume = person.resume
+
+  const skills = content.skills.filter((s) => inVariant(s.variants, variant)).sort(byOrder)
+  const groups = new Map<string, string[]>()
+  for (const s of skills) groups.set(s.category, [...(groups.get(s.category) ?? []), s.name])
+
+  return {
+    name: resume?.name ?? person.name ?? '',
+    headline: resume?.headlines?.find((h) => h.variant === variant)?.text ?? null,
+    phone: resume?.phone ?? null,
+    contact: (person.contactLinks ?? []).map((l) => ({ label: linkLabel(l.url), url: l.url })),
+    jobs: content.experience
+      .filter((e) => inVariant(e.variants, variant))
+      .sort(byOrder)
+      .map((job) => ({
+        employer: job.employer,
+        role: job.employerDetail ? `${job.title} · ${job.employerDetail}` : job.title,
+        location: job.location ?? null,
+        dates: range(job.period, month),
+        current: !job.period?.end,
+        bullets: texts(job.highlights, variant),
+      })),
+    skills: [...groups].map(([category, names]) => ({ category, names })),
+    projects: content.projects
+      .flatMap((p) =>
+        (p.resume ?? [])
+          .filter((row) => inVariant(row.variants, variant))
+          .slice(0, 1)
+          .map((row) => ({ ...row, name: row.title ?? p.title })),
+      )
+      .sort(byOrder)
+      .map((p) => ({
+        name: p.name,
+        tagline: p.tagline ?? null,
+        bullets: (p.bullets ?? []).map((b) => b.text),
+      })),
+    schools: content.education
+      .filter((e) => inVariant(e.variants, variant))
+      .sort(byOrder)
+      .map((school) => ({
+        institution: school.institution,
+        degree: school.field ? `${school.degree}, ${school.field}` : school.degree,
+        location: school.location ?? null,
+        dates: range(school.period, year),
+        bullets: texts(school.highlights, variant),
+      })),
+    languages: resume?.languages ?? null,
+  }
 }
 
 /**
@@ -96,70 +171,51 @@ function bullets(rows: Rows, variant: ResumeVariant) {
  * Technical Projects and Education, and a closing Languages line.
  */
 export function renderResume(content: ResumeContent, variant: ResumeVariant): string {
-  const { person } = content
-  const resume = person.resume
+  const model = resumeModel(content, variant)
   const lines: string[] = []
   const block = (...more: string[]) => lines.push(...more, '')
+  const list = (items: string[]) => items.map((text) => `- ${text}`)
 
-  block(`# ${resume?.name ?? person.name ?? ''}`)
-  const headline = resume?.headlines?.find((h) => h.variant === variant)?.text
-  if (headline) block(`**${headline}**`)
+  block(`# ${model.name}`)
+  if (model.headline) block(`**${model.headline}**`)
   const contact = [
-    ...(resume?.phone ? [resume.phone] : []),
-    ...(person.contactLinks ?? []).map((l) => `[${linkLabel(l.url)}](${l.url})`),
+    ...(model.phone ? [model.phone] : []),
+    ...model.contact.map((l) => `[${l.label}](${l.url})`),
   ]
   if (contact.length > 0) block(contact.join(' · '))
 
-  const jobs = content.experience.filter((e) => inVariant(e.variants, variant)).sort(byOrder)
-  if (jobs.length > 0) {
+  if (model.jobs.length > 0) {
     block('## Professional Experience')
-    for (const job of jobs) {
-      const role = job.employerDetail ? `${job.title} · ${job.employerDetail}` : job.title
-      lines.push(`**${job.employer}** | ${range(job.period, month)}  `)
-      block(`*${role}*${job.location ? ` | ${job.location}` : ''}`)
-      const list = bullets(job.highlights, variant)
-      if (list.length > 0) block(...list)
+    for (const job of model.jobs) {
+      lines.push(`**${job.employer}** | ${job.dates}  `)
+      block(`*${job.role}*${job.location ? ` | ${job.location}` : ''}`)
+      if (job.bullets.length > 0) block(...list(job.bullets))
     }
   }
 
-  const skills = content.skills.filter((s) => inVariant(s.variants, variant)).sort(byOrder)
-  if (skills.length > 0) {
+  if (model.skills.length > 0) {
     block('## Technical Skills')
-    const groups = new Map<string, string[]>()
-    for (const s of skills) groups.set(s.category, [...(groups.get(s.category) ?? []), s.name])
-    block(...[...groups].map(([category, names]) => `- **${category}:** ${names.join(', ')}`))
+    block(...model.skills.map((g) => `- **${g.category}:** ${g.names.join(', ')}`))
   }
 
-  const projects = content.projects
-    .flatMap((p) =>
-      (p.resume ?? [])
-        .filter((row) => inVariant(row.variants, variant))
-        .slice(0, 1)
-        .map((row) => ({ ...row, name: row.title ?? p.title })),
-    )
-    .sort(byOrder)
-  if (projects.length > 0) {
+  if (model.projects.length > 0) {
     block('## Technical Projects')
-    for (const p of projects) {
+    for (const p of model.projects) {
       block(`**${p.name}**${p.tagline ? ` | ${p.tagline}` : ''}`)
-      const list = (p.bullets ?? []).map((b) => `- ${b.text}`)
-      if (list.length > 0) block(...list)
+      if (p.bullets.length > 0) block(...list(p.bullets))
     }
   }
 
-  const schools = content.education.filter((e) => inVariant(e.variants, variant)).sort(byOrder)
-  if (schools.length > 0) {
+  if (model.schools.length > 0) {
     block('## Education')
-    for (const school of schools) {
-      const degree = school.field ? `${school.degree}, ${school.field}` : school.degree
-      lines.push(`**${school.institution}** | ${range(school.period, year)}  `)
-      block(`*${degree}*${school.location ? ` | ${school.location}` : ''}`)
-      const list = bullets(school.highlights, variant)
-      if (list.length > 0) block(...list)
+    for (const school of model.schools) {
+      lines.push(`**${school.institution}** | ${school.dates}  `)
+      block(`*${school.degree}*${school.location ? ` | ${school.location}` : ''}`)
+      if (school.bullets.length > 0) block(...list(school.bullets))
     }
   }
 
-  if (resume?.languages) block(`**Languages:** ${resume.languages}`)
+  if (model.languages) block(`**Languages:** ${model.languages}`)
 
   // One trailing newline, like the source files.
   return `${lines.join('\n').trimEnd()}\n`

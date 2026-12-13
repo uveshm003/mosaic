@@ -55,6 +55,7 @@ export function referencedMediaIds(content: {
       ...canvas(post),
     ]),
     ...richTextMediaRefs(content.person.about),
+    content.person.avatar,
   ]
   const ids = refs.map(mediaId).filter((id): id is number => id !== null)
   return [...new Set(ids)]

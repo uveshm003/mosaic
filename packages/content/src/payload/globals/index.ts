@@ -19,6 +19,12 @@ export const Person: GlobalConfig = {
     { name: 'name', type: 'text' },
     { name: 'headlines', type: 'array', fields: [{ name: 'text', type: 'text', required: true }] },
     { name: 'location', type: 'text' },
+    {
+      name: 'avatar',
+      type: 'upload',
+      relationTo: 'media',
+      admin: { description: 'The square photo beside the greeting on every home page.' },
+    },
     { name: 'contactLinks', type: 'array', fields: link },
     { name: 'about', type: 'richText' },
     {
@@ -45,6 +51,63 @@ export const Person: GlobalConfig = {
             { name: 'text', type: 'text', required: true },
           ],
         },
+      ],
+    },
+  ],
+}
+
+// The top of a site's home page: a status line, the big headline, a sentence or two, badges,
+// and the "let's talk" bar under them. Empty fields fall back to the profile's tagline.
+const heroField: Field = {
+  name: 'hero',
+  type: 'group',
+  admin: { description: 'The top of this site’s home page.' },
+  fields: [
+    {
+      name: 'status',
+      type: 'text',
+      admin: { description: 'The small line after the green dot, e.g. "Shipping Flutter apps".' },
+    },
+    {
+      name: 'headline',
+      type: 'text',
+      admin: { description: 'The big line. Defaults to the tagline.' },
+    },
+    { name: 'text', type: 'textarea', admin: { description: 'One or two sentences under it.' } },
+    {
+      name: 'badges',
+      type: 'array',
+      admin: { description: 'Short labels under the text. "Live" is green with a pulsing dot.' },
+      fields: [
+        {
+          type: 'row',
+          fields: [
+            { name: 'label', type: 'text', required: true },
+            {
+              name: 'tone',
+              type: 'select',
+              required: true,
+              defaultValue: 'plain',
+              options: ['live', 'plain'],
+            },
+            {
+              name: 'icon',
+              type: 'select',
+              options: ['briefcase', 'code', 'compass', 'pin', 'phone', 'sparkles'],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      type: 'row',
+      fields: [
+        {
+          name: 'talkTitle',
+          type: 'text',
+          admin: { description: 'E.g. "Building something? Let’s talk."' },
+        },
+        { name: 'talkText', type: 'text' },
       ],
     },
   ],
@@ -133,6 +196,7 @@ export const Profiles: GlobalConfig = {
           { name: 'url', type: 'text' },
         ],
       },
+      heroField,
       ...(key === 'freelance' ? freelanceFields : []),
       ...(key === 'fullstack'
         ? [

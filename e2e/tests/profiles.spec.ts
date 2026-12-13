@@ -1,6 +1,8 @@
 import { expect, test } from '@playwright/test'
+import { site } from './pages'
 
 // One smoke test per experience: it loads, it links onward, and its signature interaction works.
+test.skip(site !== 'hub', 'The hub and its profiles')
 
 test('hub: links to every live portfolio and the brand, and the terminal opens them', async ({
   page,
