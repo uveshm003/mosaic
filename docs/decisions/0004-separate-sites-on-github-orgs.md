@@ -1,7 +1,7 @@
 # 0004. One standalone site per portfolio, each on its own GitHub organization
 
 Date: 2026-12-13
-Status: Accepted. Supersedes ADR 0002's single Pages site; Pages stays the host.
+Status: Accepted, with its hosting superseded by ADR 0005: the sites are on Vercel at `uveshmenpur-<site>.vercel.app`, not on GitHub organizations. The rest stands. It superseded ADR 0002's single Pages site.
 
 ## Context
 

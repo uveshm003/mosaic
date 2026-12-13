@@ -4,11 +4,11 @@ In order. Checked on 2026-12-13. The ₹0 plan and what each step needs are in [
 
 ## 1. In progress (me)
 
-- Separate sites in the new look (#72, ADR 0004). Flutter first (#73): built and tested, waiting for your review and for its organization. Then the Spotify Worker, Product, Freelance, Full-stack and Brand, and the hub's old paths become redirects.
+- Separate sites in the new look (#72, ADRs 0004 and 0005). Flutter first (#73, merged): built and checked on every deploy, published to `uveshmenpur-flutter.vercel.app` once the Vercel token is set (ADR 0005). Then the Spotify Worker, Product, Freelance, Full-stack and Brand, and the hub's old paths become redirects.
 
 ## 2. Only you can do
 
-- [ ] Create the five free GitHub organizations (github.com/account/organizations/new, Free plan): `uveshmenpur-flutter`, `uveshmenpur-product`, `uveshmenpur-freelance`, `uveshmenpur-fullstack`, `uveshmenpur-brand`. Then tell me, and I create each `<org>.github.io` repo, turn on Pages and add the deploy key (`PAGES_DEPLOY_KEY_FLUTTER` and so on) with `gh`. If an organization blocks third-party apps, allow GitHub CLI under its Settings → Third-party access.
+- [ ] Vercel token for the deploy: open https://vercel.com/account/settings/tokens, create a token (scope: your account, any expiry you like), then in Claude Code run `! gh secret set VERCEL_TOKEN --repo uveshm003/mosaic` and paste it. Until then the deploy builds and checks the Flutter site but doesn't publish it.
 - [ ] Flutter hero wording: approve or rewrite [content/heroes.md](content/heroes.md) (status line, headline, text, badges, the "let's talk" lines).
 - [ ] A square photo for the avatar on every site: upload it in the admin under Person → Avatar. Without one, the sites show your initials.
 - [ ] Replace the dummy content with your own: every file in [content/](content/) with `dummy: true` (marked **[DUMMY]** in [content-reference.md](content-reference.md)). Case-study write-ups for your real projects are drafted from your own bullets and need your approval. New content: copy a template from [templates/](templates/). See [templates/README.md](templates/README.md).

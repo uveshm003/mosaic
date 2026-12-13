@@ -3,8 +3,8 @@ import { builtPages, demos, site, toPath } from './pages'
 
 // A site links itself by its production address (the hub its brand); follow it here instead.
 // Links to the other sites stay external.
-const host = site === 'hub' ? 'uveshm003' : `uveshmenpur-${site}`
-const PRODUCTION = new RegExp(`^https://${host}\\.github\\.io(?=/|$)`)
+const host = site === 'hub' ? 'uveshm003\\.github\\.io' : `uveshmenpur-${site}\\.vercel\\.app`
+const PRODUCTION = new RegExp(`^https://${host}(?=/|$)`)
 
 test('every page is reachable from the home page, with no broken links, anchors or errors', async ({
   page,

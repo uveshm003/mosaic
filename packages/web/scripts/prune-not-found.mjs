@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Removes exported pages that only render the not-found page, e.g. /blogs before the first
-// post. Next's static export still writes them, and GitHub Pages would serve them with a 200;
-// without the file, Pages answers with 404.html and a real 404.
+// post. Next's static export still writes them, and a static host would serve them with a 200;
+// without the file, it answers with 404.html and a real 404.
 //
 //   mosaic-prune-not-found out
 import { existsSync, readFileSync, readdirSync, rmSync } from 'node:fs'
