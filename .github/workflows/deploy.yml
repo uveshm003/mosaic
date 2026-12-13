@@ -130,5 +130,12 @@ jobs:
             echo "::notice::VERCEL_TOKEN isn't set yet, so the Flutter site wasn't published."
             exit 0
           fi
-          # The static export as is (apps/flutter/public/vercel.json sets clean URLs and headers).
-          npx --yes vercel@69.1.0 deploy apps/flutter/out --prod --yes --token "$VERCEL_TOKEN"
+          # Without both IDs, --yes would create and publish to a new project named "out".
+          if [ -z "$VERCEL_ORG_ID" ] || [ -z "$VERCEL_PROJECT_ID" ]; then
+            echo "::error::Set the VERCEL_ORG_ID and VERCEL_PROJECT_ID_FLUTTER repository variables."
+            exit 1
+          fi
+          # The CLI reads VERCEL_TOKEN from the environment, which keeps it off the command line.
+          # apps/flutter/public/vercel.json uploads the static export as is: no build on Vercel,
+          # clean URLs and headers.
+          npx --yes vercel@69.1.0 deploy apps/flutter/out --prod --yes

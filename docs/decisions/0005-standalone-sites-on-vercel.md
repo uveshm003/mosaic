@@ -21,8 +21,8 @@ Status: Accepted. Supersedes ADR 0004's hosting (one GitHub organization per sit
   | Full-stack | `https://uveshmenpur-fullstack.vercel.app` | to come        |
   | Brand      | `https://uveshmenpur-brand.vercel.app`     | `apps/brand`   |
 
-- The deploy workflow builds and checks each site as before, then uploads its static export with `vercel deploy --prod` (a pinned CLI), using a `VERCEL_TOKEN` secret and the `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID_<SITE>` repository variables. Nothing is built on Vercel.
-- Each site ships a `vercel.json`: clean URLs (`/projects/syncit` serves `projects/syncit.html`, and `.html` addresses redirect), no trailing slash, basic security headers, and year-long caching for `/_next/static`.
+- The deploy workflow builds and checks each site as before, then uploads its static export with `vercel deploy --prod` (a pinned CLI), using a `VERCEL_TOKEN` secret (read from the environment, never passed as an argument) and the `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID_<SITE>` repository variables. If the token is set but an ID is missing, the step fails instead of letting the CLI create a new project. Nothing is built on Vercel.
+- Each site ships a `vercel.json` that pins the project settings (no framework, install or build; the upload is the site), so dashboard settings can't change what's served. It also sets clean URLs (`/projects/syncit` serves `projects/syncit.html`, and `.html` addresses redirect), no trailing slash, basic security headers, and year-long caching for `/_next/static`.
 
 ## Consequences
 
