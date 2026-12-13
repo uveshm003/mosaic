@@ -157,7 +157,7 @@ Answers from each checkpoint in `docs/SPEC.md`, recorded before work continues. 
 - Experience gets its own section on the home page, after the tech stack.
 - A live Spotify "Last played" strip, through a small Worker holding the refresh token. Uvesh has Spotify Premium, which development-mode apps have needed since March 2026.
 - GitHub contributions are read when the site builds, and a daily deploy keeps them current.
-- New content fields: a hero (status line, headline, text, badges, a call to talk) on every profile, and an avatar on the person. The Flutter hero is drafted in `guide/content/heroes.md` for Uvesh's approval.
+- New content fields: a hero (status line, headline, text, badges, a call to talk) on every profile, and an avatar on the person. The Flutter hero was drafted in `guide/content/heroes.md`, approved with the screenshots, and entered in production on 2026-12-14.
 
 ## Hosting moves to Vercel
 

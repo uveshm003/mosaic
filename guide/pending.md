@@ -9,7 +9,6 @@ In order. Checked on 2026-12-13. The ₹0 plan and what each step needs are in [
 ## 2. Only you can do
 
 - [ ] Vercel token for the deploy: open https://vercel.com/account/settings/tokens, create a token (scope: your account, any expiry you like), then in Claude Code run `! gh secret set VERCEL_TOKEN --repo uveshm003/mosaic` and paste it. Until then the deploy builds and checks the Flutter site but doesn't publish it.
-- [ ] Flutter hero wording: approve or rewrite [content/heroes.md](content/heroes.md) (status line, headline, text, badges, the "let's talk" lines).
 - [ ] A square photo for the avatar on every site: upload it in the admin under Person → Avatar. Without one, the sites show your initials.
 - [ ] Replace the dummy content with your own: every file in [content/](content/) with `dummy: true` (marked **[DUMMY]** in [content-reference.md](content-reference.md)). Case-study write-ups for your real projects are drafted from your own bullets and need your approval. New content: copy a template from [templates/](templates/). See [templates/README.md](templates/README.md).
 - [ ] Cloudflare Web Analytics token: dashboard → Web Analytics → add `uveshm003.github.io`, then send me the token (I put it in the admin's Site settings).
