@@ -1,6 +1,6 @@
 import type { NextConfig } from 'next'
 
-// A static export served from the root of uveshmenpur-flutter.github.io.
+// A static export served from the root of uveshmenpur-flutter.vercel.app.
 const config: NextConfig = {
   output: 'export',
   agentRules: false,

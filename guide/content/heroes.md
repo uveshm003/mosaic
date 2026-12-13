@@ -1,7 +1,7 @@
 ---
 # The top of each site's home page, for the preview. Draft wording from the facts in your
 # experience and projects: approve or rewrite it, then enter it in the admin under
-# Profiles → <site> → Hero. Badge tone "live" is the green pill with a pulsing dot; icons:
+# Profiles → <site> → Hero. Flutter's is approved and in production (2026-12-14); edit it in the admin now. Badge tone "live" is the green pill with a pulsing dot; icons:
 # briefcase, code, compass, pin, phone, sparkles.
 dummy: true
 flutter:

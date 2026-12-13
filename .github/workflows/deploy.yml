@@ -119,27 +119,23 @@ jobs:
         run: |
           rm -rf e2e/.lighthouseci
           pnpm --filter @mosaic/e2e lighthouse
-      - name: Publish to uveshmenpur-flutter.github.io
+      - name: Publish to uveshmenpur-flutter.vercel.app
         env:
-          DEPLOY_KEY: ${{ secrets.PAGES_DEPLOY_KEY_FLUTTER }}
+          # A Vercel token for the account, and the team and project it deploys to.
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID_FLUTTER }}
         run: |
-          if [ -z "$DEPLOY_KEY" ]; then
-            echo "::notice::PAGES_DEPLOY_KEY_FLUTTER isn't set yet, so the Flutter site wasn't published."
+          if [ -z "$VERCEL_TOKEN" ]; then
+            echo "::notice::VERCEL_TOKEN isn't set yet, so the Flutter site wasn't published."
             exit 0
           fi
-          touch apps/flutter/out/.nojekyll
-          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/pages_deploy_flutter
-          chmod 600 ~/.ssh/pages_deploy_flutter
-          export GIT_SSH_COMMAND="ssh -i ~/.ssh/pages_deploy_flutter -o IdentitiesOnly=yes"
-          git clone --depth 1 git@github.com:uveshmenpur-flutter/uveshmenpur-flutter.github.io.git "$RUNNER_TEMP/flutter-pages"
-          rsync -a --delete --exclude .git --exclude README.md apps/flutter/out/ "$RUNNER_TEMP/flutter-pages/"
-          cd "$RUNNER_TEMP/flutter-pages"
-          git add -A
-          if git diff --cached --quiet; then
-            echo "No changes to deploy"
-            exit 0
+          # Without both IDs, --yes would create and publish to a new project named "out".
+          if [ -z "$VERCEL_ORG_ID" ] || [ -z "$VERCEL_PROJECT_ID" ]; then
+            echo "::error::Set the VERCEL_ORG_ID and VERCEL_PROJECT_ID_FLUTTER repository variables."
+            exit 1
           fi
-          git -c user.name="github-actions[bot]" \
-              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-              commit -q -m "Deploy uveshm003/mosaic@${GITHUB_SHA}"
-          git push origin HEAD:main
+          # The CLI reads VERCEL_TOKEN from the environment, which keeps it off the command line.
+          # apps/flutter/public/vercel.json uploads the static export as is: no build on Vercel,
+          # clean URLs and headers.
+          npx --yes vercel@69.1.0 deploy apps/flutter/out --prod --yes

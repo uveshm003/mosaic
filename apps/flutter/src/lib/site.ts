@@ -5,7 +5,7 @@ import type { NavItem } from '@mosaic/web'
 export const site = {
   key: 'flutter',
   variant: 'flutter',
-  url: 'https://uveshmenpur-flutter.github.io',
+  url: 'https://uveshmenpur-flutter.vercel.app',
   name: 'Uvesh Menpur',
   brand: 'U',
   role: 'Flutter & Android Engineer',

@@ -25,7 +25,7 @@ const t = {
 const sites = [
   {
     app: 'flutter',
-    host: 'uveshmenpur-flutter.github.io',
+    host: 'uveshmenpur-flutter.vercel.app',
     role: 'Flutter & Android Engineer',
     tagline:
       'Flutter across Android, iOS, Windows and macOS, with native Android in Kotlin and Jetpack Compose.',

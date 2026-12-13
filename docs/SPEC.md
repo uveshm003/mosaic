@@ -17,7 +17,7 @@ We are building Uvesh Menpur's portfolio platform: one monorepo that produces a 
 
 | Output | What it is | Where it runs |
 | --- | --- | --- |
-| Personal site | Root "about me" page plus four profiles: Flutter, Product, Freelance, Full-stack. Since 2026-12-13 each profile is moving to a standalone site of its own, with no hub (ADR 0004); Flutter is first, in `apps/flutter` | GitHub Pages at `uveshm003.github.io` (ADR 0002), then one organization per site, e.g. `uveshmenpur-flutter.github.io` (ADR 0004); name on the site is "Uvesh Menpur" |
+| Personal site | Root "about me" page plus four profiles: Flutter, Product, Freelance, Full-stack. Since 2026-12-13 each profile is moving to a standalone site of its own, with no hub (ADR 0004); Flutter is first, in `apps/flutter` | GitHub Pages at `uveshm003.github.io` (ADR 0002), then one Vercel project per site, e.g. `uveshmenpur-flutter.vercel.app` (ADRs 0004 and 0005); name on the site is "Uvesh Menpur" |
 | Brand site | Standalone brand for marketing, growth, branding and advertising | GitHub Pages under `uveshm003.github.io/brand` (ADR 0002); its own domain only if one is bought |
 | Admin | Payload CMS holding all content | Uvesh's laptop only |
 | Demo admin | Read-only copy of the admin running on seed data, for reviewers | Public, linked from the Full-stack profile |
@@ -216,7 +216,7 @@ Publish is the only path from the admin to the live sites; the demo admin has it
 
 | Piece | Service (free tier) | Notes |
 | --- | --- | --- |
-| Personal site, brand site | GitHub Pages | One Pages site in the `uveshm003.github.io` repo: the personal site at the root, the brand under `/brand`, set to `noindex`. See ADR 0002. Moving to one Pages site per portfolio, each at the root of its own organization (ADR 0004). |
+| Personal site, brand site | GitHub Pages | One Pages site in the `uveshm003.github.io` repo: the personal site at the root, the brand under `/brand`, set to `noindex`. See ADR 0002. Moving to one Vercel project per portfolio at `uveshmenpur-<site>.vercel.app` (ADRs 0004 and 0005). |
 | Contact service | Cloudflare Worker | Turnstile, a honeypot field and Zod validation; inserts into Neon through its serverless driver; one notification email via Resend (without a domain, Resend's default sender to Uvesh's own address; confirm in Phase 1 that the free tier allows this); CORS limited to the site origins. |
 | Database | Neon | One branch or project per environment, as above. |
 | Media | Vercel Blob (Hobby) | Images only, copied into the Pages build at deploy (ADR 0003). Video lives on YouTube. |
@@ -342,7 +342,7 @@ These decisions were made with cost (free or nearly free) and Uvesh's priorities
 | Production admin runs locally | Payload on Cloudflare Workers needs the paid Workers plan because of bundle size; Vercel Hobby is non-commercial only; Netlify's free plan pauses every site once credits run out. Bonus: no public login page | Uvesh wants to edit away from his laptop |
 | Static export for both sites | Free hosting, fastest pages, no server to attack | A feature genuinely needs server rendering |
 | GitHub Pages for public hosting (ADR 0002, replaces Cloudflare Workers) | Uvesh wants his GitHub address and no domain; free | The brand starts selling anything, or a domain is bought |
-| One site per portfolio, each on its own GitHub organization (ADR 0004) | Uvesh wants every portfolio on its own with no hub, at a root address, without buying a domain | A domain is bought (subdomains per site) |
+| One site per portfolio, each a Vercel project at `uveshmenpur-<site>.vercel.app` (ADRs 0004 and 0005) | Uvesh wants every portfolio on its own with no hub, at its own address, without a domain or new GitHub organizations; `*.pages.dev` is blocked on his ISP | A domain is bought (a subdomain per site), or the Freelance site needs commercial hosting |
 | Brand as a separate app | It has its own identity, so it can be renamed or moved to its own address (a `basePath` change) without touching the personal site | Never, unless the brand is dropped |
 | Build-time content snapshot | Sites don't depend on Payload at runtime; builds are reproducible | A feature needs live data |
 | Neon Postgres | Free tier, plus branches per environment | Storage outgrows the free tier |

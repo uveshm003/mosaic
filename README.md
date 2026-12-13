@@ -42,7 +42,7 @@ The rest of this README covers working on the repository.
 | Path               | What                                                          |
 | ------------------ | ------------------------------------------------------------- |
 | `apps/site`        | Personal site: root page and profiles (Next.js static export) |
-| `apps/flutter`     | Standalone Flutter site, `uveshmenpur-flutter.github.io`      |
+| `apps/flutter`     | Standalone Flutter site, `uveshmenpur-flutter.vercel.app`     |
 | `apps/brand`       | Brand site (Next.js static export)                            |
 | `apps/cms`         | Payload admin (Phase 1)                                       |
 | `workers/contact`  | Contact form Worker                                           |
