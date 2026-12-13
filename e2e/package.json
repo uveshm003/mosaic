@@ -8,7 +8,8 @@
     "lint": "eslint .",
     "typecheck": "tsc",
     "og:images": "node og-images.mjs",
-    "lighthouse": "node lighthouse.mjs"
+    "lighthouse": "node lighthouse.mjs",
+    "og:sites": "node og-sites.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "catalog:",

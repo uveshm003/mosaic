@@ -1,10 +1,12 @@
 import { expect, test } from '@playwright/test'
-import { builtPages, toPath } from './pages'
+import { builtPages, demos, site, toPath } from './pages'
 
-// The personal site links the brand by its production address; follow it here instead.
-const PRODUCTION = 'https://uveshm003.github.io'
+// A site links itself by its production address (the hub its brand); follow it here instead.
+// Links to the other sites stay external.
+const host = site === 'hub' ? 'uveshm003' : `uveshmenpur-${site}`
+const PRODUCTION = new RegExp(`^https://${host}\\.github\\.io(?=/|$)`)
 
-test('every page is reachable from the hub, with no broken links, anchors or errors', async ({
+test('every page is reachable from the home page, with no broken links, anchors or errors', async ({
   page,
   baseURL,
 }, info) => {
@@ -45,7 +47,7 @@ test('every page is reachable from the hub, with no broken links, anchors or err
         continue
       }
       const url = new URL(href.replace(PRODUCTION, origin), origin + current)
-      if (url.origin !== origin || url.pathname.startsWith('/flutter/demos/')) continue
+      if (url.origin !== origin || demos.test(url.pathname)) continue
       const target = toPath(url.pathname)
       if (url.hash.length > 1) pendingAnchors.push([current, target, url.hash.slice(1)])
       if (!seen.has(target)) queue.push(target)

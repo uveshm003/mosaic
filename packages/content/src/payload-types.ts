@@ -1382,6 +1382,10 @@ export interface Person {
       }[]
     | null;
   location?: string | null;
+  /**
+   * The square photo beside the greeting on every home page.
+   */
+  avatar?: (number | null) | Media;
   contactLinks?:
     | {
         label: string;
@@ -1452,6 +1456,39 @@ export interface Profile {
       label?: string | null;
       url?: string | null;
     };
+    /**
+     * The top of this site’s home page.
+     */
+    hero?: {
+      /**
+       * The small line after the green dot, e.g. "Shipping Flutter apps".
+       */
+      status?: string | null;
+      /**
+       * The big line. Defaults to the tagline.
+       */
+      headline?: string | null;
+      /**
+       * One or two sentences under it.
+       */
+      text?: string | null;
+      /**
+       * Short labels under the text. "Live" is green with a pulsing dot.
+       */
+      badges?:
+        | {
+            label: string;
+            tone: 'live' | 'plain';
+            icon?: ('briefcase' | 'code' | 'compass' | 'pin' | 'phone' | 'sparkles') | null;
+            id?: string | null;
+          }[]
+        | null;
+      /**
+       * E.g. "Building something? Let’s talk."
+       */
+      talkTitle?: string | null;
+      talkText?: string | null;
+    };
   };
   flutter?: {
     /**
@@ -1468,6 +1505,39 @@ export interface Profile {
     primaryAction?: {
       label?: string | null;
       url?: string | null;
+    };
+    /**
+     * The top of this site’s home page.
+     */
+    hero?: {
+      /**
+       * The small line after the green dot, e.g. "Shipping Flutter apps".
+       */
+      status?: string | null;
+      /**
+       * The big line. Defaults to the tagline.
+       */
+      headline?: string | null;
+      /**
+       * One or two sentences under it.
+       */
+      text?: string | null;
+      /**
+       * Short labels under the text. "Live" is green with a pulsing dot.
+       */
+      badges?:
+        | {
+            label: string;
+            tone: 'live' | 'plain';
+            icon?: ('briefcase' | 'code' | 'compass' | 'pin' | 'phone' | 'sparkles') | null;
+            id?: string | null;
+          }[]
+        | null;
+      /**
+       * E.g. "Building something? Let’s talk."
+       */
+      talkTitle?: string | null;
+      talkText?: string | null;
     };
   };
   product?: {
@@ -1486,6 +1556,39 @@ export interface Profile {
       label?: string | null;
       url?: string | null;
     };
+    /**
+     * The top of this site’s home page.
+     */
+    hero?: {
+      /**
+       * The small line after the green dot, e.g. "Shipping Flutter apps".
+       */
+      status?: string | null;
+      /**
+       * The big line. Defaults to the tagline.
+       */
+      headline?: string | null;
+      /**
+       * One or two sentences under it.
+       */
+      text?: string | null;
+      /**
+       * Short labels under the text. "Live" is green with a pulsing dot.
+       */
+      badges?:
+        | {
+            label: string;
+            tone: 'live' | 'plain';
+            icon?: ('briefcase' | 'code' | 'compass' | 'pin' | 'phone' | 'sparkles') | null;
+            id?: string | null;
+          }[]
+        | null;
+      /**
+       * E.g. "Building something? Let’s talk."
+       */
+      talkTitle?: string | null;
+      talkText?: string | null;
+    };
   };
   freelance?: {
     /**
@@ -1502,6 +1605,39 @@ export interface Profile {
     primaryAction?: {
       label?: string | null;
       url?: string | null;
+    };
+    /**
+     * The top of this site’s home page.
+     */
+    hero?: {
+      /**
+       * The small line after the green dot, e.g. "Shipping Flutter apps".
+       */
+      status?: string | null;
+      /**
+       * The big line. Defaults to the tagline.
+       */
+      headline?: string | null;
+      /**
+       * One or two sentences under it.
+       */
+      text?: string | null;
+      /**
+       * Short labels under the text. "Live" is green with a pulsing dot.
+       */
+      badges?:
+        | {
+            label: string;
+            tone: 'live' | 'plain';
+            icon?: ('briefcase' | 'code' | 'compass' | 'pin' | 'phone' | 'sparkles') | null;
+            id?: string | null;
+          }[]
+        | null;
+      /**
+       * E.g. "Building something? Let’s talk."
+       */
+      talkTitle?: string | null;
+      talkText?: string | null;
     };
     /**
      * Who the work is for, as short chips.
@@ -1574,6 +1710,39 @@ export interface Profile {
       url?: string | null;
     };
     /**
+     * The top of this site’s home page.
+     */
+    hero?: {
+      /**
+       * The small line after the green dot, e.g. "Shipping Flutter apps".
+       */
+      status?: string | null;
+      /**
+       * The big line. Defaults to the tagline.
+       */
+      headline?: string | null;
+      /**
+       * One or two sentences under it.
+       */
+      text?: string | null;
+      /**
+       * Short labels under the text. "Live" is green with a pulsing dot.
+       */
+      badges?:
+        | {
+            label: string;
+            tone: 'live' | 'plain';
+            icon?: ('briefcase' | 'code' | 'compass' | 'pin' | 'phone' | 'sparkles') | null;
+            id?: string | null;
+          }[]
+        | null;
+      /**
+       * E.g. "Building something? Let’s talk."
+       */
+      talkTitle?: string | null;
+      talkText?: string | null;
+    };
+    /**
      * The public demo admin. Its card shows once this is set.
      */
     demoAdminUrl?: string | null;
@@ -1638,6 +1807,7 @@ export interface PersonSelect<T extends boolean = true> {
         id?: T;
       };
   location?: T;
+  avatar?: T;
   contactLinks?:
     | T
     | {
@@ -1690,6 +1860,23 @@ export interface ProfilesSelect<T extends boolean = true> {
               label?: T;
               url?: T;
             };
+        hero?:
+          | T
+          | {
+              status?: T;
+              headline?: T;
+              text?: T;
+              badges?:
+                | T
+                | {
+                    label?: T;
+                    tone?: T;
+                    icon?: T;
+                    id?: T;
+                  };
+              talkTitle?: T;
+              talkText?: T;
+            };
       };
   flutter?:
     | T
@@ -1709,6 +1896,23 @@ export interface ProfilesSelect<T extends boolean = true> {
           | {
               label?: T;
               url?: T;
+            };
+        hero?:
+          | T
+          | {
+              status?: T;
+              headline?: T;
+              text?: T;
+              badges?:
+                | T
+                | {
+                    label?: T;
+                    tone?: T;
+                    icon?: T;
+                    id?: T;
+                  };
+              talkTitle?: T;
+              talkText?: T;
             };
       };
   product?:
@@ -1730,6 +1934,23 @@ export interface ProfilesSelect<T extends boolean = true> {
               label?: T;
               url?: T;
             };
+        hero?:
+          | T
+          | {
+              status?: T;
+              headline?: T;
+              text?: T;
+              badges?:
+                | T
+                | {
+                    label?: T;
+                    tone?: T;
+                    icon?: T;
+                    id?: T;
+                  };
+              talkTitle?: T;
+              talkText?: T;
+            };
       };
   freelance?:
     | T
@@ -1749,6 +1970,23 @@ export interface ProfilesSelect<T extends boolean = true> {
           | {
               label?: T;
               url?: T;
+            };
+        hero?:
+          | T
+          | {
+              status?: T;
+              headline?: T;
+              text?: T;
+              badges?:
+                | T
+                | {
+                    label?: T;
+                    tone?: T;
+                    icon?: T;
+                    id?: T;
+                  };
+              talkTitle?: T;
+              talkText?: T;
             };
         audience?:
           | T
@@ -1804,6 +2042,23 @@ export interface ProfilesSelect<T extends boolean = true> {
           | {
               label?: T;
               url?: T;
+            };
+        hero?:
+          | T
+          | {
+              status?: T;
+              headline?: T;
+              text?: T;
+              badges?:
+                | T
+                | {
+                    label?: T;
+                    tone?: T;
+                    icon?: T;
+                    id?: T;
+                  };
+              talkTitle?: T;
+              talkText?: T;
             };
         demoAdminUrl?: T;
       };

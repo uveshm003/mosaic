@@ -42,12 +42,14 @@ The rest of this README covers working on the repository.
 | Path               | What                                                          |
 | ------------------ | ------------------------------------------------------------- |
 | `apps/site`        | Personal site: root page and profiles (Next.js static export) |
+| `apps/flutter`     | Standalone Flutter site, `uveshmenpur-flutter.github.io`      |
 | `apps/brand`       | Brand site (Next.js static export)                            |
 | `apps/cms`         | Payload admin (Phase 1)                                       |
 | `workers/contact`  | Contact form Worker                                           |
 | `demos/flutter`    | Flutter web demos (Phase 2)                                   |
 | `packages/content` | Collections, schemas and the content snapshot                 |
 | `packages/ui`      | Unstyled primitives shared by both sites                      |
+| `packages/web`     | The standalone sites' design kit and content readers          |
 | `packages/tokens`  | Theme tokens per profile and for the brand                    |
 | `packages/seed`    | Seed data and purge                                           |
 | `packages/resume`  | Resume export                                                 |
@@ -66,7 +68,12 @@ pnpm test
 pnpm format         # Prettier
 pnpm --filter @mosaic/site dev
 pnpm --filter @mosaic/brand dev
+pnpm --filter @mosaic/flutter dev      # http://localhost:3010
 ```
+
+End-to-end checks run on one site at a time: `pnpm --filter @mosaic/e2e assemble` for the hub and
+brand, `pnpm --filter @mosaic/e2e assemble flutter` for the Flutter site, then `test:e2e` and
+`lighthouse`.
 
 #### Admin (`apps/cms`)
 

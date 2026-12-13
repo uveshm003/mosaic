@@ -146,3 +146,15 @@ Answers from each checkpoint in `docs/SPEC.md`, recorded before work continues. 
 - Important first. Hub: the portfolios sit right under the name; the terminal moved below About. Flutter: a top bar with GitHub (its primary action), then the work as a visible grid, experience, skills and contact; the terminal, playground and demo lab moved to `/flutter/lab`. The draggable work deck became a grid, so every project is visible at once. Product: the work list comes before the canvases. Full-stack: projects and the stack explorer come before the architecture diagram.
 - Kept: each portfolio's layout and signature interaction (hub terminal, Flutter demos, Product memo and canvases, Freelance blueprint and timeline, Full-stack app shell, request tracer and command palette, Brand poster wall).
 - Two palettes were built on production content. Uvesh picked Paper and Navy (warm paper, ink, a navy accent, brass for secondary marks) over Paper and Brick.
+
+## Separate sites in a new look
+
+2026-12-13. Uvesh asked for a revamp modelled closely on nikhilsai.in, with only the content differing, and for every portfolio to become its own site with no hub, at `uveshmenpur.<portfolio>`.
+
+- Address: without a domain, each site gets its own free GitHub organization and is served from its root, e.g. `uveshmenpur-flutter.github.io` (ADR 0004). Uvesh chose this over project pages under one account.
+- All five portfolios become standalone sites, built one at a time and Flutter first, each with screenshots next to the reference before it merges.
+- The look: the reference's layout and tokens (dashed rails and rules, hatched bands, system UI with Geist Mono, light and dark by toggle) replace Paper and Navy. The changes from the reference are for WCAG 2.2 AA: darker muted text, emerald 700 in light mode, and ribbons hidden from screen readers with a text status instead.
+- Experience gets its own section on the home page, after the tech stack.
+- A live Spotify "Last played" strip, through a small Worker holding the refresh token. Uvesh has Spotify Premium, which development-mode apps have needed since March 2026.
+- GitHub contributions are read when the site builds, and a daily deploy keeps them current.
+- New content fields: a hero (status line, headline, text, badges, a call to talk) on every profile, and an avatar on the person. The Flutter hero is drafted in `guide/content/heroes.md` for Uvesh's approval.

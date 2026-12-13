@@ -6,7 +6,10 @@ import { createServer } from 'node:http'
 import path from 'node:path'
 import { gzipSync } from 'node:zlib'
 
-const root = path.join(import.meta.dirname, '.dist')
+// DIST serves another folder, e.g. one site's own export.
+const root = process.env.DIST
+  ? path.resolve(process.env.DIST)
+  : path.join(import.meta.dirname, '.dist')
 const port = Number(process.env.PORT ?? 4317)
 const types = {
   '.html': 'text/html; charset=utf-8',

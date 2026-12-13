@@ -7,14 +7,27 @@
 // runner the first run of all starts Chrome cold and has scored 74 where the next two scored
 // 99 and 100, so a single run fails at random.
 import { spawnSync } from 'node:child_process'
-import { readdirSync, statSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import path from 'node:path'
 
 const dist = path.join(import.meta.dirname, '.dist')
 const origin = 'http://localhost:4317'
+const site = existsSync(path.join(dist, '.site'))
+  ? readFileSync(path.join(dist, '.site'), 'utf8').trim()
+  : 'hub'
 
-// Each page template, as the route it is built from.
-const templates = [
+// Each page template, as the route it is built from. A standalone site has its own.
+const standalone = [
+  /^\/$/,
+  /^\/projects$/,
+  /^\/projects\/[^/]+$/,
+  /^\/blogs$/,
+  /^\/blogs\/[^/]+$/,
+  /^\/lab$/,
+  /^\/lab\/[^/]+$/,
+  /^\/resume$/,
+]
+const hub = [
   /^\/$/,
   /^\/flutter$/,
   /^\/flutter\/[^/]+$/,
@@ -30,6 +43,7 @@ const templates = [
   /^\/brand\/(?!videos\/|series\/)[^/]+\/[^/]+$/,
   /^\/brand\/videos\/[^/]+$/,
 ]
+const templates = site === 'hub' ? hub : standalone
 
 function pages() {
   const found = []
@@ -37,7 +51,7 @@ function pages() {
     for (const name of readdirSync(dir)) {
       const full = path.join(dir, name)
       if (statSync(full).isDirectory()) {
-        if (!/\/_next$|\/flutter\/demos$/.test(full)) walk(full)
+        if (!/\/_next$|\/(flutter\/)?demos$/.test(full)) walk(full)
       } else if (name.endsWith('.html')) {
         const route = `/${path.relative(dist, full)}`.replace(/\.html$/, '').replace(/index$/, '')
         if (!/(^|\/)(404|_not-found|_)$/.test(route)) found.push(route)

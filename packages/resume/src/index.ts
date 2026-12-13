@@ -1,1 +1,7 @@
-export { linkLabel, renderResume, type ResumeContent } from './render'
+export {
+  linkLabel,
+  renderResume,
+  resumeModel,
+  type ResumeContent,
+  type ResumeModel,
+} from './render'

@@ -6,6 +6,7 @@ import * as migration_20261031_112707_fullstack_architecture from './20261031_11
 import * as migration_20261031_151336_product_canvas from './20261031_151336_product_canvas';
 import * as migration_20261031_160626_resume_variants from './20261031_160626_resume_variants';
 import * as migration_20261129_130004_media_blob_storage from './20261129_130004_media_blob_storage';
+import * as migration_20261213_131813_profile_hero_and_avatar from './20261213_131813_profile_hero_and_avatar';
 
 export const migrations = [
   {
@@ -46,6 +47,11 @@ export const migrations = [
   {
     up: migration_20261129_130004_media_blob_storage.up,
     down: migration_20261129_130004_media_blob_storage.down,
-    name: '20261129_130004_media_blob_storage'
+    name: '20261129_130004_media_blob_storage',
+  },
+  {
+    up: migration_20261213_131813_profile_hero_and_avatar.up,
+    down: migration_20261213_131813_profile_hero_and_avatar.down,
+    name: '20261213_131813_profile_hero_and_avatar'
   },
 ];

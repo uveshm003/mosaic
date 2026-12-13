@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Daily, so the GitHub contributions on the standalone sites stay current.
+  schedule:
+    - cron: '30 0 * * *'
 
 permissions:
   contents: read
@@ -25,6 +28,8 @@ jobs:
       NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.TURNSTILE_SITE_KEY }}
       # Search Console's HTML-tag verification. The analytics token comes from the admin instead.
       NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
+      # The standalone sites' "Last played" strip (workers/spotify). Unset hides it.
+      NEXT_PUBLIC_SPOTIFY_ENDPOINT: ${{ vars.SPOTIFY_ENDPOINT }}
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/setup@v3
@@ -44,14 +49,16 @@ jobs:
           channel: stable
           flutter-version: 3.44.9
           cache: true
-      - name: Build the Flutter demos into the site
+      - name: Build the Flutter demos
         run: pnpm demos:build
-      - run: pnpm turbo run build --filter=@mosaic/site --filter=@mosaic/brand
+      - run: pnpm turbo run build --filter=@mosaic/site --filter=@mosaic/brand --filter=@mosaic/flutter
       - name: Assemble the Pages site
         run: |
-          mkdir -p dist/brand
+          mkdir -p dist/brand dist/flutter
           cp -R apps/site/out/. dist/
           cp -R apps/brand/out/. dist/brand/
+          # The hub's Flutter lab runs the same demo builds until it moves to its own site.
+          cp -R apps/flutter/public/demos dist/flutter/demos
           # Without this, Pages runs Jekyll, which drops the _next folder.
           touch dist/.nojekyll
       # The checks that don't depend on what the content says, run on the real content before it
@@ -89,6 +96,39 @@ jobs:
           git clone --depth 1 git@github.com:uveshm003/uveshm003.github.io.git "$RUNNER_TEMP/pages"
           rsync -a --delete --exclude .git --exclude README.md dist/ "$RUNNER_TEMP/pages/"
           cd "$RUNNER_TEMP/pages"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to deploy"
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "Deploy uveshm003/mosaic@${GITHUB_SHA}"
+          git push origin HEAD:main
+      # The standalone Flutter site: the same checks on its own build, then its own Pages repo.
+      - name: Flutter site links, accessibility, keyboard, reduced motion and the script budget
+        run: |
+          pnpm --filter @mosaic/e2e assemble flutter
+          pnpm --filter @mosaic/e2e exec playwright test tests/crawl.spec.ts tests/a11y.spec.ts tests/keyboard.spec.ts tests/motion.spec.ts tests/budget.spec.ts
+      - name: Flutter site Lighthouse budgets
+        run: |
+          rm -rf e2e/.lighthouseci
+          pnpm --filter @mosaic/e2e lighthouse
+      - name: Publish to uveshmenpur-flutter.github.io
+        env:
+          DEPLOY_KEY: ${{ secrets.PAGES_DEPLOY_KEY_FLUTTER }}
+        run: |
+          if [ -z "$DEPLOY_KEY" ]; then
+            echo "::notice::PAGES_DEPLOY_KEY_FLUTTER isn't set yet, so the Flutter site wasn't published."
+            exit 0
+          fi
+          touch apps/flutter/out/.nojekyll
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/pages_deploy_flutter
+          chmod 600 ~/.ssh/pages_deploy_flutter
+          export GIT_SSH_COMMAND="ssh -i ~/.ssh/pages_deploy_flutter -o IdentitiesOnly=yes"
+          git clone --depth 1 git@github.com:uveshmenpur-flutter/uveshmenpur-flutter.github.io.git "$RUNNER_TEMP/flutter-pages"
+          rsync -a --delete --exclude .git --exclude README.md apps/flutter/out/ "$RUNNER_TEMP/flutter-pages/"
+          cd "$RUNNER_TEMP/flutter-pages"
           git add -A
           if git diff --cached --quiet; then
             echo "No changes to deploy"

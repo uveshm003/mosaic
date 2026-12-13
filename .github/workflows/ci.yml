@@ -109,6 +109,26 @@ jobs:
           include-hidden-files: true
           if-no-files-found: ignore
           retention-days: 14
+      # The standalone Flutter site, from the same seed snapshot, through the same checks.
+      - name: Build the Flutter site from seed data
+        run: |
+          pnpm --filter @mosaic/flutter build
+          pnpm --filter @mosaic/e2e assemble flutter
+      - name: Flutter site end-to-end tests, accessibility and the script budget
+        run: pnpm --filter @mosaic/e2e test:e2e
+      - name: Flutter site Lighthouse budgets
+        run: |
+          rm -rf e2e/.lighthouseci
+          pnpm --filter @mosaic/e2e lighthouse
+      - name: Keep the Flutter site's Lighthouse reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: lighthouse-seed-flutter
+          path: e2e/.lighthouseci
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 14
 
   flutter-demos:
     runs-on: ubuntu-latest

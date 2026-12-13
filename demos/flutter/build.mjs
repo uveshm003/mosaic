@@ -1,11 +1,11 @@
-// Builds every Flutter demo into the site's public folder, each with its own base href,
-// so the site can embed it at /flutter/demos/<slug>/. `check` runs analyze and tests instead.
+// Builds every Flutter demo into the Flutter site's public folder, each with its own base href,
+// so the site can embed it at /demos/<slug>/. `check` runs analyze and tests instead.
 import { spawnSync } from 'node:child_process'
 import { cpSync, existsSync, readFileSync, readdirSync, renameSync, rmSync } from 'node:fs'
 import path from 'node:path'
 
 const here = import.meta.dirname
-const out = path.resolve(here, '../../apps/site/public/flutter/demos')
+const out = path.resolve(here, '../../apps/flutter/public/demos')
 const mode = process.argv[2] ?? 'build'
 
 // demo_kit is a shared package, not a demo.
@@ -38,7 +38,7 @@ if (mode === 'check') {
       '--wasm',
       // Self-host the engine files instead of loading them from Google's CDN.
       '--no-web-resources-cdn',
-      `--base-href=/flutter/demos/${slug}/`,
+      `--base-href=/demos/${slug}/`,
       `--output=${path.join(out, slug)}`,
     )
     // Every demo is built by the same Flutter, so the engine is identical: keep one copy

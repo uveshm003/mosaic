@@ -109,7 +109,7 @@ describe('referencedMediaIds', () => {
   })
   const doc = (...children: unknown[]) => ({ root: { type: 'root', children } })
 
-  it('collects project media, post covers, rich-text and canvas images, once each', () => {
+  it('collects project media, post covers, rich-text, canvas images and the avatar, once each', () => {
     const content = {
       projects: [
         {
@@ -126,9 +126,9 @@ describe('referencedMediaIds', () => {
         { cover: 2, body: doc(block('flutterDemo', { poster: { id: 5 } })) },
         { cover: { id: 3 }, body: doc(block('callout', { text: 'no media' })) },
       ],
-      person: { about: doc(block('image', { image: { id: 6 } })) },
+      person: { about: doc(block('image', { image: { id: 6 } })), avatar: { id: 9 } },
     } as unknown as Parameters<typeof referencedMediaIds>[0]
-    expect(referencedMediaIds(content).sort((a, b) => a - b)).toEqual([1, 2, 3, 4, 5, 6, 7, 8])
+    expect(referencedMediaIds(content).sort((a, b) => a - b)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9])
   })
 })
 
