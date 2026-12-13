@@ -15,28 +15,26 @@ export function generateMetadata(): Metadata {
 export default function Blogs() {
   if (!isEnabled('flutter')) notFound()
   const posts = postsFor('flutter')
+  // Writing stays hidden until the first post (the nav and home page leave it out too).
+  if (posts.length === 0) notFound()
   return (
     <Frame>
       <PageHead icon={<PenTool />} title="Writings" caption={caption} />
       <Hatch />
-      {posts.length > 0 ? (
-        <div className="grid w-full grid-cols-1 md:grid-cols-2">
-          {posts.map((post, i) => (
-            <BlogCard
-              level={2}
-              key={post.slug}
-              href={`/blogs/${post.slug}`}
-              title={post.title}
-              excerpt={post.excerpt}
-              minutes={post.minutes}
-              tags={post.tags.slice(0, 3)}
-              className={cellClass(i)}
-            />
-          ))}
-        </div>
-      ) : (
-        <p className="px-6 py-10 text-sm text-muted-foreground">The first post is on its way.</p>
-      )}
+      <div className="grid w-full grid-cols-1 md:grid-cols-2">
+        {posts.map((post, i) => (
+          <BlogCard
+            level={2}
+            key={post.slug}
+            href={`/blogs/${post.slug}`}
+            title={post.title}
+            excerpt={post.excerpt}
+            minutes={post.minutes}
+            tags={post.tags.slice(0, 3)}
+            className={cellClass(i)}
+          />
+        ))}
+      </div>
       <Hatch />
     </Frame>
   )

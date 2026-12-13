@@ -2,6 +2,9 @@
   "name": "@mosaic/web",
   "private": true,
   "type": "module",
+  "bin": {
+    "mosaic-prune-not-found": "./scripts/prune-not-found.mjs"
+  },
   "exports": {
     ".": "./src/index.ts",
     "./content": "./src/content/index.ts",

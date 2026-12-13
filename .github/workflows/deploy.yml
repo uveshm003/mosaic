@@ -57,8 +57,9 @@ jobs:
           mkdir -p dist/brand dist/flutter
           cp -R apps/site/out/. dist/
           cp -R apps/brand/out/. dist/brand/
-          # The hub's Flutter lab runs the same demo builds until it moves to its own site.
-          cp -R apps/flutter/public/demos dist/flutter/demos
+          # The hub's Flutter lab runs the same demo builds, under /flutter/demos, until it
+          # moves to its own site.
+          node demos/flutter/build.mjs rebase dist/flutter/demos /flutter/demos
           # Without this, Pages runs Jekyll, which drops the _next folder.
           touch dist/.nojekyll
       # The checks that don't depend on what the content says, run on the real content before it
@@ -66,11 +67,13 @@ jobs:
       # Lighthouse budgets.
       - name: Install the browser for the checks
         run: pnpm --filter @mosaic/e2e exec playwright install --with-deps chromium
-      - name: Links, accessibility, keyboard, reduced motion and the script budget
+      - name: Links, accessibility, keyboard, reduced motion, the script budget and the demos
+        env:
+          EXPECT_DEMOS: '1'
         run: |
           rm -rf e2e/.dist
           cp -R dist e2e/.dist
-          pnpm --filter @mosaic/e2e exec playwright test tests/crawl.spec.ts tests/a11y.spec.ts tests/keyboard.spec.ts tests/motion.spec.ts tests/budget.spec.ts
+          pnpm --filter @mosaic/e2e exec playwright test tests/crawl.spec.ts tests/a11y.spec.ts tests/keyboard.spec.ts tests/motion.spec.ts tests/budget.spec.ts tests/demos.spec.ts
       - name: Lighthouse budgets on every page template
         run: pnpm --filter @mosaic/e2e lighthouse
       - name: Keep the Lighthouse reports
@@ -106,10 +109,12 @@ jobs:
               commit -q -m "Deploy uveshm003/mosaic@${GITHUB_SHA}"
           git push origin HEAD:main
       # The standalone Flutter site: the same checks on its own build, then its own Pages repo.
-      - name: Flutter site links, accessibility, keyboard, reduced motion and the script budget
+      - name: Flutter site links, accessibility, keyboard, reduced motion, the script budget and the demos
+        env:
+          EXPECT_DEMOS: '1'
         run: |
           pnpm --filter @mosaic/e2e assemble flutter
-          pnpm --filter @mosaic/e2e exec playwright test tests/crawl.spec.ts tests/a11y.spec.ts tests/keyboard.spec.ts tests/motion.spec.ts tests/budget.spec.ts
+          pnpm --filter @mosaic/e2e exec playwright test tests/crawl.spec.ts tests/a11y.spec.ts tests/keyboard.spec.ts tests/motion.spec.ts tests/budget.spec.ts tests/demos.spec.ts
       - name: Flutter site Lighthouse budgets
         run: |
           rm -rf e2e/.lighthouseci

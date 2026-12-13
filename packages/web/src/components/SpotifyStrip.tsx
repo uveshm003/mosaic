@@ -16,6 +16,37 @@ export interface Track {
 
 type State = { kind: 'loading' } | { kind: 'ready'; track: Track } | { kind: 'gone' }
 
+const text = (value: unknown) => (typeof value === 'string' ? value : '')
+
+/** An https URL on one of the given hosts, or null. */
+function safeUrl(value: unknown, hosts: RegExp): string | null {
+  try {
+    const url = new URL(text(value))
+    return url.protocol === 'https:' && hosts.test(url.hostname) ? url.href : null
+  } catch {
+    return null
+  }
+}
+
+/**
+ * The Worker's answer, checked: it comes over the network, so its links are used only if they
+ * point at Spotify over https.
+ */
+export function parseTrack(data: unknown): Track | null {
+  if (typeof data !== 'object' || data === null) return null
+  const d = data as Record<string, unknown>
+  const title = text(d.title)
+  if (!title) return null
+  return {
+    playing: d.playing === true,
+    title,
+    artists: text(d.artists),
+    album: text(d.album),
+    image: safeUrl(d.image, /^i\.scdn\.co$|\.spotifycdn\.com$/),
+    url: safeUrl(d.url, /^open\.spotify\.com$/) ?? 'https://open.spotify.com',
+  }
+}
+
 /**
  * What I last listened to, from the Spotify Worker (workers/spotify). Shows a skeleton while it
  * loads and leaves the page, with its band, if the Worker can't answer.
@@ -26,8 +57,11 @@ export function SpotifyStrip({ endpoint }: { endpoint: string }) {
   useEffect(() => {
     const controller = new AbortController()
     fetch(endpoint, { signal: controller.signal })
-      .then((response) => (response.ok ? (response.json() as Promise<Track | null>) : null))
-      .then((track) => setState(track?.title ? { kind: 'ready', track } : { kind: 'gone' }))
+      .then((response) => (response.ok ? (response.json() as Promise<unknown>) : null))
+      .then((data) => {
+        const track = parseTrack(data)
+        setState(track ? { kind: 'ready', track } : { kind: 'gone' })
+      })
       .catch((error: unknown) => {
         if ((error as Error).name !== 'AbortError') setState({ kind: 'gone' })
       })
