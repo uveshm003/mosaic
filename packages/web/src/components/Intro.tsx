@@ -1,4 +1,5 @@
 import { CopyEmail } from './CopyEmail'
+import { Mark } from './Mark'
 
 export interface IntroProps {
   name: string
@@ -8,15 +9,7 @@ export interface IntroProps {
   email?: string | null
 }
 
-const initials = (name: string) =>
-  name
-    .split(/\s+/)
-    .map((word) => word[0] ?? '')
-    .join('')
-    .slice(0, 2)
-    .toUpperCase()
-
-/** The first row of a home page: photo, greeting, role and the copy-email button. */
+/** The first row of a home page: photo (or the mark), greeting, role and the copy-email button. */
 export function Intro({ name, role, location, avatar, email }: IntroProps) {
   const first = name.split(/\s+/)[0] ?? name
   return (
@@ -33,12 +26,7 @@ export function Intro({ name, role, location, avatar, email }: IntroProps) {
             className="size-12 shrink-0 rounded-lg border border-border object-cover"
           />
         ) : (
-          <span
-            aria-hidden
-            className="grid size-12 shrink-0 place-items-center rounded-lg border border-border bg-foreground text-sm font-semibold tracking-tight text-background"
-          >
-            {initials(name)}
-          </span>
+          <Mark className="size-12 rounded-[10px] dark:ring-1 dark:ring-border" />
         )}
         <div className="flex min-w-0 flex-col">
           <h1 className="truncate text-base font-medium tracking-tight sm:text-lg">
