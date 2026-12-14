@@ -20,13 +20,24 @@ export function generateMetadata(): Metadata {
   return pageMetadata({ title: null, path: '/' })
 }
 
+// The admin answers at /admin; its root is a 404. Keeps any path the address has, and leaves
+// the section out when the admin's value isn't a full address, rather than failing the build.
+function adminUrl(root: string | null | undefined): string | null {
+  if (!root) return null
+  try {
+    const url = new URL(root)
+    url.pathname = `${url.pathname.replace(/\/+$/, '').replace(/\/admin$/, '')}/admin`
+    return url.href
+  } catch {
+    return null
+  }
+}
+
 export default function Home() {
   if (!isEnabled(site.key)) notFound()
   // The first project with a diagram shows how it fits together.
   const featured = projectsFor(site.key).find((p) => p.architecture)
-  // The admin answers at /admin; its root is a 404.
-  const demoRoot = getSnapshot()?.globals.profiles.fullstack?.demoAdminUrl ?? null
-  const demo = demoRoot ? new URL('/admin', demoRoot).href : null
+  const demo = adminUrl(getSnapshot()?.globals.profiles.fullstack?.demoAdminUrl)
 
   return (
     <Frame>
