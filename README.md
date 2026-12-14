@@ -45,6 +45,7 @@ The rest of this README covers working on the repository.
 | `apps/flutter`     | Standalone Flutter site, `uveshmenpur-flutter.vercel.app`      |
 | `apps/fullstack`   | Standalone Full-stack site, `uveshmenpur-fullstack.vercel.app` |
 | `apps/product`     | Standalone Product site, `uveshmenpur-product.vercel.app`      |
+| `apps/freelance`   | Standalone Freelance site, `uveshmenpur-freelance.vercel.app`  |
 | `apps/brand`       | Brand site (Next.js static export)                             |
 | `apps/cms`         | Payload admin (Phase 1)                                        |
 | `workers/contact`  | Contact form Worker                                            |

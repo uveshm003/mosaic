@@ -64,11 +64,14 @@ export function ProjectGrid({
 /** The Projects page. */
 export function ProjectsIndex({ site, caption }: { site: SiteConfig; caption: string }) {
   if (!isEnabled(site.key)) notFound()
+  const projects = projectsFor(site.key)
+  // Hidden until the first project (the nav and home page leave it out too).
+  if (projects.length === 0) notFound()
   return (
     <Frame>
       <PageHead icon={<FolderCode />} title="Projects" caption={caption} />
       <Hatch />
-      <ProjectGrid projects={projectsFor(site.key)} level={2} />
+      <ProjectGrid projects={projects} level={2} />
       <Hatch />
     </Frame>
   )

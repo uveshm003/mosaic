@@ -20,7 +20,10 @@ test('home: the hero, a filterable stack, and projects that open a case study', 
     await expect.poll(() => chips.count()).toBeLessThan(all)
   }
 
-  await page.getByRole('link', { name: 'View All' }).first().click()
+  // A site's projects show once it has some (production Freelance has none yet).
+  const viewAll = page.getByRole('link', { name: 'View All' })
+  if ((await viewAll.count()) === 0) return
+  await viewAll.first().click()
   await expect(page).toHaveURL(/\/projects$/)
   await page.locator('article a[href^="/projects/"]').first().click()
   await expect(page).toHaveURL(/\/projects\/[^/]+$/)
@@ -38,7 +41,9 @@ test('the theme toggle switches to dark and remembers it', async ({ page }) => {
 })
 
 test('resume: facts, the document and a print button', async ({ page }) => {
-  await page.goto('/resume')
+  const response = await page.goto('/resume')
+  // The Freelance site has no resume.
+  test.skip(response?.status() === 404, 'No resume on this site')
   await expect(page.getByRole('button', { name: 'Download CV' })).toBeVisible()
   await expect(page.locator('#resume')).toContainText('Experience')
 })

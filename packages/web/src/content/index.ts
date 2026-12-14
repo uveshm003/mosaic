@@ -11,10 +11,20 @@ import type { Role } from '../components/Experience'
 import type { CardLink } from '../components/ProjectCard'
 import type { RibbonTone } from '../components/Ribbon'
 import { architectureOf, canvasOf, type Architecture, type ProductCanvas } from './canvas'
+import {
+  freelanceWordsOf,
+  quotesOf,
+  serviceViews,
+  type FreelanceWords,
+  type Quote,
+  type ServiceView,
+} from './freelance'
 import { techColor } from './tech-colors'
 
 export { techColor } from './tech-colors'
 export type { Architecture, NodeKind, ProductCanvas } from './canvas'
+export { serviceGroupLabel } from './freelance'
+export type { EngagementStep, FreelanceWords, Quote, ServiceView } from './freelance'
 
 let cached: Snapshot | null | undefined
 
@@ -101,6 +111,7 @@ export function hero(key: ListingProfileKey): Hero {
 }
 
 export interface ProjectView {
+  id: number
   slug: string
   title: string
   summary: string | null
@@ -131,6 +142,7 @@ export interface ProjectView {
 function view(project: Project, profile: ListingProfileKey): ProjectView {
   const override = project.overrides?.find((row) => row.profile === profile)
   return {
+    id: project.id,
     slug: project.slug,
     title: override?.title ?? project.title,
     summary: override?.summary ?? project.summary ?? null,
@@ -414,3 +426,18 @@ export function postFor(profile: ListingProfileKey, slug: string): PostView | nu
 
 /** "2026-11-30". */
 export const isoDate = (iso: string | null) => (iso ? iso.slice(0, 10) : '')
+
+// Freelance ----------------------------------------------------------------------------------
+
+/** Published services, in their admin order. */
+export const services = (): ServiceView[] => serviceViews(snapshot())
+
+/** The Freelance profile's own words: audience, process, principles and FAQ. */
+export const freelanceWords = (): FreelanceWords => freelanceWordsOf(snapshot())
+
+/** Testimonials with consent, general or about one of the profile's projects. */
+export const quotesFor = (profile: ListingProfileKey): Quote[] =>
+  quotesOf(
+    snapshot().collections.testimonials,
+    projectsFor(profile).map((p) => p.id),
+  )

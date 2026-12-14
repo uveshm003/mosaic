@@ -47,6 +47,13 @@ const sites = [
       'Taking products from proof of concept to release: the product calls, and the engineering to ship them.',
     chips: ['Monetization', 'Scoping', 'Flutter', 'Releases'],
   },
+  {
+    app: 'freelance',
+    host: 'uveshmenpur-freelance.vercel.app',
+    role: 'Freelance App Developer',
+    tagline: 'Mobile apps, web apps and backends, built end to end for founders and small teams.',
+    chips: ['Mobile apps', 'Web apps', 'Backends', 'MVPs'],
+  },
 ]
 
 const escape = (s) =>
