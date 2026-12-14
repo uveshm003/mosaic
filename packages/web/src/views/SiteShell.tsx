@@ -30,6 +30,8 @@ export function SiteShell({
   return (
     // The theme script sets a class on <html> before React hydrates.
     <html lang="en" className={fontClass} suppressHydrationWarning>
+      {/* The root layout's own <head>; the rule only knows layouts under app/. */}
+      {/* eslint-disable-next-line @next/next/no-head-element */}
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
