@@ -1,4 +1,4 @@
-import { isEnabled, postsFor, projectsFor } from '@mosaic/web/content'
+import { isEnabled, listingPaths } from '@mosaic/web/content'
 import { sitemapFor } from '@mosaic/web/site'
 import type { MetadataRoute } from 'next'
 import { experiments } from '../lib/lab'
@@ -8,12 +8,9 @@ export const dynamic = 'force-static'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   if (!isEnabled('flutter')) return []
-  const posts = postsFor('flutter')
   const paths = [
     '/',
-    '/projects',
-    ...projectsFor('flutter').map(({ slug }) => `/projects/${slug}`),
-    ...(posts.length > 0 ? ['/blogs', ...posts.map(({ slug }) => `/blogs/${slug}`)] : []),
+    ...listingPaths('flutter'),
     '/lab',
     ...experiments.map(({ slug }) => `/lab/${slug}`),
     '/resume',

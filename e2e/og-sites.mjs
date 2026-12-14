@@ -39,6 +39,28 @@ const sites = [
     tagline: 'Backends and APIs in Java and Node, and the web and mobile apps on top of them.',
     chips: ['Java', 'Spring Boot', 'Node.js', 'PostgreSQL'],
   },
+  {
+    app: 'product',
+    host: 'uveshmenpur-product.vercel.app',
+    role: 'Product Engineer',
+    tagline:
+      'Taking products from proof of concept to release: the product calls, and the engineering to ship them.',
+    chips: ['Monetization', 'Scoping', 'Flutter', 'Releases'],
+  },
+  {
+    app: 'freelance',
+    host: 'uveshmenpur-freelance.vercel.app',
+    role: 'Freelance App Developer',
+    tagline: 'Mobile apps, web apps and backends, built end to end for founders and small teams.',
+    chips: ['Mobile apps', 'Web apps', 'Backends', 'MVPs'],
+  },
+  {
+    app: 'brand',
+    host: 'uveshmenpur-brand.vercel.app',
+    role: 'By Uvesh Menpur',
+    tagline: 'Brands are promises, kept in public: analyses, campaign concepts and book notes.',
+    chips: ['Positioning', 'Naming', 'Campaigns', 'Books'],
+  },
 ]
 
 const escape = (s) =>

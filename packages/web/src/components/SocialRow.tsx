@@ -26,13 +26,19 @@ function Label({ icon, children }: { icon: ReactNode; children: ReactNode }) {
   )
 }
 
-/** GitHub, LinkedIn and Resume as one row of cells. */
+/** GitHub, LinkedIn and Resume (where the site has one) as one row of cells. */
 export function SocialRow({ github, linkedin, resume }: SocialRowProps) {
   const count = [github, linkedin, resume].filter(Boolean).length
   if (count === 0) return null
   return (
     <div className="w-full overflow-hidden border-t-2 border-dashed border-border">
-      <div className="-mr-[2px] -mb-[2px] grid grid-cols-2 md:grid-cols-3">
+      {/* As many columns as links, so a site without a resume leaves no empty cell. */}
+      <div
+        className={cn(
+          '-mr-[2px] -mb-[2px] grid',
+          count === 3 ? 'grid-cols-2 md:grid-cols-3' : count === 2 ? 'grid-cols-2' : 'grid-cols-1',
+        )}
+      >
         {github && (
           <a href={github} target="_blank" rel="noopener noreferrer" className={cell}>
             <Label icon={<GitHubIcon className="size-4" />}>GitHub</Label>
