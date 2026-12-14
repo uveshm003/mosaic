@@ -9,3 +9,12 @@ export const BRAND_URL = underHub
 export const rssPath = `${process.env.BRAND_BASE_PATH ?? ''}/rss.xml`
 
 export const tagline = 'Brands, campaigns and the thinking behind them.'
+
+/**
+ * The site name and social image every page shares. A page that sets its own openGraph
+ * replaces the layout's rather than merging into it, so it spreads this in.
+ */
+export const openGraphBase = (name: string) => ({
+  siteName: name,
+  images: [{ url: '/og.png', width: 1200, height: 630, alt: `${name}: ${tagline}` }],
+})

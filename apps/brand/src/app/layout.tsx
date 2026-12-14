@@ -7,7 +7,7 @@ import type { ReactNode } from 'react'
 import { brandName, brandPosts, typeLabel, typeSlug, typesWithPosts } from '../lib/content'
 import { fontVariables } from '../lib/fonts'
 import { getSnapshot } from '../lib/snapshot'
-import { BRAND_URL, tagline } from '../lib/site'
+import { BRAND_URL, openGraphBase, tagline } from '../lib/site'
 import './globals.css'
 
 export function generateMetadata(): Metadata {
@@ -17,10 +17,7 @@ export function generateMetadata(): Metadata {
     title: { default: name, template: `%s · ${name}` },
     description: tagline,
     alternates: { types: { 'application/rss+xml': `${BRAND_URL}/rss.xml` } },
-    openGraph: {
-      siteName: name,
-      images: [{ url: '/og.png', width: 1200, height: 630, alt: `${name}: ${tagline}` }],
-    },
+    openGraph: openGraphBase(name),
     // Stays noindex until the brand-name checkpoint.
     robots: { index: false, follow: false },
   }

@@ -1,6 +1,7 @@
 import { RichText } from '@mosaic/ui'
 import { Frame, Hatch, Rule } from '@mosaic/web'
 import { readMinutes } from '@mosaic/web/content'
+import { jsonLdHtml } from '@mosaic/web/site'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
@@ -9,6 +10,7 @@ import { PostGrid } from '../../../components/PostGrid'
 import { YouTubeFacade } from '../../../components/YouTubeFacade'
 import {
   allSeries,
+  brandName,
   brandPosts,
   displayTitle,
   excerpt,
@@ -20,7 +22,7 @@ import {
   typeSlug,
 } from '../../../lib/content'
 import { automaticLabel } from '../../../lib/labels'
-import { BRAND_URL } from '../../../lib/site'
+import { BRAND_URL, openGraphBase } from '../../../lib/site'
 import { toCard } from '../../../lib/view'
 
 interface Props {
@@ -48,6 +50,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: displayTitle(post.title),
     description,
     openGraph: {
+      ...openGraphBase(brandName()),
       type: 'article',
       title: displayTitle(post.title),
       description,
@@ -91,10 +94,7 @@ export default async function PostPage({ params }: Props) {
 
   return (
     <Frame>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(jsonLd) }} />
       <article className="w-full">
         <header className="px-6 pt-12 pb-6">
           <nav
