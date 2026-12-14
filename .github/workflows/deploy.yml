@@ -51,7 +51,7 @@ jobs:
           cache: true
       - name: Build the Flutter demos
         run: pnpm demos:build
-      - run: pnpm turbo run build --filter=@mosaic/site --filter=@mosaic/brand --filter=@mosaic/flutter --filter=@mosaic/fullstack
+      - run: pnpm turbo run build --filter=@mosaic/site --filter=@mosaic/brand --filter=@mosaic/flutter --filter=@mosaic/fullstack --filter=@mosaic/product
       - name: Assemble the Pages site
         run: |
           mkdir -p dist/brand dist/flutter
@@ -124,3 +124,10 @@ jobs:
           VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
           VERCEL_PROJECT_ID_FULLSTACK: ${{ vars.VERCEL_PROJECT_ID_FULLSTACK }}
         run: .github/scripts/deploy-site.sh fullstack
+      - name: Product site (uveshmenpur-product.vercel.app)
+        if: ${{ !cancelled() }}
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID_PRODUCT: ${{ vars.VERCEL_PROJECT_ID_PRODUCT }}
+        run: .github/scripts/deploy-site.sh product

@@ -112,7 +112,7 @@ jobs:
       # The standalone sites, from the same seed snapshot, through the same checks.
       - name: Standalone sites from seed data
         run: |
-          for site in flutter fullstack; do
+          for site in flutter fullstack product; do
             echo "::group::$site"
             pnpm --filter "@mosaic/$site" build
             pnpm --filter @mosaic/e2e assemble "$site"

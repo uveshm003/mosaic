@@ -39,6 +39,14 @@ const sites = [
     tagline: 'Backends and APIs in Java and Node, and the web and mobile apps on top of them.',
     chips: ['Java', 'Spring Boot', 'Node.js', 'PostgreSQL'],
   },
+  {
+    app: 'product',
+    host: 'uveshmenpur-product.vercel.app',
+    role: 'Product Engineer',
+    tagline:
+      'Taking products from proof of concept to release: the product calls, and the engineering to ship them.',
+    chips: ['Monetization', 'Scoping', 'Flutter', 'Releases'],
+  },
 ]
 
 const escape = (s) =>

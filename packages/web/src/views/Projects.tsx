@@ -1,4 +1,5 @@
 import { RichText } from '@mosaic/ui'
+import type { ReactNode } from 'react'
 import { ArrowLeft, ArrowRight, FolderCode } from 'lucide-react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
@@ -90,7 +91,16 @@ export function projectMetadata(site: SiteConfig, slug: string): Metadata {
 }
 
 /** One project's case study, with the previous and next ones under it. */
-export function ProjectDetail({ site, slug }: { site: SiteConfig; slug: string }) {
+export function ProjectDetail({
+  site,
+  slug,
+  extra,
+}: {
+  site: SiteConfig
+  slug: string
+  /** A site's own sections, after the write-up (the Product site's canvases). */
+  extra?: ReactNode
+}) {
   if (!isEnabled(site.key)) notFound()
   const all = projectsFor(site.key)
   const index = all.findIndex((p) => p.slug === slug)
@@ -218,6 +228,7 @@ export function ProjectDetail({ site, slug }: { site: SiteConfig; slug: string }
           </div>
         )}
       </article>
+      {extra}
 
       {project.tech.length > 0 && (
         <>
