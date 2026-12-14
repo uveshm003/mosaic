@@ -1,4 +1,5 @@
 import { isEnabled, postsFor, projectsFor } from '@mosaic/web/content'
+import { sitemapFor } from '@mosaic/web/site'
 import type { MetadataRoute } from 'next'
 import { experiments } from '../lib/lab'
 import { site } from '../lib/site'
@@ -17,5 +18,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...experiments.map(({ slug }) => `/lab/${slug}`),
     '/resume',
   ]
-  return paths.map((path) => ({ url: `${site.url}${path === '/' ? '' : path}` }))
+  return sitemapFor(site, paths)
 }

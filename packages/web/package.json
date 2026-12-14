@@ -9,6 +9,8 @@
     ".": "./src/index.ts",
     "./content": "./src/content/index.ts",
     "./github": "./src/github.ts",
+    "./site": "./src/site.ts",
+    "./views": "./src/views/index.ts",
     "./styles.css": "./src/styles.css"
   },
   "scripts": {

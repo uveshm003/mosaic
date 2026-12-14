@@ -23,7 +23,7 @@ export interface ProjectCardProps {
   index: number
   className?: string
   /** The title's heading level: 3 under a section heading, 2 on a page of only these cards. */
-  level?: 2 | 3
+  level?: 2 | 3 | undefined
 }
 
 const gradients = [

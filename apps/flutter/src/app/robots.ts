@@ -1,11 +1,8 @@
-import type { MetadataRoute } from 'next'
+import { robotsFor } from '@mosaic/web/site'
 import { site } from '../lib/site'
 
 export const dynamic = 'force-static'
 
-export default function robots(): MetadataRoute.Robots {
-  return {
-    rules: { userAgent: '*', allow: '/' },
-    sitemap: `${site.url}/sitemap.xml`,
-  }
+export default function robots() {
+  return robotsFor(site)
 }
