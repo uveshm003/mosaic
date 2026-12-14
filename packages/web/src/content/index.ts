@@ -10,9 +10,11 @@ import type { Badge } from '../components/Hero'
 import type { Role } from '../components/Experience'
 import type { CardLink } from '../components/ProjectCard'
 import type { RibbonTone } from '../components/Ribbon'
+import { architectureOf, canvasOf, type Architecture, type ProductCanvas } from './canvas'
 import { techColor } from './tech-colors'
 
 export { techColor } from './tech-colors'
+export type { Architecture, NodeKind, ProductCanvas } from './canvas'
 
 let cached: Snapshot | null | undefined
 
@@ -119,6 +121,10 @@ export interface ProjectView {
   metrics: { label: string; value: string }[]
   images: string[]
   body: unknown
+  /** The request flow, for the architecture diagram. */
+  architecture: Architecture | null
+  /** Journey, decisions and before/after, for the product canvases. */
+  canvas: ProductCanvas | null
 }
 
 // Per-profile wording from `overrides` wins over the base fields (spec: Data model).
@@ -147,6 +153,8 @@ function view(project: Project, profile: ListingProfileKey): ProjectView {
     metrics: (project.metrics ?? []).map(({ label, value }) => ({ label, value })),
     images: (project.media ?? []).map(imageUrl).filter((url): url is string => url !== null),
     body: project.body ?? null,
+    architecture: architectureOf(project),
+    canvas: canvasOf(project.canvas, imageUrl),
   }
 }
 
@@ -354,6 +362,7 @@ export interface PostView {
   subject: string | null
   cover: string | null
   body: unknown
+  canvas: ProductCanvas | null
 }
 
 /**
@@ -382,6 +391,7 @@ function postView(post: Post): PostView {
     subject: post.subject ?? null,
     cover: imageUrl(post.cover),
     body: post.body ?? null,
+    canvas: canvasOf(post.canvas, imageUrl),
   }
 }
 
