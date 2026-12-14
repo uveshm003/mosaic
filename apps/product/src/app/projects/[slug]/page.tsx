@@ -1,4 +1,4 @@
-import { projectFor } from '@mosaic/web/content'
+import { isEnabled, projectFor } from '@mosaic/web/content'
 import { ProjectDetail, projectMetadata, projectParams } from '@mosaic/web/views'
 import { Canvases } from '../../../components/Canvases'
 import { site } from '../../../lib/site'
@@ -16,6 +16,7 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function Project({ params }: Props) {
   const { slug } = await params
-  const canvas = projectFor(site.key, slug)?.canvas ?? null
+  // A build without content renders the placeholder path as not found; read nothing first.
+  const canvas = isEnabled(site.key) ? (projectFor(site.key, slug)?.canvas ?? null) : null
   return <ProjectDetail site={site} slug={slug} extra={<Canvases canvas={canvas} />} />
 }
