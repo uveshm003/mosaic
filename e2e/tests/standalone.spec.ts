@@ -7,6 +7,7 @@ test.skip(site === 'hub', 'A standalone site')
 test('home: the hero, a filterable stack, and projects that open a case study', async ({
   page,
 }) => {
+  test.skip(site === 'brand', 'The brand has no stack or projects; brand.spec.ts covers its home')
   await page.goto('/')
   await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible()
 
