@@ -1,5 +1,5 @@
-// Renders each standalone site's social preview (public/og.png), Apple touch icon and
-// favicon.ico, in the sites' shared look (packages/web). Rerun after changing a tagline:
+// Renders each standalone site's social preview (public/og.png), Apple touch icon, favicon.ico
+// and icon.svg, in the sites' shared look and mark (packages/web). Rerun after changing a tagline:
 //
 //   pnpm --filter @mosaic/e2e og:sites
 //
@@ -8,10 +8,11 @@ import { mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium } from '@playwright/test'
+// Node strips the types; mark.ts has no JSX on purpose.
+import { markSvg } from '../packages/web/src/mark.ts'
 
 const repo = join(dirname(fileURLToPath(import.meta.url)), '..')
 const NAME = 'Uvesh Menpur'
-const BRAND = 'U'
 
 // Light values from packages/web/src/styles.css.
 const t = {
@@ -50,8 +51,7 @@ function card(s) {
   .hatch { position: absolute; left: 100px; right: 100px; height: 40px;
     background: repeating-linear-gradient(-45deg, ${t.hatch} 0 1.5px, transparent 1.5px 11px); }
   .top { position: absolute; left: 140px; right: 140px; top: 56px; display: flex; align-items: center; gap: 22px; }
-  .mark { width: 64px; height: 64px; border-radius: 12px; background: ${t.fg}; color: ${t.bg};
-    display: grid; place-items: center; font-weight: 700; font-size: 34px; }
+  .mark svg { display: block; }
   .who b { display: block; font-size: 30px; font-weight: 600; }
   .who span { font-size: 22px; color: ${t.muted}; }
   .main { position: absolute; left: 140px; right: 140px; top: 210px; }
@@ -68,7 +68,7 @@ function card(s) {
 <div class="rule" style="top:536px"></div><div class="hatch" style="top:538px"></div>
 <div class="rule" style="top:578px"></div>
 <div class="top">
-  <div class="mark">${BRAND}</div>
+  <div class="mark">${markSvg(64)}</div>
   <div class="who"><b>${NAME}</b><span>${escape(s.role)}</span></div>
 </div>
 <div class="main">
@@ -80,11 +80,7 @@ function card(s) {
 }
 
 function icon(size, radius) {
-  return `<!doctype html><html><body style="margin:0;background:transparent">
-<svg style="display:block" width="${String(size)}" height="${String(size)}" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-  <rect width="64" height="64" rx="${String(radius)}" fill="${t.fg}"/>
-  <text x="32" y="44" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="700" fill="#fff">${BRAND}</text>
-</svg></body></html>`
+  return `<!doctype html><html><body style="margin:0;background:transparent">${markSvg(size, radius)}</body></html>`
 }
 
 // favicon.ico holding one 32 × 32 PNG (supported by every current browser).
@@ -129,8 +125,12 @@ for (const s of sites) {
   const app = join(repo, 'apps', s.app)
   mkdirSync(join(app, 'public'), { recursive: true })
   writeFileSync(join(app, 'public/og.png'), await shot(card(s), 1200, 630))
+  // Apple rounds the touch icon itself, so it gets square corners.
   writeFileSync(join(app, 'src/app/apple-icon.png'), await shot(icon(180, 0), 180, 180))
-  writeFileSync(join(app, 'src/app/favicon.ico'), ico(await shot(icon(32, 12), 32, 32, true)))
-  console.log(`wrote apps/${s.app}: public/og.png, src/app/apple-icon.png, src/app/favicon.ico`)
+  writeFileSync(join(app, 'src/app/favicon.ico'), ico(await shot(icon(32, 10), 32, 32, true)))
+  writeFileSync(join(app, 'src/app/icon.svg'), `${markSvg(48)}\n`)
+  console.log(
+    `wrote apps/${s.app}: public/og.png, src/app/apple-icon.png, src/app/favicon.ico, src/app/icon.svg`,
+  )
 }
 await browser.close()

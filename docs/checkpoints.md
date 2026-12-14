@@ -158,6 +158,7 @@ Answers from each checkpoint in `docs/SPEC.md`, recorded before work continues. 
 - A live Spotify "Last played" strip, through a small Worker holding the refresh token. Uvesh has Spotify Premium, which development-mode apps have needed since March 2026.
 - GitHub contributions are read when the site builds, and a daily deploy keeps them current.
 - New content fields: a hero (status line, headline, text, badges, a call to talk) on every profile, and an avatar on the person. The Flutter hero was drafted in `guide/content/heroes.md`, approved with the screenshots, and entered in production on 2026-12-14.
+- No photo (2026-12-14): Uvesh doesn't want one. Every site shows the mark instead, a "U" drawn as a patch of a GitHub contribution graph, also used for the favicon and social image. A photo uploaded under Person → Avatar would still replace it.
 
 ## Hosting moves to Vercel
 
