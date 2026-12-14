@@ -31,11 +31,13 @@ export function useContactForm(options: {
   const widgetId = useRef<string | null>(null)
   const loading = useRef(false)
 
+  // Called on the form's first focus. Until the widget renders it can be called again: a
+  // script that failed to load, or a widget that wasn't on the page yet, is retried.
   const loadTurnstile = () => {
-    if (loading.current) return
-    loading.current = true
+    if (widgetId.current || loading.current) return
     const render = () => {
-      if (window.turnstile && widget.current) {
+      loading.current = false
+      if (window.turnstile && widget.current && !widgetId.current) {
         widgetId.current = window.turnstile.render(widget.current, {
           sitekey: options.siteKey,
           theme: options.theme ?? 'auto',
@@ -46,10 +48,15 @@ export function useContactForm(options: {
       render()
       return
     }
+    loading.current = true
     const script = document.createElement('script')
     script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
     script.async = true
     script.onload = render
+    script.onerror = () => {
+      loading.current = false
+      script.remove()
+    }
     document.head.append(script)
   }
 

@@ -441,3 +441,18 @@ export const quotesFor = (profile: ListingProfileKey): Quote[] =>
     snapshot().collections.testimonials,
     projectsFor(profile).map((p) => p.id),
   )
+
+/**
+ * A site's Projects and Blogs paths for its sitemap. Each index is built only when it has
+ * entries, so an empty one is left out rather than listed as a 404.
+ */
+export function listingPaths(profile: ListingProfileKey): string[] {
+  const projects = projectsFor(profile)
+  const posts = postsFor(profile)
+  return [
+    ...(projects.length > 0
+      ? ['/projects', ...projects.map(({ slug }) => `/projects/${slug}`)]
+      : []),
+    ...(posts.length > 0 ? ['/blogs', ...posts.map(({ slug }) => `/blogs/${slug}`)] : []),
+  ]
+}

@@ -8,6 +8,7 @@ import {
   services,
   type ServiceView,
 } from '@mosaic/web/content'
+import { jsonLdHtml } from '@mosaic/web/site'
 import { GitHubBlock, HomeTop, ProjectsSection } from '@mosaic/web/views'
 import { CircleHelp, Handshake, Mail, Quote, Users, Workflow, Wrench } from 'lucide-react'
 import type { Metadata } from 'next'
@@ -81,10 +82,7 @@ export default function Home() {
 
   return (
     <Frame>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(jsonLd) }} />
       <HomeTop site={site} subject="A project for you" resume={null} />
 
       {all.length > 0 && (

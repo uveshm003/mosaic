@@ -23,7 +23,7 @@ import {
   techColor,
   type ProjectView,
 } from '../content'
-import { pageMetadata, type SiteConfig } from '../site'
+import { jsonLdHtml, pageMetadata, type SiteConfig } from '../site'
 
 /** The line under a card's title: the employer, else the platforms. */
 export const projectKicker = (project: ProjectView) =>
@@ -152,10 +152,7 @@ export function ProjectDetail({
 
   return (
     <Frame>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(jsonLd) }} />
       <PageHead
         icon={<FolderCode />}
         title={project.title}
