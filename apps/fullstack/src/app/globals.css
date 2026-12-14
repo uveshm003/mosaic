@@ -1,0 +1,5 @@
+@import 'tailwindcss';
+@import '@mosaic/web/styles.css';
+/* The shared kit and rich text use utilities too. */
+@source '../../../../packages/web/src';
+@source '../../../../packages/ui/src';

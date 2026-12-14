@@ -39,21 +39,22 @@ The rest of this README covers working on the repository.
 
 ### Layout
 
-| Path               | What                                                          |
-| ------------------ | ------------------------------------------------------------- |
-| `apps/site`        | Personal site: root page and profiles (Next.js static export) |
-| `apps/flutter`     | Standalone Flutter site, `uveshmenpur-flutter.vercel.app`     |
-| `apps/brand`       | Brand site (Next.js static export)                            |
-| `apps/cms`         | Payload admin (Phase 1)                                       |
-| `workers/contact`  | Contact form Worker                                           |
-| `demos/flutter`    | Flutter web demos (Phase 2)                                   |
-| `packages/content` | Collections, schemas and the content snapshot                 |
-| `packages/ui`      | Unstyled primitives shared by both sites                      |
-| `packages/web`     | The standalone sites' design kit and content readers          |
-| `packages/tokens`  | Theme tokens per profile and for the brand                    |
-| `packages/seed`    | Seed data and purge                                           |
-| `packages/resume`  | Resume export                                                 |
-| `packages/config`  | Shared TypeScript and ESLint config                           |
+| Path               | What                                                           |
+| ------------------ | -------------------------------------------------------------- |
+| `apps/site`        | Personal site: root page and profiles (Next.js static export)  |
+| `apps/flutter`     | Standalone Flutter site, `uveshmenpur-flutter.vercel.app`      |
+| `apps/fullstack`   | Standalone Full-stack site, `uveshmenpur-fullstack.vercel.app` |
+| `apps/brand`       | Brand site (Next.js static export)                             |
+| `apps/cms`         | Payload admin (Phase 1)                                        |
+| `workers/contact`  | Contact form Worker                                            |
+| `demos/flutter`    | Flutter web demos (Phase 2)                                    |
+| `packages/content` | Collections, schemas and the content snapshot                  |
+| `packages/ui`      | Unstyled primitives shared by both sites                       |
+| `packages/web`     | The standalone sites' design kit and content readers           |
+| `packages/tokens`  | Theme tokens per profile and for the brand                     |
+| `packages/seed`    | Seed data and purge                                            |
+| `packages/resume`  | Resume export                                                  |
+| `packages/config`  | Shared TypeScript and ESLint config                            |
 
 ### Commands
 

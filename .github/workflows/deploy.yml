@@ -51,7 +51,7 @@ jobs:
           cache: true
       - name: Build the Flutter demos
         run: pnpm demos:build
-      - run: pnpm turbo run build --filter=@mosaic/site --filter=@mosaic/brand --filter=@mosaic/flutter
+      - run: pnpm turbo run build --filter=@mosaic/site --filter=@mosaic/brand --filter=@mosaic/flutter --filter=@mosaic/fullstack
       - name: Assemble the Pages site
         run: |
           mkdir -p dist/brand dist/flutter
@@ -108,34 +108,19 @@ jobs:
               -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
               commit -q -m "Deploy uveshm003/mosaic@${GITHUB_SHA}"
           git push origin HEAD:main
-      # The standalone Flutter site: the same checks on its own build, then its own Pages repo.
-      - name: Flutter site links, accessibility, keyboard, reduced motion, the script budget and the demos
+      # The standalone sites: each is checked on its own build, then published to its Vercel
+      # project. A site that fails doesn't stop the others; the run still fails.
+      - name: Flutter site (uveshmenpur-flutter.vercel.app)
+        if: ${{ !cancelled() }}
         env:
-          EXPECT_DEMOS: '1'
-        run: |
-          pnpm --filter @mosaic/e2e assemble flutter
-          pnpm --filter @mosaic/e2e exec playwright test tests/crawl.spec.ts tests/a11y.spec.ts tests/keyboard.spec.ts tests/motion.spec.ts tests/budget.spec.ts tests/demos.spec.ts
-      - name: Flutter site Lighthouse budgets
-        run: |
-          rm -rf e2e/.lighthouseci
-          pnpm --filter @mosaic/e2e lighthouse
-      - name: Publish to uveshmenpur-flutter.vercel.app
-        env:
-          # A Vercel token for the account, and the team and project it deploys to.
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
-          VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID_FLUTTER }}
-        run: |
-          if [ -z "$VERCEL_TOKEN" ]; then
-            echo "::notice::VERCEL_TOKEN isn't set yet, so the Flutter site wasn't published."
-            exit 0
-          fi
-          # Without both IDs, --yes would create and publish to a new project named "out".
-          if [ -z "$VERCEL_ORG_ID" ] || [ -z "$VERCEL_PROJECT_ID" ]; then
-            echo "::error::Set the VERCEL_ORG_ID and VERCEL_PROJECT_ID_FLUTTER repository variables."
-            exit 1
-          fi
-          # The CLI reads VERCEL_TOKEN from the environment, which keeps it off the command line.
-          # apps/flutter/public/vercel.json uploads the static export as is: no build on Vercel,
-          # clean URLs and headers.
-          npx --yes vercel@69.1.0 deploy apps/flutter/out --prod --yes
+          VERCEL_PROJECT_ID_FLUTTER: ${{ vars.VERCEL_PROJECT_ID_FLUTTER }}
+        run: .github/scripts/deploy-site.sh flutter
+      - name: Full-stack site (uveshmenpur-fullstack.vercel.app)
+        if: ${{ !cancelled() }}
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID_FULLSTACK: ${{ vars.VERCEL_PROJECT_ID_FULLSTACK }}
+        run: .github/scripts/deploy-site.sh fullstack

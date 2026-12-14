@@ -32,6 +32,13 @@ const sites = [
       'Flutter across Android, iOS, Windows and macOS, with native Android in Kotlin and Jetpack Compose.',
     chips: ['Flutter', 'Dart', 'Kotlin', 'BLE'],
   },
+  {
+    app: 'fullstack',
+    host: 'uveshmenpur-fullstack.vercel.app',
+    role: 'Full-stack Engineer',
+    tagline: 'Backends and APIs in Java and Node, and the web and mobile apps on top of them.',
+    chips: ['Java', 'Spring Boot', 'Node.js', 'PostgreSQL'],
+  },
 ]
 
 const escape = (s) =>
