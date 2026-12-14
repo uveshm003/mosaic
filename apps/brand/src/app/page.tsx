@@ -1,6 +1,8 @@
+import { Frame, Hatch, Hero, Intro, Rule, Section, SocialRow, Talk } from '@mosaic/web'
+import { getSnapshot as kitSnapshot, me } from '@mosaic/web/content'
+import { ListOrdered, Newspaper, Play } from 'lucide-react'
 import Link from 'next/link'
-import { PosterWall } from '../components/PosterWall'
-import { RotatingWord } from '../components/RotatingWord'
+import { PostWall } from '../components/PostWall'
 import { YouTubeFacade } from '../components/YouTubeFacade'
 import {
   allSeries,
@@ -10,110 +12,160 @@ import {
   typeLabel,
   typesWithPosts,
 } from '../lib/content'
-import { toPoster } from '../lib/posters'
+import { role, rssPath } from '../lib/site'
+import { toCard } from '../lib/view'
 
-// The poster wall: a manifesto, every post as a poster, then series and the latest video.
+// The brand's front page: who it is, every post by format, the series and the latest video.
 export default function Home() {
+  const person = kitSnapshot() ? me() : null
   const posts = brandPosts()
-  const types = typesWithPosts(posts)
+  const formats = typesWithPosts(posts)
   const series = allSeries(posts)
   const video = posts.find((p) => p.type === 'video' && p.youtubeUrl)
+  const count = (n: number, one: string, many: string) => `${String(n)} ${n === 1 ? one : many}`
 
   return (
-    <>
-      <section className="px-5 pt-[8svh] pb-16 sm:px-10">
-        <h1 className="max-w-[16ch] font-display text-[clamp(3rem,9vw,8.5rem)] leading-[0.92] font-extrabold tracking-[-0.04em]">
-          Brands are
-          <span className="block font-serif font-normal text-accent italic">
-            <RotatingWord words={['promises,', 'habits,', 'rituals,', 'arguments,']} />
-          </span>
-          kept in public.
-        </h1>
-        <div className="mt-10 grid gap-6 border-t-2 border-fg pt-6 sm:grid-cols-3">
-          <p className="text-lg sm:col-span-2 sm:max-w-xl">
-            Notes on positioning, naming and advertising: analyses of brands that get it right,
-            speculative campaign concepts, and the books behind the thinking.
-          </p>
-          <dl className="grid grid-cols-3 gap-4 text-sm">
-            {[
-              ['Posts', posts.length],
-              ['Formats', types.length],
-              ['Series', series.length],
-            ]
-              .filter(([, value]) => value !== 0)
-              .map(([label, value]) => (
-                <div key={label}>
-                  <dt className="text-muted">{label}</dt>
-                  <dd className="font-serif text-4xl italic">{value}</dd>
-                </div>
-              ))}
-          </dl>
-        </div>
-      </section>
+    <Frame>
+      <Rule />
+      {person && (
+        <>
+          <Intro
+            name={person.name}
+            role={role}
+            location={person.location}
+            avatar={person.avatar}
+            email={person.email}
+          />
+          <Rule />
+        </>
+      )}
+      <div className="w-full bg-background">
+        <Hero
+          status="Notes on positioning, naming and advertising"
+          headline="Brands are promises, kept in public."
+          badges={[
+            { label: count(posts.length, 'post', 'posts'), tone: 'plain', icon: 'sparkles' },
+            ...(formats.length > 1
+              ? [
+                  {
+                    label: count(formats.length, 'format', 'formats'),
+                    tone: 'plain' as const,
+                    icon: null,
+                  },
+                ]
+              : []),
+            ...(series.length > 0
+              ? [
+                  {
+                    label: count(series.length, 'series', 'series'),
+                    tone: 'plain' as const,
+                    icon: null,
+                  },
+                ]
+              : []),
+          ]}
+        >
+          Analyses of brands that get it right, speculative campaign concepts, and the books behind
+          the thinking.
+        </Hero>
+        <Talk
+          title="Working on a brand? Let’s talk."
+          text="Email me or DM on LinkedIn."
+          email={person?.email ?? null}
+          subject="About your brand"
+          linkedin={person?.linkedin ?? null}
+        />
+      </div>
+      <SocialRow
+        github={person?.github ?? null}
+        linkedin={person?.linkedin ?? null}
+        resume={null}
+      />
+      <Hatch />
 
-      <section id="wall" aria-label="Posts" className="px-5 pb-20 sm:px-10">
+      <Section
+        id="posts"
+        icon={<Newspaper />}
+        title="Posts"
+        caption={formats.length > 1 ? 'Newest first. Pick a format to filter.' : 'Newest first.'}
+        link={{ href: rssPath, label: 'RSS' }}
+      >
         {posts.length > 0 ? (
-          <PosterWall
-            types={types.map((t) => ({ key: t, label: typeLabel[t] }))}
-            posters={posts.map(toPoster)}
+          <PostWall
+            formats={formats.map((t) => ({ type: t, label: typeLabel[t] }))}
+            posts={posts.map(toCard)}
           />
         ) : (
-          <p className="font-serif text-4xl italic text-muted">The first posts are on their way.</p>
+          <p className="w-full px-6 py-8 text-sm text-muted-foreground">
+            The first posts are on their way.
+          </p>
         )}
-      </section>
+      </Section>
 
       {series.length > 0 && (
-        <section aria-labelledby="series" className="reveal bg-fg px-5 py-20 text-bg sm:px-10">
-          <h2 id="series" className="font-serif text-[clamp(2.5rem,6vw,5rem)] italic">
-            In series
-          </h2>
-          <ul className="mt-8 grid gap-6 md:grid-cols-2">
-            {series.map((s) => (
-              <li key={s.slug} className="border-t border-bg/30 pt-5">
-                <Link
-                  href={`/series/${s.slug}`}
-                  className="font-display text-3xl font-bold tracking-tight hover:underline"
+        <>
+          <Hatch />
+          <Section
+            id="series"
+            icon={<ListOrdered />}
+            title="In series"
+            caption="Read them in order."
+            link={null}
+          >
+            <div className="grid w-full grid-cols-1 md:grid-cols-2">
+              {series.map((s, i) => (
+                <div
+                  key={s.slug}
+                  className={`px-6 py-5 ${i % 2 === 0 ? 'md:border-r-2' : ''} border-b-2 border-dashed border-border`}
                 >
-                  {displayTitle(s.name)}
-                </Link>
-                <ol className="mt-3 space-y-1 text-bg/75">
-                  {s.posts.map((p, i) => (
-                    <li key={p.id}>
-                      <Link href={postPath(p)} className="hover:text-bg">
-                        {i + 1}. {displayTitle(p.title)}
-                      </Link>
-                    </li>
-                  ))}
-                </ol>
-              </li>
-            ))}
-          </ul>
-        </section>
+                  <h3 className="text-base font-semibold">
+                    <Link
+                      href={`/series/${s.slug}`}
+                      className="hover:underline focus-visible:outline-2 focus-visible:outline-primary"
+                    >
+                      {displayTitle(s.name)}
+                    </Link>
+                  </h3>
+                  <ol className="mt-2 space-y-1 text-sm text-muted-foreground">
+                    {s.posts.map((p, n) => (
+                      <li key={p.id}>
+                        <Link
+                          href={postPath(p)}
+                          className="hover:text-foreground focus-visible:outline-2 focus-visible:outline-primary"
+                        >
+                          {n + 1}. {displayTitle(p.title)}
+                        </Link>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              ))}
+            </div>
+          </Section>
+        </>
       )}
 
       {video?.youtubeUrl && (
-        <section
-          aria-labelledby="watch"
-          className="reveal grid gap-8 px-5 py-20 sm:px-10 lg:grid-cols-[1fr_2fr] lg:items-center"
-        >
-          <div>
-            <h2 id="watch" className="font-serif text-[clamp(2.5rem,6vw,5rem)] leading-none italic">
-              Watch
-            </h2>
-            <Link
-              href={postPath(video)}
-              className="mt-4 block font-display text-2xl font-bold tracking-tight hover:underline"
-            >
-              {displayTitle(video.title)}
-            </Link>
-          </div>
-          <YouTubeFacade
-            url={video.youtubeUrl}
-            title={displayTitle(video.title)}
-            className="rounded-md"
-          />
-        </section>
+        <>
+          <Hatch />
+          <Section
+            id="watch"
+            icon={<Play />}
+            title="Watch"
+            caption={displayTitle(video.title)}
+            link={{ href: postPath(video), label: 'notes' }}
+          >
+            <div className="w-full px-4 py-4 sm:px-6">
+              <YouTubeFacade
+                url={video.youtubeUrl}
+                title={displayTitle(video.title)}
+                className="rounded-md border border-border"
+              />
+            </div>
+          </Section>
+        </>
       )}
-    </>
+      <Hatch />
+    </Frame>
   )
 }

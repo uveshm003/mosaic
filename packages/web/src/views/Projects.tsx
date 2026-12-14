@@ -23,7 +23,7 @@ import {
   techColor,
   type ProjectView,
 } from '../content'
-import { pageMetadata, type SiteConfig } from '../site'
+import { jsonLdHtml, pageMetadata, type SiteConfig } from '../site'
 
 /** The line under a card's title: the employer, else the platforms. */
 export const projectKicker = (project: ProjectView) =>
@@ -64,11 +64,14 @@ export function ProjectGrid({
 /** The Projects page. */
 export function ProjectsIndex({ site, caption }: { site: SiteConfig; caption: string }) {
   if (!isEnabled(site.key)) notFound()
+  const projects = projectsFor(site.key)
+  // Hidden until the first project (the nav and home page leave it out too).
+  if (projects.length === 0) notFound()
   return (
     <Frame>
       <PageHead icon={<FolderCode />} title="Projects" caption={caption} />
       <Hatch />
-      <ProjectGrid projects={projectsFor(site.key)} level={2} />
+      <ProjectGrid projects={projects} level={2} />
       <Hatch />
     </Frame>
   )
@@ -149,10 +152,7 @@ export function ProjectDetail({
 
   return (
     <Frame>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(jsonLd) }} />
       <PageHead
         icon={<FolderCode />}
         title={project.title}

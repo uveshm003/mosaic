@@ -1285,7 +1285,7 @@ Full details under Flutter above.
 
 ## Brand & Marketing (`/brand/`, noindex)
 
-- Brand name: Menpur Studio (working name)
+- Name *(in code)*: your own, Uvesh Menpur, like the portfolios. The admin's Brand settings → Name isn't shown.
 - Headline *(in code)*: "Brands are promises, kept in public."
 
 ### Essays

@@ -9,7 +9,7 @@ import { Frame, Hatch } from '../components/Frame'
 import { cellClass } from '../components/grid'
 import { PageHead } from '../components/Section'
 import { isEnabled, isoDate, postFor, postsFor, type PostView } from '../content'
-import { pageMetadata, type SiteConfig } from '../site'
+import { jsonLdHtml, pageMetadata, type SiteConfig } from '../site'
 
 /** Posts as cards, two across. */
 export function BlogGrid({ posts, level }: { posts: PostView[]; level?: 2 | 3 | undefined }) {
@@ -91,10 +91,7 @@ export function PostDetail({
 
   return (
     <Frame>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(jsonLd) }} />
       <article className="rise px-6 pt-12 pb-10">
         <nav
           aria-label="Breadcrumb"
