@@ -91,7 +91,7 @@ jobs:
           NEXT_PUBLIC_TURNSTILE_SITE_KEY: 1x00000000000000000000AA
         run: |
           pnpm --filter @mosaic/site build
-          pnpm --filter @mosaic/brand build
+          BRAND_BASE_PATH=/brand pnpm --filter @mosaic/brand build
           pnpm --filter @mosaic/e2e assemble
       - name: Install the browser for end-to-end tests
         run: pnpm --filter @mosaic/e2e exec playwright install --with-deps chromium
@@ -115,7 +115,7 @@ jobs:
           NEXT_PUBLIC_CONTACT_ENDPOINT: https://contact.example.invalid
           NEXT_PUBLIC_TURNSTILE_SITE_KEY: 1x00000000000000000000AA
         run: |
-          for site in flutter fullstack product freelance; do
+          for site in flutter fullstack product freelance brand; do
             echo "::group::$site"
             pnpm --filter "@mosaic/$site" build
             pnpm --filter @mosaic/e2e assemble "$site"

@@ -54,6 +54,13 @@ const sites = [
     tagline: 'Mobile apps, web apps and backends, built end to end for founders and small teams.',
     chips: ['Mobile apps', 'Web apps', 'Backends', 'MVPs'],
   },
+  {
+    app: 'brand',
+    host: 'uveshmenpur-brand.vercel.app',
+    role: 'By Uvesh Menpur',
+    tagline: 'Brands are promises, kept in public: analyses, campaign concepts and book notes.',
+    chips: ['Positioning', 'Naming', 'Campaigns', 'Books'],
+  },
 ]
 
 const escape = (s) =>

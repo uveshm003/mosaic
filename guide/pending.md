@@ -1,14 +1,15 @@
 # Pending
 
-In order. Checked on 2026-12-13. The ₹0 plan and what each step needs are in [release-plan.md](release-plan.md).
+In order. Checked on 2026-12-14. The ₹0 plan and what each step needs are in [release-plan.md](release-plan.md).
 
 ## 1. In progress (me)
 
-- Separate sites in the new look (#72, ADRs 0004 and 0005). Flutter first (#73, merged): built and checked on every deploy, published to `uveshmenpur-flutter.vercel.app` once the Vercel token is set (ADR 0005). Then the Spotify Worker, Product, Freelance, Full-stack and Brand, and the hub's old paths become redirects.
+- Separate sites in the new look (#72, ADRs 0004 and 0005). Flutter is merged (#73). Full-stack, Product, Freelance and Brand are built and checked (#79), in PRs #81 to #84, and wait for your OK on the screenshots. Each publishes to `uveshmenpur-<site>.vercel.app` once the Vercel token is set (ADR 0005). Then the Spotify Worker, and the hub's old paths become redirects.
 
 ## 2. Only you can do
 
-- [ ] Vercel token for the deploy: open https://vercel.com/account/settings/tokens, create a token (scope: your account, any expiry you like), then in Claude Code run `! gh secret set VERCEL_TOKEN --repo uveshm003/mosaic` and paste it. Until then the deploy builds and checks the Flutter site but doesn't publish it.
+- [ ] Vercel token for the deploy: open https://vercel.com/account/settings/tokens and create a token (scope: your account, any expiry you like). Save it in GitHub: the repo → Settings → Secrets and variables → Actions → `VERCEL_TOKEN` → Update. (Not with `! gh secret set` in Claude Code: it can't take typed input there, and saved an empty value on 2026-12-14. In your own terminal it works.) Until then the deploy builds and checks every site but publishes none.
+- [ ] Freelance enquiries: in the Cloudflare dashboard → Turnstile → the widget → Settings → Hostname management, add `uveshmenpur-freelance.vercel.app`. Until then the form's check fails there, and visitors can only email you.
 - [ ] Replace the dummy content with your own: every file in [content/](content/) with `dummy: true` (marked **[DUMMY]** in [content-reference.md](content-reference.md)). Case-study write-ups for your real projects are drafted from your own bullets and need your approval. New content: copy a template from [templates/](templates/). See [templates/README.md](templates/README.md).
 - [ ] Cloudflare Web Analytics token: dashboard → Web Analytics → add `uveshm003.github.io`, then send me the token (I put it in the admin's Site settings).
 - [ ] Google Search Console: URL-prefix property `https://uveshm003.github.io/`, HTML-tag method, then send me the `content` value (it goes in the `GOOGLE_SITE_VERIFICATION` repo variable). Then submit `sitemap.xml` there.
@@ -16,7 +17,7 @@ In order. Checked on 2026-12-13. The ₹0 plan and what each step needs are in [
 - [ ] Record the demo walkthrough ([demo-walkthrough.md](demo-walkthrough.md)) and send me the YouTube link.
 - [ ] SyncIT, Dasher, Odigo: confirm the credit wording and that resume-level facts are OK to show.
 - [ ] SyncIT bullets: the 5 new ones went on the Flutter and Android wording. Two overlap older bullets there ("several legacy apps", "two tiers"), so tell me which to keep.
-- [ ] Brand: replace or approve the 3 starter posts, and pick the name (working name: Menpur Studio). `noindex` stays on until then.
+- [ ] Brand: replace or approve the 3 starter posts. `noindex` stays on until then. (The name is decided: your own.)
 - [ ] Mosaic case study (`docs/case-studies/mosaic.md`): approve the wording. The project is already live on Full-stack.
 - [ ] Freelance "how I work" text (audience, process, principles, FAQ): write your own.
 - [ ] About-me file for the root page (spec: About-me checkpoint).

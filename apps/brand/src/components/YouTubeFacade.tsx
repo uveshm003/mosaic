@@ -39,7 +39,7 @@ export function YouTubeFacade({
         <button
           type="button"
           onClick={() => setPlaying(true)}
-          className="group absolute inset-0 grid place-items-center bg-[repeating-linear-gradient(135deg,transparent_0_14px,rgb(127_127_127/0.08)_14px_28px)]"
+          className="group absolute inset-0 grid place-items-center bg-[repeating-linear-gradient(135deg,transparent_0_14px,rgb(127_127_127/0.08)_14px_28px)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
         >
           <span
             aria-hidden
@@ -48,7 +48,9 @@ export function YouTubeFacade({
             ▶
           </span>
           <span className="sr-only">Play video: {title}.</span>
-          <span className="absolute bottom-3 left-4 text-xs">Plays from YouTube</span>
+          <span className="absolute bottom-3 left-4 text-xs text-muted-foreground">
+            Plays from YouTube
+          </span>
         </button>
       )}
     </div>

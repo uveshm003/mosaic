@@ -1,6 +1,7 @@
 // Lighthouse CI on one page of every template, on mobile, with the spec's budgets
 // (lighthouserc.json). Personal site: Performance, Accessibility and Best Practices 95+,
-// SEO 100. Brand: Performance 85+, Accessibility 95+, and no SEO score while it is noindex.
+// SEO 100. Brand under /brand: Performance 85+, Accessibility 95+; on its own site
+// (lighthouserc.brand.json) the personal site's budgets. Brand has no SEO score while it's noindex.
 // Run after `pnpm assemble`. Reports land in e2e/.lighthouseci.
 //
 // Each page runs three times and is judged on its best run. Keep it at three: on a fresh CI
@@ -43,7 +44,17 @@ const hub = [
   /^\/brand\/(?!videos\/|series\/)[^/]+\/[^/]+$/,
   /^\/brand\/videos\/[^/]+$/,
 ]
-const templates = site === 'hub' ? hub : standalone
+// The brand: its home, a format, a series, a post and a video.
+const brand = [
+  /^\/$/,
+  /^\/(?!series\/)[^/]+$/,
+  /^\/series\/[^/]+$/,
+  /^\/(?!videos\/|series\/)[^/]+\/[^/]+$/,
+  /^\/videos\/[^/]+$/,
+]
+const templates = site === 'hub' ? hub : site === 'brand' ? brand : standalone
+// The brand on its own: the portfolios' budgets, and no SEO score while it is noindex.
+const config = site === 'brand' ? 'lighthouserc.brand.json' : 'lighthouserc.json'
 
 function pages() {
   const found = []
@@ -71,7 +82,7 @@ console.log(`Lighthouse on ${String(urls.length)} templates:\n${urls.join('\n')}
 
 const { status } = spawnSync(
   'lhci',
-  ['autorun', '--config=lighthouserc.json', ...urls.map((u) => `--collect.url=${u}`)],
+  ['autorun', `--config=${config}`, ...urls.map((u) => `--collect.url=${u}`)],
   { cwd: import.meta.dirname, stdio: 'inherit' },
 )
 process.exit(status ?? 1)

@@ -11,9 +11,12 @@ export function brandPosts(source: Snapshot | null = getSnapshot()): Post[] {
     .sort((a, b) => (b.publishedAt ?? '').localeCompare(a.publishedAt ?? ''))
 }
 
-/** The brand's name, a setting until the brand-name checkpoint. */
+/**
+ * The site goes by Uvesh's own name, like the portfolios (decided 2026-12-14, in place of a
+ * studio name). The admin's brand name setting isn't shown.
+ */
 export function brandName(): string {
-  return displayTitle(getSnapshot()?.globals.brandSettings.name ?? '') || 'Studio'
+  return getSnapshot()?.globals.person.name || 'Uvesh Menpur'
 }
 
 export const typeLabel: Record<BrandPostType, string> = {

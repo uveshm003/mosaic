@@ -1,11 +1,16 @@
 import { RichText } from '@mosaic/ui'
+import { Frame, Hatch, Rule } from '@mosaic/web'
+import { readMinutes } from '@mosaic/web/content'
+import { jsonLdHtml } from '@mosaic/web/site'
+import { ArrowLeft, ArrowRight } from 'lucide-react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { PosterWall } from '../../../components/PosterWall'
+import { PostGrid } from '../../../components/PostGrid'
 import { YouTubeFacade } from '../../../components/YouTubeFacade'
 import {
   allSeries,
+  brandName,
   brandPosts,
   displayTitle,
   excerpt,
@@ -17,9 +22,8 @@ import {
   typeSlug,
 } from '../../../lib/content'
 import { automaticLabel } from '../../../lib/labels'
-import { typeColor } from '../../../lib/palette'
-import { toPoster } from '../../../lib/posters'
-import { BRAND_URL } from '../../../lib/site'
+import { BRAND_URL, openGraphBase } from '../../../lib/site'
+import { toCard } from '../../../lib/view'
 
 interface Props {
   params: Promise<{ kind: string; slug: string }>
@@ -46,6 +50,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: displayTitle(post.title),
     description,
     openGraph: {
+      ...openGraphBase(brandName()),
       type: 'article',
       title: displayTitle(post.title),
       description,
@@ -54,14 +59,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-// One post, coloured by its kind. Concepts and analysis carry their labels; videos lead
-// with the player; research and book notes list their sources.
+const navLink =
+  'group flex flex-col gap-1 border-b-2 border-dashed border-border px-6 py-4 hover:bg-muted/40 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary'
+
+// One post. Concepts and analysis carry their labels; videos lead with the player; research
+// and book notes list their sources; a series links its neighbours.
 export default async function PostPage({ params }: Props) {
   const { kind, slug } = await params
   const post = find(kind, slug)
   if (!post) notFound()
 
-  const color = typeColor[post.type]
   const label = automaticLabel(post.type, post.subject)
   const series = post.series
     ? allSeries(brandPosts()).find((s) => s.name === post.series)
@@ -71,7 +78,7 @@ export default async function PostPage({ params }: Props) {
   const next = series && place >= 0 ? series.posts[place + 1] : undefined
   const more = brandPosts()
     .filter((p) => p.type === post.type && p.id !== post.id)
-    .slice(0, 3)
+    .slice(0, 2)
   const references = post.references ?? []
 
   const jsonLd = {
@@ -86,118 +93,154 @@ export default async function PostPage({ params }: Props) {
   }
 
   return (
-    <article>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      <header
-        className="mx-5 rounded-md px-6 pt-10 pb-12 sm:mx-10 sm:px-12 sm:pt-14"
-        style={{ background: color.bg, color: color.fg }}
-      >
-        <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold tracking-wide uppercase">
-          <Link href={`/${typeSlug[post.type]}`} className="hover:underline">
-            {typeSingular[post.type]}
-          </Link>
-          <span>{formatDate(post.publishedAt)}</span>
-          {post._status === 'draft' && <span>Draft</span>}
-        </p>
-        <h1 className="mt-8 max-w-[20ch] font-serif text-[clamp(2.6rem,7vw,6.5rem)] leading-[0.95] italic">
-          {displayTitle(post.title)}
-        </h1>
-        {label && (
-          <p className="mt-8 inline-block border border-current px-2 py-0.5 text-sm font-semibold">
-            {label}
-          </p>
-        )}
-        {series && (
-          <p className="mt-4 text-sm font-semibold">
-            Part {place + 1} of {series.posts.length} in{' '}
-            <Link href={`/series/${series.slug}`} className="underline underline-offset-4">
-              {displayTitle(series.name)}
+    <Frame>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(jsonLd) }} />
+      <article className="w-full">
+        <header className="px-6 pt-12 pb-6">
+          <nav
+            aria-label="Breadcrumb"
+            className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground"
+          >
+            <Link
+              href={`/${typeSlug[post.type]}`}
+              className="hover:text-foreground focus-visible:outline-2 focus-visible:outline-primary"
+            >
+              {typeLabel[post.type]}
             </Link>
+            <span aria-hidden>/</span>
+            <span className="rounded border border-border px-1.5 py-0.5 text-[10px] font-semibold tracking-wider uppercase">
+              {typeSingular[post.type]}
+            </span>
+            {post._status === 'draft' && (
+              <span className="rounded border border-amber-500/40 bg-amber-500/10 px-1.5 py-0.5 text-[10px] font-semibold tracking-wider text-amber-800 uppercase dark:text-amber-300">
+                Draft
+              </span>
+            )}
+          </nav>
+          <h1 className="mt-4 text-3xl leading-tight font-semibold tracking-tight text-balance sm:text-4xl">
+            {displayTitle(post.title)}
+          </h1>
+          <p className="mt-4 flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
+            {post.publishedAt && (
+              <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
+            )}
+            <span aria-hidden>|</span>
+            <span>{readMinutes(post.body)} min read</span>
           </p>
+          {label && (
+            <p className="mt-4 inline-block rounded-md border border-border px-2.5 py-1 text-xs font-medium">
+              {label}
+            </p>
+          )}
+          {series && (
+            <p className="mt-3 text-xs text-muted-foreground">
+              Part {place + 1} of {series.posts.length} in{' '}
+              <Link
+                href={`/series/${series.slug}`}
+                className="font-medium text-foreground underline underline-offset-4"
+              >
+                {displayTitle(series.name)}
+              </Link>
+            </p>
+          )}
+        </header>
+
+        {post.type === 'video' && post.youtubeUrl && (
+          <div className="px-6 pb-6">
+            <YouTubeFacade
+              url={post.youtubeUrl}
+              title={displayTitle(post.title)}
+              className="rounded-md border border-border"
+            />
+          </div>
         )}
-      </header>
 
-      {post.type === 'video' && post.youtubeUrl && (
-        <div className="mx-auto mt-10 max-w-5xl px-5">
-          <YouTubeFacade
-            url={post.youtubeUrl}
-            title={displayTitle(post.title)}
-            className="rounded-md bg-surface"
-          />
+        <div className="prose-web px-6 pb-10">
+          <RichText value={post.body} />
         </div>
-      )}
 
-      <div className="prose-brand mx-auto max-w-[46rem] px-5 py-14">
-        <RichText value={post.body} />
-      </div>
+        {references.length > 0 && (
+          <>
+            <Rule />
+            <aside aria-labelledby="sources" className="px-6 py-6">
+              <h2 id="sources" className="text-sm font-medium">
+                Sources
+              </h2>
+              <ul className="mt-3 space-y-1.5 text-sm">
+                {references.map((r) => (
+                  <li key={r.url}>
+                    <a
+                      href={r.url}
+                      className="underline underline-offset-4 hover:text-muted-foreground focus-visible:outline-2 focus-visible:outline-primary"
+                    >
+                      {displayTitle(r.title)}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </aside>
+          </>
+        )}
 
-      {references.length > 0 && (
-        <aside
-          aria-labelledby="sources"
-          className="mx-auto max-w-[46rem] border-t-2 border-fg px-5 pt-6 pb-10"
-        >
-          <h2 id="sources" className="font-serif text-3xl italic">
-            Sources
-          </h2>
-          <ul className="mt-4 space-y-2">
-            {references.map((r) => (
-              <li key={r.url}>
-                <a href={r.url} className="underline decoration-accent underline-offset-4">
-                  {displayTitle(r.title)}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </aside>
-      )}
-
-      {post.tags && post.tags.length > 0 && (
-        <ul className="mx-auto flex max-w-[46rem] flex-wrap gap-2 px-5 pb-12" aria-label="Tags">
-          {post.tags.map((tag) => (
-            <li key={tag} className="rounded-sm border border-line px-3 py-1 text-sm text-muted">
-              {tag}
-            </li>
-          ))}
-        </ul>
-      )}
+        {post.tags && post.tags.length > 0 && (
+          <>
+            <Rule />
+            <ul className="flex flex-wrap gap-1.5 px-6 py-4" aria-label="Tags">
+              {post.tags.map((tag) => (
+                <li
+                  key={tag}
+                  className="rounded border border-border bg-muted/50 px-1.5 py-0.5 text-[10px] text-foreground/75"
+                >
+                  {tag}
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+      </article>
 
       {(previous ?? next) && (
-        <nav
-          aria-label="In this series"
-          className="mx-5 grid gap-4 border-y-2 border-fg py-6 sm:mx-10 sm:grid-cols-2"
-        >
-          {previous ? (
-            <Link href={postPath(previous)} className="group">
-              <span className="text-sm text-muted">← Previous in the series</span>
-              <span className="mt-1 block font-serif text-2xl italic group-hover:underline">
-                {displayTitle(previous.title)}
-              </span>
-            </Link>
-          ) : (
-            <span />
-          )}
-          {next && (
-            <Link href={postPath(next)} className="group sm:text-right">
-              <span className="text-sm text-muted">Next in the series →</span>
-              <span className="mt-1 block font-serif text-2xl italic group-hover:underline">
-                {displayTitle(next.title)}
-              </span>
-            </Link>
-          )}
-        </nav>
+        <>
+          <Hatch />
+          <nav aria-label="In this series" className="grid w-full grid-cols-2">
+            {previous ? (
+              <Link href={postPath(previous)} className={`${navLink} border-r-2`}>
+                <span className="flex items-center gap-1 text-xs text-muted-foreground">
+                  <ArrowLeft className="size-3" /> Previous in the series
+                </span>
+                <span className="truncate text-sm font-medium">{displayTitle(previous.title)}</span>
+              </Link>
+            ) : (
+              <span className="border-r-2 border-b-2 border-dashed border-border" />
+            )}
+            {next ? (
+              <Link href={postPath(next)} className={`${navLink} items-end text-right`}>
+                <span className="flex items-center gap-1 text-xs text-muted-foreground">
+                  Next in the series <ArrowRight className="size-3" />
+                </span>
+                <span className="truncate text-sm font-medium">{displayTitle(next.title)}</span>
+              </Link>
+            ) : (
+              <span className="border-b-2 border-dashed border-border" />
+            )}
+          </nav>
+        </>
       )}
 
       {more.length > 0 && (
-        <section aria-labelledby="more" className="px-5 py-16 sm:px-10">
-          <h2 id="more" className="mb-8 font-serif text-[clamp(2.2rem,5vw,4rem)] italic">
-            More {typeLabel[post.type].toLowerCase()}
-          </h2>
-          <PosterWall types={[]} posters={more.map(toPoster)} />
-        </section>
+        <>
+          <Hatch />
+          <section aria-labelledby="more" className="w-full">
+            <h2 id="more" className="px-6 py-4 text-lg font-semibold tracking-tight">
+              More {typeLabel[post.type].toLowerCase()}
+            </h2>
+            <div className="border-t-2 border-dashed border-border">
+              <PostGrid posts={more.map(toCard)} />
+            </div>
+          </section>
+        </>
       )}
-    </article>
+      <Hatch />
+    </Frame>
   )
 }

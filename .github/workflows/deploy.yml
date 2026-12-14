@@ -51,7 +51,11 @@ jobs:
           cache: true
       - name: Build the Flutter demos
         run: pnpm demos:build
+      # The brand is built under /brand here, for the combined site; its own site is built again
+      # at the root before it's published.
       - run: pnpm turbo run build --filter=@mosaic/site --filter=@mosaic/brand --filter=@mosaic/flutter --filter=@mosaic/fullstack --filter=@mosaic/product --filter=@mosaic/freelance
+        env:
+          BRAND_BASE_PATH: /brand
       - name: Assemble the Pages site
         run: |
           mkdir -p dist/brand dist/flutter
@@ -138,3 +142,12 @@ jobs:
           VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
           VERCEL_PROJECT_ID_FREELANCE: ${{ vars.VERCEL_PROJECT_ID_FREELANCE }}
         run: .github/scripts/deploy-site.sh freelance
+      - name: Brand site (uveshmenpur-brand.vercel.app)
+        if: ${{ !cancelled() }}
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID_BRAND: ${{ vars.VERCEL_PROJECT_ID_BRAND }}
+        run: |
+          pnpm --filter @mosaic/brand build
+          .github/scripts/deploy-site.sh brand
