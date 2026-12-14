@@ -17,7 +17,7 @@ In order. Checked on 2026-12-14. The ₹0 plan and what each step needs are in [
 - [ ] Record the demo walkthrough ([demo-walkthrough.md](demo-walkthrough.md)) and send me the YouTube link.
 - [ ] SyncIT, Dasher, Odigo: confirm the credit wording and that resume-level facts are OK to show.
 - [ ] SyncIT bullets: the 5 new ones went on the Flutter and Android wording. Two overlap older bullets there ("several legacy apps", "two tiers"), so tell me which to keep.
-- [ ] Brand: replace or approve the 3 starter posts, and pick the name (working name: Menpur Studio). `noindex` stays on until then.
+- [ ] Brand: replace or approve the 3 starter posts. `noindex` stays on until then. (The name is decided: your own.)
 - [ ] Mosaic case study (`docs/case-studies/mosaic.md`): approve the wording. The project is already live on Full-stack.
 - [ ] Freelance "how I work" text (audience, process, principles, FAQ): write your own.
 - [ ] About-me file for the root page (spec: About-me checkpoint).

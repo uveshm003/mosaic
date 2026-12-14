@@ -178,4 +178,6 @@ Answers from each checkpoint in `docs/SPEC.md`, recorded before work continues. 
 - Redeploying the contact Worker with the Freelance address, and the Turnstile hostname.
 - Freelance's host, since Vercel Hobby is for non-commercial use.
 
-Brand keeps its own name and letter, stays `noindex`, and is also built under `/brand` for the combined site until that is retired.
+Brand goes by Uvesh's own name, not Menpur Studio: Uvesh found the studio header "not looking good" and asked to keep it normal, so its home opens like the portfolios (mark, intro, hero, a call to talk, social links), then the posts. It stays `noindex` until the starter posts are approved, and is also built under `/brand` for the combined site until that is retired.
+
+Approved by Uvesh on 2026-12-14: the four designs, the hero drafts, the Worker redeploy, Freelance on Vercel Hobby, and the mark (#76).

@@ -1,23 +1,23 @@
-import { ActionLink, Frame, Hatch, Hero, Rule, Section } from '@mosaic/web'
-import { ListOrdered, Newspaper, Play, Rss } from 'lucide-react'
+import { Frame, Hatch, Hero, Intro, Rule, Section, SocialRow, Talk } from '@mosaic/web'
+import { getSnapshot as kitSnapshot, me } from '@mosaic/web/content'
+import { ListOrdered, Newspaper, Play } from 'lucide-react'
 import Link from 'next/link'
 import { PostWall } from '../components/PostWall'
 import { YouTubeFacade } from '../components/YouTubeFacade'
 import {
   allSeries,
-  brandName,
   brandPosts,
   displayTitle,
   postPath,
   typeLabel,
   typesWithPosts,
 } from '../lib/content'
-import { rssPath, tagline } from '../lib/site'
+import { role, rssPath } from '../lib/site'
 import { toCard } from '../lib/view'
 
 // The brand's front page: who it is, every post by format, the series and the latest video.
 export default function Home() {
-  const name = brandName()
+  const person = kitSnapshot() ? me() : null
   const posts = brandPosts()
   const formats = typesWithPosts(posts)
   const series = allSeries(posts)
@@ -27,52 +27,60 @@ export default function Home() {
   return (
     <Frame>
       <Rule />
-      <div className="flex w-full items-center justify-between gap-4 px-6 py-4">
-        <div className="flex items-center gap-4">
-          <span
-            aria-hidden
-            className="grid size-12 shrink-0 place-items-center rounded-[10px] bg-foreground text-xl font-semibold text-background"
-          >
-            {name.charAt(0)}
-          </span>
-          <div>
-            <h1 className="text-lg font-semibold tracking-tight">{name}</h1>
-            <p className="text-sm text-muted-foreground">By Uvesh Menpur · {tagline}</p>
-          </div>
-        </div>
-        <ActionLink href={rssPath} icon={<Rss className="size-3.5" />}>
-          RSS
-        </ActionLink>
+      {person && (
+        <>
+          <Intro
+            name={person.name}
+            role={role}
+            location={person.location}
+            avatar={person.avatar}
+            email={person.email}
+          />
+          <Rule />
+        </>
+      )}
+      <div className="w-full bg-background">
+        <Hero
+          status="Notes on positioning, naming and advertising"
+          headline="Brands are promises, kept in public."
+          badges={[
+            { label: count(posts.length, 'post', 'posts'), tone: 'plain', icon: 'sparkles' },
+            ...(formats.length > 1
+              ? [
+                  {
+                    label: count(formats.length, 'format', 'formats'),
+                    tone: 'plain' as const,
+                    icon: null,
+                  },
+                ]
+              : []),
+            ...(series.length > 0
+              ? [
+                  {
+                    label: count(series.length, 'series', 'series'),
+                    tone: 'plain' as const,
+                    icon: null,
+                  },
+                ]
+              : []),
+          ]}
+        >
+          Analyses of brands that get it right, speculative campaign concepts, and the books behind
+          the thinking.
+        </Hero>
+        <Talk
+          title="Working on a brand? Let’s talk."
+          text="Email me or DM on LinkedIn."
+          email={person?.email ?? null}
+          subject="About your brand"
+          linkedin={person?.linkedin ?? null}
+        />
       </div>
-      <Rule />
-      <Hero
-        status="Notes on positioning, naming and advertising"
-        headline="Brands are promises, kept in public."
-        badges={[
-          { label: count(posts.length, 'post', 'posts'), tone: 'plain', icon: 'sparkles' },
-          ...(formats.length > 1
-            ? [
-                {
-                  label: count(formats.length, 'format', 'formats'),
-                  tone: 'plain' as const,
-                  icon: null,
-                },
-              ]
-            : []),
-          ...(series.length > 0
-            ? [
-                {
-                  label: count(series.length, 'series', 'series'),
-                  tone: 'plain' as const,
-                  icon: null,
-                },
-              ]
-            : []),
-        ]}
-      >
-        Analyses of brands that get it right, speculative campaign concepts, and the books behind
-        the thinking.
-      </Hero>
+      <SocialRow
+        github={person?.github ?? null}
+        linkedin={person?.linkedin ?? null}
+        resume={null}
+      />
       <Hatch />
 
       <Section

@@ -7,14 +7,14 @@ import type { ReactNode } from 'react'
 import { brandName, brandPosts, typeLabel, typeSlug, typesWithPosts } from '../lib/content'
 import { fontVariables } from '../lib/fonts'
 import { getSnapshot } from '../lib/snapshot'
-import { BRAND_URL, openGraphBase, tagline } from '../lib/site'
+import { BRAND_URL, footer, openGraphBase, role, tagline } from '../lib/site'
 import './globals.css'
 
 export function generateMetadata(): Metadata {
   const name = brandName()
   return {
     metadataBase: new URL(`${BRAND_URL}/`),
-    title: { default: name, template: `%s · ${name}` },
+    title: { default: `${name} · ${role}`, template: `%s · ${name}` },
     description: tagline,
     alternates: { types: { 'application/rss+xml': `${BRAND_URL}/rss.xml` } },
     openGraph: openGraphBase(name),
@@ -49,7 +49,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         {children}
         <Footer
           name={name}
-          tagline={tagline}
+          tagline={footer}
           github={person?.github ?? null}
           linkedin={person?.linkedin ?? null}
           email={person?.email ?? null}

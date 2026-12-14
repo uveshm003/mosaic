@@ -354,14 +354,14 @@ Sources: [Vercel fair use guidelines](https://vercel.com/docs/limits/fair-use-gu
 
 ## Open items
 
-Two items remain open. Everything else is either settled or handled at a checkpoint during development.
+One item remains open. Everything else is either settled or handled at a checkpoint during development.
 
 - [ ] Personal domain: Uvesh hasn't decided whether to buy one. Until he does, both sites run on `uveshm003.github.io`, and nothing in the build depends on a domain.
-- [ ] Brand name: the working name is Menpur Studio. Before the brand-name checkpoint, check domain, social handle and trademark availability for it and for the alternatives below.
+- [x] Brand name: decided 2026-12-14. The brand site goes by Uvesh's own name, Uvesh Menpur, with the same home top as the portfolios. The working name Menpur Studio and the alternatives below were dropped ("keep it normal"), so there is no studio name, domain or handle to check.
 
 | Name | Why it fits |
 | --- | --- |
-| Menpur Studio (working name) | Short, drawn from Uvesh's surname, and reads as a studio that could grow into an agency |
+| Menpur Studio (working name, dropped) | Short, drawn from Uvesh's surname, and reads as a studio that could grow into an agency |
 | The Menpurwala Brief | A brief is where every campaign starts; suits a brand that begins as content |
 | Studio Uvesh | The most direct link to Uvesh, and easy to remember |
 | Brandwala | Echoes "Menpurwala" through the Hindi suffix "-wala"; playful and rooted in India, but the most likely to be taken |
