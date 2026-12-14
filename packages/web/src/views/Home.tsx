@@ -11,7 +11,7 @@ import { SpotifyStrip } from '../components/SpotifyStrip'
 import { Talk } from '../components/Talk'
 import { TechStack } from '../components/TechStack'
 import { hero, me, postsFor, projectsFor, roles, skillGroups } from '../content'
-import type { SiteConfig } from '../site'
+import { jsonLdHtml, type SiteConfig } from '../site'
 import { BlogGrid } from './Blogs'
 import { ProjectGrid } from './Projects'
 
@@ -28,10 +28,7 @@ export function PersonJsonLd({ site }: { site: SiteConfig }) {
     sameAs: [person.github, person.linkedin].filter(Boolean),
   }
   return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-    />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(jsonLd) }} />
   )
 }
 

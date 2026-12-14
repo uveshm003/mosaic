@@ -17,8 +17,8 @@ We are building Uvesh Menpur's portfolio platform: one monorepo that produces a 
 
 | Output | What it is | Where it runs |
 | --- | --- | --- |
-| Personal site | Root "about me" page plus four profiles: Flutter, Product, Freelance, Full-stack. Since 2026-12-13 each profile is moving to a standalone site of its own, with no hub (ADR 0004); Flutter is first, in `apps/flutter` | GitHub Pages at `uveshm003.github.io` (ADR 0002), then one Vercel project per site, e.g. `uveshmenpur-flutter.vercel.app` (ADRs 0004 and 0005); name on the site is "Uvesh Menpur" |
-| Brand site | Standalone brand for marketing, growth, branding and advertising | GitHub Pages under `uveshm003.github.io/brand` (ADR 0002); its own domain only if one is bought |
+| Personal site | Root "about me" page plus four profiles: Flutter, Product, Freelance, Full-stack. Since 2026-12-13 each profile is moving to a standalone site of its own, with no hub (ADR 0004), in `apps/flutter`, `apps/fullstack`, `apps/product` and `apps/freelance` | GitHub Pages at `uveshm003.github.io` (ADR 0002), then one Vercel project per site, e.g. `uveshmenpur-flutter.vercel.app` (ADRs 0004 and 0005); name on the site is "Uvesh Menpur" |
+| Brand site | Standalone brand for marketing, growth, branding and advertising | Its own Vercel project at `uveshmenpur-brand.vercel.app` (ADR 0005), and under `uveshm003.github.io/brand` (ADR 0002) until that site is retired; its own domain only if one is bought |
 | Admin | Payload CMS holding all content | Uvesh's laptop only |
 | Demo admin | Read-only copy of the admin running on seed data, for reviewers | Public, linked from the Full-stack profile |
 | Contact service | Receives contact-form submissions from every profile | Cloudflare Worker |
@@ -354,14 +354,14 @@ Sources: [Vercel fair use guidelines](https://vercel.com/docs/limits/fair-use-gu
 
 ## Open items
 
-Two items remain open. Everything else is either settled or handled at a checkpoint during development.
+One item remains open. Everything else is either settled or handled at a checkpoint during development.
 
 - [ ] Personal domain: Uvesh hasn't decided whether to buy one. Until he does, both sites run on `uveshm003.github.io`, and nothing in the build depends on a domain.
-- [ ] Brand name: the working name is Menpur Studio. Before the brand-name checkpoint, check domain, social handle and trademark availability for it and for the alternatives below.
+- [x] Brand name: decided 2026-12-14. The brand site goes by Uvesh's own name, Uvesh Menpur, with the same home top as the portfolios. The working name Menpur Studio and the alternatives below were dropped ("keep it normal"), so there is no studio name, domain or handle to check.
 
 | Name | Why it fits |
 | --- | --- |
-| Menpur Studio (working name) | Short, drawn from Uvesh's surname, and reads as a studio that could grow into an agency |
+| Menpur Studio (working name, dropped) | Short, drawn from Uvesh's surname, and reads as a studio that could grow into an agency |
 | The Menpurwala Brief | A brief is where every campaign starts; suits a brand that begins as content |
 | Studio Uvesh | The most direct link to Uvesh, and easy to remember |
 | Brandwala | Echoes "Menpurwala" through the Hindi suffix "-wala"; playful and rooted in India, but the most likely to be taken |

@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 import { Footer } from '../components/Footer'
 import { SkipLink } from '../components/Frame'
 import { Nav, type NavItem } from '../components/Nav'
-import { getSnapshot, isEnabled, me, postsFor } from '../content'
+import { getSnapshot, isEnabled, me, postsFor, projectsFor } from '../content'
 import type { SiteConfig } from '../site'
 import { themeScript } from '../theme'
 
@@ -24,9 +24,12 @@ export function SiteShell({
   const snapshot = getSnapshot()
   const enabled = isEnabled(site.key)
   const person = enabled ? me() : null
-  // Blogs joins the nav with the first post.
-  const items =
-    enabled && postsFor(site.key).length > 0 ? nav : nav.filter((i) => i.href !== '/blogs')
+  // Blogs and Projects join the nav with their first entry.
+  const hidden = new Set([
+    ...(enabled && postsFor(site.key).length > 0 ? [] : ['/blogs']),
+    ...(enabled && projectsFor(site.key).length > 0 ? [] : ['/projects']),
+  ])
+  const items = nav.filter((i) => !hidden.has(i.href))
   return (
     // The theme script sets a class on <html> before React hydrates.
     <html lang="en" className={fontClass} suppressHydrationWarning>

@@ -11,6 +11,8 @@ const linkClass =
   'group flex items-center gap-1 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-primary'
 
 function HeadLink({ link }: { link: SectionLink }) {
+  // A file such as an RSS feed is not a page Next can prefetch.
+  const plain = /^https?:/.test(link.href) || /\.[a-z0-9]+$/i.test(link.href.split(/[?#]/)[0] ?? '')
   const external = /^https?:/.test(link.href)
   const inner = (
     <>
@@ -18,8 +20,12 @@ function HeadLink({ link }: { link: SectionLink }) {
       <ArrowUpRight className="size-3 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
     </>
   )
-  return external ? (
-    <a href={link.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
+  return plain ? (
+    <a
+      href={link.href}
+      className={linkClass}
+      {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+    >
       {inner}
     </a>
   ) : (

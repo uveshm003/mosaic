@@ -1,4 +1,5 @@
 import { RichText } from '@mosaic/ui'
+import type { ReactNode } from 'react'
 import { ArrowLeft, ArrowRight, FolderCode } from 'lucide-react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
@@ -22,7 +23,7 @@ import {
   techColor,
   type ProjectView,
 } from '../content'
-import { pageMetadata, type SiteConfig } from '../site'
+import { jsonLdHtml, pageMetadata, type SiteConfig } from '../site'
 
 /** The line under a card's title: the employer, else the platforms. */
 export const projectKicker = (project: ProjectView) =>
@@ -63,11 +64,14 @@ export function ProjectGrid({
 /** The Projects page. */
 export function ProjectsIndex({ site, caption }: { site: SiteConfig; caption: string }) {
   if (!isEnabled(site.key)) notFound()
+  const projects = projectsFor(site.key)
+  // Hidden until the first project (the nav and home page leave it out too).
+  if (projects.length === 0) notFound()
   return (
     <Frame>
       <PageHead icon={<FolderCode />} title="Projects" caption={caption} />
       <Hatch />
-      <ProjectGrid projects={projectsFor(site.key)} level={2} />
+      <ProjectGrid projects={projects} level={2} />
       <Hatch />
     </Frame>
   )
@@ -90,7 +94,16 @@ export function projectMetadata(site: SiteConfig, slug: string): Metadata {
 }
 
 /** One project's case study, with the previous and next ones under it. */
-export function ProjectDetail({ site, slug }: { site: SiteConfig; slug: string }) {
+export function ProjectDetail({
+  site,
+  slug,
+  extra,
+}: {
+  site: SiteConfig
+  slug: string
+  /** A site's own sections, after the write-up (the Product site's canvases). */
+  extra?: ReactNode
+}) {
   if (!isEnabled(site.key)) notFound()
   const all = projectsFor(site.key)
   const index = all.findIndex((p) => p.slug === slug)
@@ -139,10 +152,7 @@ export function ProjectDetail({ site, slug }: { site: SiteConfig; slug: string }
 
   return (
     <Frame>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(jsonLd) }} />
       <PageHead
         icon={<FolderCode />}
         title={project.title}
@@ -218,6 +228,7 @@ export function ProjectDetail({ site, slug }: { site: SiteConfig; slug: string }
           </div>
         )}
       </article>
+      {extra}
 
       {project.tech.length > 0 && (
         <>

@@ -1,4 +1,5 @@
 import { RichText } from '@mosaic/ui'
+import type { ReactNode } from 'react'
 import { PenTool } from 'lucide-react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
@@ -8,7 +9,7 @@ import { Frame, Hatch } from '../components/Frame'
 import { cellClass } from '../components/grid'
 import { PageHead } from '../components/Section'
 import { isEnabled, isoDate, postFor, postsFor, type PostView } from '../content'
-import { pageMetadata, type SiteConfig } from '../site'
+import { jsonLdHtml, pageMetadata, type SiteConfig } from '../site'
 
 /** Posts as cards, two across. */
 export function BlogGrid({ posts, level }: { posts: PostView[]; level?: 2 | 3 | undefined }) {
@@ -61,7 +62,19 @@ export function postMetadata(site: SiteConfig, slug: string): Metadata {
 }
 
 /** One post. */
-export function PostDetail({ site, slug }: { site: SiteConfig; slug: string }) {
+export function PostDetail({
+  site,
+  slug,
+  label,
+  extra,
+}: {
+  site: SiteConfig
+  slug: string
+  /** A line under the title, such as a teardown's "Independent analysis" note. */
+  label?: string | null
+  /** A site's own sections, after the post (the Product site's canvases). */
+  extra?: ReactNode
+}) {
   if (!isEnabled(site.key)) notFound()
   const post = postFor(site.key, slug)
   if (!post) notFound()
@@ -78,10 +91,7 @@ export function PostDetail({ site, slug }: { site: SiteConfig; slug: string }) {
 
   return (
     <Frame>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(jsonLd) }} />
       <article className="rise px-6 pt-12 pb-10">
         <nav
           aria-label="Breadcrumb"
@@ -118,10 +128,16 @@ export function PostDetail({ site, slug }: { site: SiteConfig; slug: string }) {
             ))}
           </ul>
         )}
+        {label && (
+          <p className="mt-4 inline-block rounded-md border border-border px-2.5 py-1 text-xs font-medium">
+            {label}
+          </p>
+        )}
         <div className="prose-web mt-6">
           <RichText value={post.body} />
         </div>
       </article>
+      {extra}
       <Hatch />
       <div className="flex w-full items-center justify-between px-6 py-4 text-xs">
         <Link

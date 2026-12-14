@@ -91,7 +91,7 @@ jobs:
           NEXT_PUBLIC_TURNSTILE_SITE_KEY: 1x00000000000000000000AA
         run: |
           pnpm --filter @mosaic/site build
-          pnpm --filter @mosaic/brand build
+          BRAND_BASE_PATH=/brand pnpm --filter @mosaic/brand build
           pnpm --filter @mosaic/e2e assemble
       - name: Install the browser for end-to-end tests
         run: pnpm --filter @mosaic/e2e exec playwright install --with-deps chromium
@@ -109,23 +109,29 @@ jobs:
           include-hidden-files: true
           if-no-files-found: ignore
           retention-days: 14
-      # The standalone Flutter site, from the same seed snapshot, through the same checks.
-      - name: Build the Flutter site from seed data
+      # The standalone sites, from the same seed snapshot, through the same checks.
+      - name: Standalone sites from seed data
+        env:
+          NEXT_PUBLIC_CONTACT_ENDPOINT: https://contact.example.invalid
+          NEXT_PUBLIC_TURNSTILE_SITE_KEY: 1x00000000000000000000AA
         run: |
-          pnpm --filter @mosaic/flutter build
-          pnpm --filter @mosaic/e2e assemble flutter
-      - name: Flutter site end-to-end tests, accessibility and the script budget
-        run: pnpm --filter @mosaic/e2e test:e2e
-      - name: Flutter site Lighthouse budgets
-        run: |
-          rm -rf e2e/.lighthouseci
-          pnpm --filter @mosaic/e2e lighthouse
-      - name: Keep the Flutter site's Lighthouse reports
+          for site in flutter fullstack product freelance brand; do
+            echo "::group::$site"
+            pnpm --filter "@mosaic/$site" build
+            pnpm --filter @mosaic/e2e assemble "$site"
+            pnpm --filter @mosaic/e2e test:e2e
+            rm -rf e2e/.lighthouseci
+            pnpm --filter @mosaic/e2e lighthouse
+            mkdir -p "$RUNNER_TEMP/lighthouse/$site"
+            cp -R e2e/.lighthouseci/. "$RUNNER_TEMP/lighthouse/$site/"
+            echo "::endgroup::"
+          done
+      - name: Keep the standalone sites' Lighthouse reports
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
         with:
-          name: lighthouse-seed-flutter
-          path: e2e/.lighthouseci
+          name: lighthouse-seed-standalone
+          path: ${{ runner.temp }}/lighthouse
           include-hidden-files: true
           if-no-files-found: ignore
           retention-days: 14

@@ -73,3 +73,9 @@ export function robotsFor(site: SiteConfig): MetadataRoute.Robots {
 export function sitemapFor(site: SiteConfig, paths: string[]): MetadataRoute.Sitemap {
   return paths.map((path) => ({ url: `${site.url}${path === '/' ? '' : path}` }))
 }
+
+/**
+ * JSON-LD for a script tag. JSON.stringify leaves `<` as it is, so a CMS value holding
+ * `</script>` would end the tag early; `\u003c` reads the same to a parser.
+ */
+export const jsonLdHtml = (value: unknown): string => JSON.stringify(value).replace(/</g, '\\u003c')

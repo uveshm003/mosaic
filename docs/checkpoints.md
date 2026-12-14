@@ -168,3 +168,16 @@ Answers from each checkpoint in `docs/SPEC.md`, recorded before work continues. 
 - Uvesh suggested Vercel. Each site is a project on the existing Hobby account at `uveshmenpur-<site>.vercel.app`; all five names are reserved. The deploy uploads the checked static export (ADR 0005).
 - A test upload became the Flutter project's first production deployment, a build without the demos. It stays until the first deploy from the workflow replaces it, since the Vercel CLI asks for a person's approval to delete a deployment.
 - The Freelance site advertises paid work, which Vercel's Hobby plan doesn't cover. Its host is decided when it's built.
+
+## The other four sites
+
+2026-12-14. Full-stack, Product, Freelance and Brand are built in the new look (#79), on the shared pages from #80, in PRs #81 to #84. Each has its own tests, Lighthouse budgets and deploy step. Waiting on Uvesh:
+
+- The screenshots of all four, in a private review page.
+- The hero drafts for Full-stack, Product and Freelance (`guide/content/heroes.md`).
+- Redeploying the contact Worker with the Freelance address, and the Turnstile hostname.
+- Freelance's host, since Vercel Hobby is for non-commercial use.
+
+Brand goes by Uvesh's own name, not Menpur Studio: Uvesh found the studio header "not looking good" and asked to keep it normal, so its home opens like the portfolios (mark, intro, hero, a call to talk, social links), then the posts. It stays `noindex` until the starter posts are approved, and is also built under `/brand` for the combined site until that is retired.
+
+Approved by Uvesh on 2026-12-14: the four designs, the hero drafts, the Worker redeploy, Freelance on Vercel Hobby, and the mark (#76).
