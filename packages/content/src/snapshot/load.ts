@@ -29,8 +29,13 @@ export function loadBuildSnapshot(options: {
   repoRoot: string
   env: Record<string, string | undefined>
 }): Snapshot | null {
-  const file = path.resolve(options.repoRoot, SNAPSHOT_PATH)
   const production = options.env.APP_ENV === 'production'
+  if (options.env.MOSAIC_REVIEW_CONTENT === '1') {
+    return loadSnapshot(path.resolve(options.repoRoot, 'guide/preview/snapshot.preview.json'), {
+      production,
+    })
+  }
+  const file = path.resolve(options.repoRoot, SNAPSHOT_PATH)
   if (!existsSync(file)) {
     if (production && options.env.MOSAIC_ALLOW_MISSING_SNAPSHOT !== '1') {
       throw new Error(

@@ -74,6 +74,12 @@ pnpm --filter @mosaic/brand dev
 pnpm --filter @mosaic/flutter dev      # http://localhost:3010
 ```
 
+Run `pnpm review` to browse the standalone portfolios with sample content. Open
+[Product](http://localhost:3011), [Freelance](http://localhost:3012),
+[Full-stack](http://localhost:3013) or [Brand](http://localhost:3002).
+The command reads the checked-in review snapshot. The [content reference](guide/content-reference.md)
+marks fictional entries with **[DUMMY]**.
+
 End-to-end checks run on one site at a time: `pnpm --filter @mosaic/e2e assemble` for the hub and
 brand, `pnpm --filter @mosaic/e2e assemble flutter` for the Flutter site, then `test:e2e` and
 `lighthouse`.

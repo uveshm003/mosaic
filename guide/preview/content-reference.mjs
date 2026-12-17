@@ -294,6 +294,8 @@ w('', '### Work', '')
 const flWork = inProfile('freelance')
 if (!flWork.length) w('(none: the section is hidden)', '')
 for (const p of flWork) projectBlock(p, 'freelance')
+w('### Freelance writing (standalone site)', '')
+for (const x of personal.filter((p) => p.profiles?.includes('freelance'))) postBlock(x)
 w('### Kind words (testimonials)', '')
 const quotes = c.testimonials.filter((t) => live(t) && t.consentConfirmed)
 if (!quotes.length) w('(none: the section is hidden)')
@@ -315,6 +317,9 @@ for (const p of inProfile('fullstack')) {
   projectBlock(p, 'fullstack')
   if (a?.nodes?.length) w(`**Architecture** (set in the admin): ${a.nodes.map((nd) => nd.label).join(', ')}`, '')
 }
+
+w('### Full-stack writing (standalone site)', '')
+for (const x of personal.filter((p) => p.profiles?.includes('fullstack'))) postBlock(x)
 
 // ── Brand ─────────────────────────────────────────────────────────────────────────────────
 const brand = c.posts.filter((x) => live(x) && x.site === 'brand')
