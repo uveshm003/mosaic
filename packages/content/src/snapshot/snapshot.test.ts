@@ -142,6 +142,19 @@ describe('loadBuildSnapshot', () => {
   }
   const emptyRepo = () => mkdtempSync(path.join(tmpdir(), 'repo-'))
 
+  it('uses the review content only when requested and still checks it in production', () => {
+    const repoRoot = repoWith(snapshot())
+    const file = path.join(repoRoot, 'guide/preview/snapshot.preview.json')
+    mkdirSync(path.dirname(file), { recursive: true })
+    writeFileSync(file, JSON.stringify(snapshot({ seedPerson: true })))
+    const env = { MOSAIC_REVIEW_CONTENT: '1' }
+    expect(loadBuildSnapshot({ repoRoot, env: {} })?.globals.person._seed).toBe(false)
+    expect(loadBuildSnapshot({ repoRoot, env })?.globals.person._seed).toBe(true)
+    expect(() => loadBuildSnapshot({ repoRoot, env: { ...env, APP_ENV: 'production' } })).toThrow(
+      /seed data/,
+    )
+  })
+
   it('fails a production build on seed data', () => {
     const repoRoot = repoWith(snapshot({ seedProject: true }))
     expect(() => loadBuildSnapshot({ repoRoot, env: { APP_ENV: 'production' } })).toThrow(

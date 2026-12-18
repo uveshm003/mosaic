@@ -1175,12 +1175,12 @@
         "employer": null,
         "metrics": [
           {
-            "id": "c0ffee000000000000000095",
+            "id": "c0ffee000000000000000110",
             "label": "Protection levels",
             "value": "Pause, Budget, Hard block"
           },
           {
-            "id": "c0ffee000000000000000096",
+            "id": "c0ffee000000000000000111",
             "label": "Data leaving the phone",
             "value": "None"
           }
@@ -1189,28 +1189,28 @@
         "canvas": {
           "journey": [
             {
-              "id": "c0ffee000000000000000097",
+              "id": "c0ffee000000000000000112",
               "stage": "Open",
               "userDoes": "Opens Instagram to reply to a message",
               "pain": "The feed pulls them into Reels",
               "fix": "DMs and search keep working"
             },
             {
-              "id": "c0ffee000000000000000098",
+              "id": "c0ffee000000000000000113",
               "stage": "Receive",
               "userDoes": "Gets a reel from a friend",
               "pain": "One reel turns into twenty",
               "fix": "Allow one, block the scroll"
             },
             {
-              "id": "c0ffee000000000000000099",
+              "id": "c0ffee000000000000000114",
               "stage": "Drift",
               "userDoes": "Swipes to the next short video",
               "pain": null,
               "fix": "Unreel steps in on the short-form feed only"
             },
             {
-              "id": "c0ffee000000000000000100",
+              "id": "c0ffee000000000000000115",
               "stage": "Choose",
               "userDoes": "Sets a level per app",
               "pain": "All-or-nothing blockers get uninstalled",
@@ -1219,33 +1219,33 @@
           ],
           "decisions": [
             {
-              "id": "c0ffee000000000000000101",
+              "id": "c0ffee000000000000000116",
               "question": "Block the whole app, or only the feed?",
               "chosen": "Block only the short-form feed",
               "why": "People need DMs, search and normal videos. Blocking everything gets the blocker uninstalled.",
               "options": [
                 {
-                  "id": "c0ffee000000000000000102",
+                  "id": "c0ffee000000000000000117",
                   "text": "Block Instagram and YouTube entirely"
                 },
                 {
-                  "id": "c0ffee000000000000000103",
+                  "id": "c0ffee000000000000000118",
                   "text": "Block only the short-form feed"
                 }
               ]
             },
             {
-              "id": "c0ffee000000000000000104",
+              "id": "c0ffee000000000000000119",
               "question": "Where do detection rules live?",
               "chosen": "Versioned data tested against real layouts",
               "why": "The apps change their screens often. Rules as data can be updated and tested without rewriting code.",
               "options": [
                 {
-                  "id": "c0ffee000000000000000105",
+                  "id": "c0ffee000000000000000120",
                   "text": "Hard-coded in the app"
                 },
                 {
-                  "id": "c0ffee000000000000000106",
+                  "id": "c0ffee000000000000000121",
                   "text": "Versioned data tested against real layouts"
                 }
               ]
@@ -1256,29 +1256,29 @@
             "afterTitle": "Unreel",
             "before": [
               {
-                "id": "c0ffee000000000000000107",
+                "id": "c0ffee000000000000000122",
                 "text": "Block the whole app"
               },
               {
-                "id": "c0ffee000000000000000108",
+                "id": "c0ffee000000000000000123",
                 "text": "Easy to ignore"
               },
               {
-                "id": "c0ffee000000000000000109",
+                "id": "c0ffee000000000000000124",
                 "text": "Same limit for every app"
               }
             ],
             "after": [
               {
-                "id": "c0ffee000000000000000110",
+                "id": "c0ffee000000000000000125",
                 "text": "Blocks only Reels and Shorts"
               },
               {
-                "id": "c0ffee000000000000000111",
+                "id": "c0ffee000000000000000126",
                 "text": "Allow one reel someone sent"
               },
               {
-                "id": "c0ffee000000000000000112",
+                "id": "c0ffee000000000000000127",
                 "text": "A level per app"
               }
             ],
@@ -1728,12 +1728,12 @@
         "employer": "Kody Technolabs",
         "metrics": [
           {
-            "id": "c0ffee000000000000000068",
+            "id": "c0ffee000000000000000083",
             "label": "Displays, one control",
             "value": "2"
           },
           {
-            "id": "c0ffee000000000000000069",
+            "id": "c0ffee000000000000000084",
             "label": "Shown at",
             "value": "GITEX 2024"
           }
@@ -1742,21 +1742,21 @@
         "canvas": {
           "journey": [
             {
-              "id": "c0ffee000000000000000070",
+              "id": "c0ffee000000000000000085",
               "stage": "Set up",
               "userDoes": "Operator powers on the robot in a mall",
               "pain": "Two screens to configure separately",
               "fix": "One control for both mirrored displays"
             },
             {
-              "id": "c0ffee000000000000000071",
+              "id": "c0ffee000000000000000086",
               "stage": "Run",
               "userDoes": "The robot moves through the venue showing ads",
               "pain": "Content and motion drift out of sync",
               "fix": "The app listens to ROS events over Socket.IO"
             },
             {
-              "id": "c0ffee000000000000000072",
+              "id": "c0ffee000000000000000087",
               "stage": "Update",
               "userDoes": "Operator changes the campaign",
               "pain": "Someone has to visit the robot",
@@ -1765,17 +1765,17 @@
           ],
           "decisions": [
             {
-              "id": "c0ffee000000000000000073",
+              "id": "c0ffee000000000000000088",
               "question": "How does a Flutter app talk to the robot?",
               "chosen": "Flutter with platform channels to the ROS SDK",
               "why": "Flutter kept the UI fast to build and change; platform channels reached the hardware where it mattered.",
               "options": [
                 {
-                  "id": "c0ffee000000000000000074",
+                  "id": "c0ffee000000000000000089",
                   "text": "Rewrite the UI natively"
                 },
                 {
-                  "id": "c0ffee000000000000000075",
+                  "id": "c0ffee000000000000000090",
                   "text": "Flutter with platform channels to the ROS SDK"
                 }
               ]
@@ -2969,22 +2969,22 @@
         "employer": "Halma India PLC",
         "metrics": [
           {
-            "id": "c0ffee000000000000000091",
+            "id": "c0ffee000000000000000106",
             "label": "Manual settings effort",
             "value": "About 99% less"
           },
           {
-            "id": "c0ffee000000000000000092",
+            "id": "c0ffee000000000000000107",
             "label": "Local queries",
             "value": "30-35% faster"
           },
           {
-            "id": "c0ffee000000000000000093",
+            "id": "c0ffee000000000000000108",
             "label": "Legacy apps replaced",
             "value": "5"
           },
           {
-            "id": "c0ffee000000000000000094",
+            "id": "c0ffee000000000000000109",
             "label": "Platforms from one codebase",
             "value": "Android, iOS, Windows"
           }
@@ -3598,22 +3598,22 @@
         "employer": null,
         "metrics": [
           {
-            "id": "c0ffee000000000000000051",
+            "id": "c0ffee000000000000000066",
             "label": "Running cost",
             "value": "₹0 a month"
           },
           {
-            "id": "c0ffee000000000000000052",
+            "id": "c0ffee000000000000000067",
             "label": "Sites from one admin",
             "value": "6 (hub, 4 portfolios, brand)"
           },
           {
-            "id": "c0ffee000000000000000053",
+            "id": "c0ffee000000000000000068",
             "label": "JavaScript per page",
             "value": "Under 150 KB"
           },
           {
-            "id": "c0ffee000000000000000054",
+            "id": "c0ffee000000000000000069",
             "label": "Accessibility",
             "value": "WCAG 2.2 AA, checked in CI"
           }
@@ -3622,28 +3622,28 @@
         "canvas": {
           "journey": [
             {
-              "id": "c0ffee000000000000000055",
+              "id": "c0ffee000000000000000070",
               "stage": "Write",
               "userDoes": "Edits content in the local admin",
               "pain": "Content spread across repos and files",
               "fix": "Payload is the only writer"
             },
             {
-              "id": "c0ffee000000000000000056",
+              "id": "c0ffee000000000000000071",
               "stage": "Publish",
               "userDoes": "Presses Publish",
               "pain": "Manual builds and uploads",
               "fix": "A GitHub Actions deploy to GitHub Pages"
             },
             {
-              "id": "c0ffee000000000000000057",
+              "id": "c0ffee000000000000000072",
               "stage": "Visit",
               "userDoes": "A recruiter opens a portfolio",
               "pain": "Slow sites behind servers",
               "fix": "Static pages, no server at runtime"
             },
             {
-              "id": "c0ffee000000000000000058",
+              "id": "c0ffee000000000000000073",
               "stage": "Contact",
               "userDoes": "Sends a message",
               "pain": "Spam and leaked keys",
@@ -3652,49 +3652,49 @@
           ],
           "decisions": [
             {
-              "id": "c0ffee000000000000000059",
+              "id": "c0ffee000000000000000074",
               "question": "Where does content live?",
               "chosen": "A headless CMS with a database",
               "why": "One place to write for six sites, with drafts, validation and a real editing UI.",
               "options": [
                 {
-                  "id": "c0ffee000000000000000060",
+                  "id": "c0ffee000000000000000075",
                   "text": "Markdown in the repo"
                 },
                 {
-                  "id": "c0ffee000000000000000061",
+                  "id": "c0ffee000000000000000076",
                   "text": "A headless CMS with a database"
                 }
               ]
             },
             {
-              "id": "c0ffee000000000000000062",
+              "id": "c0ffee000000000000000077",
               "question": "Does the site need a server?",
               "chosen": "Static export from a snapshot",
               "why": "Nothing to run, nothing to pay for, and nothing for an attacker to call.",
               "options": [
                 {
-                  "id": "c0ffee000000000000000063",
+                  "id": "c0ffee000000000000000078",
                   "text": "Server-rendered pages"
                 },
                 {
-                  "id": "c0ffee000000000000000064",
+                  "id": "c0ffee000000000000000079",
                   "text": "Static export from a snapshot"
                 }
               ]
             },
             {
-              "id": "c0ffee000000000000000065",
+              "id": "c0ffee000000000000000080",
               "question": "How do test data and production stay apart?",
               "chosen": "Rules in code",
               "why": "Seeded documents carry a flag, and a production build refuses any snapshot that contains one.",
               "options": [
                 {
-                  "id": "c0ffee000000000000000066",
+                  "id": "c0ffee000000000000000081",
                   "text": "Care and checklists"
                 },
                 {
-                  "id": "c0ffee000000000000000067",
+                  "id": "c0ffee000000000000000082",
                   "text": "Rules in code"
                 }
               ]
@@ -4759,17 +4759,17 @@
         "employer": null,
         "metrics": [
           {
-            "id": "c0ffee000000000000000084",
+            "id": "c0ffee000000000000000099",
             "label": "Practice cards",
             "value": "242"
           },
           {
-            "id": "c0ffee000000000000000085",
+            "id": "c0ffee000000000000000100",
             "label": "Features",
             "value": "11"
           },
           {
-            "id": "c0ffee000000000000000086",
+            "id": "c0ffee000000000000000101",
             "label": "Account or internet needed",
             "value": "None"
           }
@@ -4778,28 +4778,28 @@
         "canvas": {
           "journey": [
             {
-              "id": "c0ffee000000000000000087",
+              "id": "c0ffee000000000000000102",
               "stage": "Open",
               "userDoes": "Opens the app for a quick practice",
               "pain": "Login screens and loading spinners",
               "fix": "Straight into a session, offline"
             },
             {
-              "id": "c0ffee000000000000000088",
+              "id": "c0ffee000000000000000103",
               "stage": "Draw",
               "userDoes": "Draws a card with a prompt",
               "pain": "Blank-page panic",
               "fix": "A clear prompt and a visible timer"
             },
             {
-              "id": "c0ffee000000000000000089",
+              "id": "c0ffee000000000000000104",
               "stage": "Speak",
               "userDoes": "Talks for the time limit",
               "pain": "No way to hear yourself",
               "fix": "Record on the device"
             },
             {
-              "id": "c0ffee000000000000000090",
+              "id": "c0ffee000000000000000105",
               "stage": "Review",
               "userDoes": "Plays it back",
               "pain": null,
@@ -5418,12 +5418,12 @@
         "employer": null,
         "metrics": [
           {
-            "id": "c0ffee000000000000000076",
+            "id": "c0ffee000000000000000091",
             "label": "Screens on one design system",
             "value": "14"
           },
           {
-            "id": "c0ffee000000000000000077",
+            "id": "c0ffee000000000000000092",
             "label": "Payment checks",
             "value": "Callback and webhook, HMAC"
           }
@@ -5506,29 +5506,29 @@
             "afterTitle": "QuickServe",
             "before": [
               {
-                "id": "c0ffee000000000000000078",
+                "id": "c0ffee000000000000000093",
                 "text": "No guaranteed availability"
               },
               {
-                "id": "c0ffee000000000000000079",
+                "id": "c0ffee000000000000000094",
                 "text": "Price agreed at the door"
               },
               {
-                "id": "c0ffee000000000000000080",
+                "id": "c0ffee000000000000000095",
                 "text": "No record once someone turns up"
               }
             ],
             "after": [
               {
-                "id": "c0ffee000000000000000081",
+                "id": "c0ffee000000000000000096",
                 "text": "Partners accept or decline"
               },
               {
-                "id": "c0ffee000000000000000082",
+                "id": "c0ffee000000000000000097",
                 "text": "Price checked on the server"
               },
               {
-                "id": "c0ffee000000000000000083",
+                "id": "c0ffee000000000000000098",
                 "text": "Every order moves through clear states"
               }
             ],
@@ -6426,6 +6426,234 @@
         "updatedAt": "2026-01-01T00:00:00.000Z",
         "createdAt": "2026-01-01T00:00:00.000Z",
         "_status": "published",
+        "slug": "dummy-courier-import",
+        "title": "A parcel import that can resume",
+        "summary": "A sample dispatch dashboard shows which rows of a courier manifest were accepted, which need attention and when it is safe to retry.",
+        "body": {
+          "root": {
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "direction": "ltr",
+            "type": "root",
+            "children": [
+              {
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "direction": "ltr",
+                "type": "heading",
+                "tag": "h2",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "The interrupted upload",
+                    "format": 0,
+                    "style": "",
+                    "mode": "normal",
+                    "detail": 0,
+                    "version": 1
+                  }
+                ]
+              },
+              {
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "direction": "ltr",
+                "type": "paragraph",
+                "textFormat": 0,
+                "textStyle": "",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "In this fictional dispatch office, a clerk uploads a manifest just before the afternoon collection. The browser loses its connection halfway through. A single success or failure message gives the clerk no way to tell which parcels have entered the queue.",
+                    "format": 0,
+                    "style": "",
+                    "mode": "normal",
+                    "detail": 0,
+                    "version": 1
+                  }
+                ]
+              },
+              {
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "direction": "ltr",
+                "type": "heading",
+                "tag": "h2",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Following one parcel",
+                    "format": 0,
+                    "style": "",
+                    "mode": "normal",
+                    "detail": 0,
+                    "version": 1
+                  }
+                ]
+              },
+              {
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "direction": "ltr",
+                "type": "paragraph",
+                "textFormat": 0,
+                "textStyle": "",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "The upload receives a manifest ID. The worker records a result for each row using that ID and the row number. The dashboard shows accepted rows alongside the original text and the reason each rejected row failed.",
+                    "format": 0,
+                    "style": "",
+                    "mode": "normal",
+                    "detail": 0,
+                    "version": 1
+                  }
+                ]
+              },
+              {
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "direction": "ltr",
+                "type": "heading",
+                "tag": "h2",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Checking recovery",
+                    "format": 0,
+                    "style": "",
+                    "mode": "normal",
+                    "detail": 0,
+                    "version": 1
+                  }
+                ]
+              },
+              {
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "direction": "ltr",
+                "type": "paragraph",
+                "textFormat": 0,
+                "textStyle": "",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "The review scenario uses twelve rows. Two have missing postcodes. After correcting them, the clerk resubmits the two rows and sees twelve accepted parcels under the original manifest ID.",
+                    "format": 0,
+                    "style": "",
+                    "mode": "normal",
+                    "detail": 0,
+                    "version": 1
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "role": "API and dashboard developer",
+        "team": null,
+        "period": {
+          "start": "2026-07-01T00:00:00.000Z",
+          "end": "2026-09-01T00:00:00.000Z"
+        },
+        "platforms": [
+          "web"
+        ],
+        "tech": [
+          {
+            "id": 15,
+            "name": "TypeScript",
+            "kind": "language",
+            "_seed": false,
+            "updatedAt": "2026-10-31T19:24:15.631Z",
+            "createdAt": "2026-10-31T19:16:56.801Z"
+          },
+          {
+            "id": 19,
+            "name": "PostgreSQL",
+            "kind": "tool",
+            "_seed": false,
+            "updatedAt": "2026-10-31T19:24:17.762Z",
+            "createdAt": "2026-10-31T19:16:58.567Z"
+          },
+          {
+            "id": 14,
+            "name": "Next.js",
+            "kind": "framework",
+            "_seed": false,
+            "updatedAt": "2026-10-31T19:24:15.101Z",
+            "createdAt": "2026-10-31T19:16:56.366Z"
+          }
+        ],
+        "links": {
+          "store": [],
+          "repo": null,
+          "live": null,
+          "video": null,
+          "demoAdmin": false
+        },
+        "demoStatus": "private",
+        "confidentiality": "public",
+        "kind": "personal",
+        "employer": null,
+        "metrics": [],
+        "media": [],
+        "canvas": {
+          "journey": [],
+          "decisions": [],
+          "comparison": {
+            "beforeTitle": null,
+            "afterTitle": null,
+            "before": [],
+            "after": [],
+            "beforeImage": null,
+            "afterImage": null
+          }
+        },
+        "resume": [],
+        "architecture": {
+          "nodes": [],
+          "edges": []
+        },
+        "profiles": [
+          "fullstack"
+        ],
+        "overrides": [
+          {
+            "id": "c0ffee000000000000000039",
+            "profile": "fullstack",
+            "title": null,
+            "summary": null,
+            "order": null,
+            "featured": false,
+            "highlights": [
+              {
+                "id": "c0ffee000000000000000040",
+                "text": "Track each manifest from upload through validation to dispatch."
+              },
+              {
+                "id": "c0ffee000000000000000041",
+                "text": "Retry a corrected row without booking the other parcels twice."
+              }
+            ]
+          }
+        ],
+        "_seed": true,
+        "_dummy": true,
+        "_notInAdmin": false
+      },
+      {
+        "id": 9003,
+        "updatedAt": "2026-01-01T00:00:00.000Z",
+        "createdAt": "2026-01-01T00:00:00.000Z",
+        "_status": "published",
         "slug": "dummy-field-sales",
         "title": "Field sales app for an FMCG team",
         "summary": "An offline-first Flutter app for a 60-person sales team that visits shops, takes orders and records stock on the shelf, with a manager view that updates every evening.",
@@ -6767,12 +6995,12 @@
         "employer": null,
         "metrics": [
           {
-            "id": "c0ffee000000000000000039",
+            "id": "c0ffee000000000000000042",
             "label": "Crash-free sessions",
             "value": "From about 80% to over 99%"
           },
           {
-            "id": "c0ffee000000000000000040",
+            "id": "c0ffee000000000000000043",
             "label": "Orders per rep per day",
             "value": "Up from 9 to 14"
           }
@@ -6800,7 +7028,7 @@
         ],
         "overrides": [
           {
-            "id": "c0ffee000000000000000041",
+            "id": "c0ffee000000000000000044",
             "profile": "freelance",
             "title": null,
             "summary": null,
@@ -6808,15 +7036,15 @@
             "featured": false,
             "highlights": [
               {
-                "id": "c0ffee000000000000000042",
+                "id": "c0ffee000000000000000045",
                 "text": "Rescued an app another agency left half-built"
               },
               {
-                "id": "c0ffee000000000000000043",
+                "id": "c0ffee000000000000000046",
                 "text": "Orders taken offline, synced at night"
               },
               {
-                "id": "c0ffee000000000000000044",
+                "id": "c0ffee000000000000000047",
                 "text": "Crash-free sessions from about 80% to over 99%"
               }
             ]
@@ -6827,7 +7055,277 @@
         "_notInAdmin": false
       },
       {
-        "id": 9003,
+        "id": 9004,
+        "updatedAt": "2026-01-01T00:00:00.000Z",
+        "createdAt": "2026-01-01T00:00:00.000Z",
+        "_status": "published",
+        "slug": "dummy-library-holds",
+        "title": "A pickup shelf for library holds",
+        "summary": "In this sample case study, a neighbourhood library gives each reserved book a shelf code so readers can find it on their lunch break.",
+        "body": {
+          "root": {
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "direction": "ltr",
+            "type": "root",
+            "children": [
+              {
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "direction": "ltr",
+                "type": "heading",
+                "tag": "h2",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "The missed pickup",
+                    "format": 0,
+                    "style": "",
+                    "mode": "normal",
+                    "detail": 0,
+                    "version": 1
+                  }
+                ]
+              },
+              {
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "direction": "ltr",
+                "type": "paragraph",
+                "textFormat": 0,
+                "textStyle": "",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "In this fictional branch, a reader gets a ready notice at 9 am. At noon the book is still on the returns trolley. The librarian can see who reserved it, but the reader has already spent most of lunch in the queue.",
+                    "format": 0,
+                    "style": "",
+                    "mode": "normal",
+                    "detail": 0,
+                    "version": 1
+                  }
+                ]
+              },
+              {
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "direction": "ltr",
+                "type": "heading",
+                "tag": "h2",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Trying the change",
+                    "format": 0,
+                    "style": "",
+                    "mode": "normal",
+                    "detail": 0,
+                    "version": 1
+                  }
+                ]
+              },
+              {
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "direction": "ltr",
+                "type": "paragraph",
+                "textFormat": 0,
+                "textStyle": "",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "The prototype prints a short code on a slip inside the book. Shelving the book triggers a message with that code and the branch address. A second reader picking up the same title gets a different code.",
+                    "format": 0,
+                    "style": "",
+                    "mode": "normal",
+                    "detail": 0,
+                    "version": 1
+                  }
+                ]
+              },
+              {
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "direction": "ltr",
+                "type": "heading",
+                "tag": "h2",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "What to check in a pilot",
+                    "format": 0,
+                    "style": "",
+                    "mode": "normal",
+                    "detail": 0,
+                    "version": 1
+                  }
+                ]
+              },
+              {
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "direction": "ltr",
+                "type": "paragraph",
+                "textFormat": 0,
+                "textStyle": "",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Count visits where a reader with a ready notice leaves without their book. Ask staff to record whether the book was missing, shelved under another code or collected by someone else.",
+                    "format": 0,
+                    "style": "",
+                    "mode": "normal",
+                    "detail": 0,
+                    "version": 1
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "role": "Product designer and engineer",
+        "team": null,
+        "period": {
+          "start": "2026-08-01T00:00:00.000Z",
+          "end": "2026-10-01T00:00:00.000Z"
+        },
+        "platforms": [
+          "web"
+        ],
+        "tech": [
+          {
+            "id": 15,
+            "name": "TypeScript",
+            "kind": "language",
+            "_seed": false,
+            "updatedAt": "2026-10-31T19:24:15.631Z",
+            "createdAt": "2026-10-31T19:16:56.801Z"
+          },
+          {
+            "id": 19,
+            "name": "PostgreSQL",
+            "kind": "tool",
+            "_seed": false,
+            "updatedAt": "2026-10-31T19:24:17.762Z",
+            "createdAt": "2026-10-31T19:16:58.567Z"
+          }
+        ],
+        "links": {
+          "store": [],
+          "repo": null,
+          "live": null,
+          "video": null,
+          "demoAdmin": false
+        },
+        "demoStatus": "private",
+        "confidentiality": "public",
+        "kind": "personal",
+        "employer": null,
+        "metrics": [],
+        "media": [],
+        "canvas": {
+          "journey": [
+            {
+              "id": "c0ffee000000000000000048",
+              "stage": "Reserve",
+              "userDoes": "Places a hold on a book.",
+              "pain": "The catalogue gives no pickup date.",
+              "fix": "Show the branch and the expected pickup window."
+            },
+            {
+              "id": "c0ffee000000000000000049",
+              "stage": "Collect",
+              "userDoes": "Looks for the book during a lunch break.",
+              "pain": "Two copies have the same cover.",
+              "fix": "Match the code in the ready notice to the slip on the reserved copy."
+            }
+          ],
+          "decisions": [
+            {
+              "id": "c0ffee000000000000000050",
+              "question": "When should a reader get the ready notice?",
+              "chosen": "When the librarian records the shelf code",
+              "why": "A returned book can spend a whole morning on the sorting trolley.",
+              "options": [
+                {
+                  "id": "c0ffee000000000000000051",
+                  "text": "When a copy is returned"
+                },
+                {
+                  "id": "c0ffee000000000000000052",
+                  "text": "When the librarian records the shelf code"
+                }
+              ]
+            }
+          ],
+          "comparison": {
+            "beforeTitle": "At the counter",
+            "afterTitle": "At the shelf",
+            "before": [
+              {
+                "id": "c0ffee000000000000000053",
+                "text": "Queue to ask about a hold"
+              },
+              {
+                "id": "c0ffee000000000000000054",
+                "text": "Wait while staff search the trolley"
+              }
+            ],
+            "after": [
+              {
+                "id": "c0ffee000000000000000055",
+                "text": "Read the shelf code in the notice"
+              },
+              {
+                "id": "c0ffee000000000000000056",
+                "text": "Match the code and check out"
+              }
+            ],
+            "beforeImage": null,
+            "afterImage": null
+          }
+        },
+        "resume": [],
+        "architecture": {
+          "nodes": [],
+          "edges": []
+        },
+        "profiles": [
+          "product"
+        ],
+        "overrides": [
+          {
+            "id": "c0ffee000000000000000057",
+            "profile": "product",
+            "title": null,
+            "summary": null,
+            "order": null,
+            "featured": false,
+            "highlights": [
+              {
+                "id": "c0ffee000000000000000058",
+                "text": "Tested the pickup flow with two readers who had reserved the same title."
+              },
+              {
+                "id": "c0ffee000000000000000059",
+                "text": "Moved the ready notice to the moment the librarian shelves the book."
+              }
+            ]
+          }
+        ],
+        "_seed": true,
+        "_dummy": true,
+        "_notInAdmin": false
+      },
+      {
+        "id": 9005,
         "updatedAt": "2026-01-01T00:00:00.000Z",
         "createdAt": "2026-01-01T00:00:00.000Z",
         "_status": "published",
@@ -7171,12 +7669,12 @@
         "employer": null,
         "metrics": [
           {
-            "id": "c0ffee000000000000000045",
+            "id": "c0ffee000000000000000060",
             "label": "Stock counts",
             "value": "Daily, not monthly"
           },
           {
-            "id": "c0ffee000000000000000046",
+            "id": "c0ffee000000000000000061",
             "label": "Orders promised but out of stock",
             "value": "Close to none"
           }
@@ -7204,7 +7702,7 @@
         ],
         "overrides": [
           {
-            "id": "c0ffee000000000000000047",
+            "id": "c0ffee000000000000000062",
             "profile": "freelance",
             "title": null,
             "summary": null,
@@ -7212,15 +7710,15 @@
             "featured": false,
             "highlights": [
               {
-                "id": "c0ffee000000000000000048",
+                "id": "c0ffee000000000000000063",
                 "text": "Barcode scanning on low-cost Android phones"
               },
               {
-                "id": "c0ffee000000000000000049",
+                "id": "c0ffee000000000000000064",
                 "text": "Live stock across two warehouses"
               },
               {
-                "id": "c0ffee000000000000000050",
+                "id": "c0ffee000000000000000065",
                 "text": "One source of truth instead of three spreadsheets"
               }
             ]
@@ -8324,7 +8822,7 @@
         "_fileDummy": true
       },
       {
-        "id": 9004,
+        "id": 9006,
         "updatedAt": "2026-01-01T00:00:00.000Z",
         "createdAt": "2026-01-01T00:00:00.000Z",
         "_status": "published",
@@ -8565,7 +9063,7 @@
         "youtubeUrl": null,
         "references": [
           {
-            "id": "c0ffee000000000000000113",
+            "id": "c0ffee000000000000000128",
             "title": "Placeholder: source",
             "url": "https://example.com/"
           }
@@ -8590,7 +9088,7 @@
         "_notInAdmin": false
       },
       {
-        "id": 9005,
+        "id": 9007,
         "updatedAt": "2026-01-01T00:00:00.000Z",
         "createdAt": "2026-01-01T00:00:00.000Z",
         "_status": "published",
@@ -8890,7 +9388,7 @@
         "_notInAdmin": false
       },
       {
-        "id": 9006,
+        "id": 9008,
         "updatedAt": "2026-01-01T00:00:00.000Z",
         "createdAt": "2026-01-01T00:00:00.000Z",
         "_status": "published",
@@ -9114,7 +9612,7 @@
         "_notInAdmin": false
       },
       {
-        "id": 9007,
+        "id": 9009,
         "updatedAt": "2026-01-01T00:00:00.000Z",
         "createdAt": "2026-01-01T00:00:00.000Z",
         "_status": "published",
@@ -9434,7 +9932,7 @@
         "youtubeUrl": null,
         "references": [
           {
-            "id": "c0ffee000000000000000114",
+            "id": "c0ffee000000000000000129",
             "title": "Placeholder: an interview with the founder",
             "url": "https://example.com/"
           }
@@ -9459,7 +9957,155 @@
         "_notInAdmin": false
       },
       {
-        "id": 9008,
+        "id": 9010,
+        "updatedAt": "2026-01-01T00:00:00.000Z",
+        "createdAt": "2026-01-01T00:00:00.000Z",
+        "_status": "published",
+        "slug": "dummy-clinic-handoff",
+        "title": "Handing a booking tool to the front desk",
+        "site": "personal",
+        "type": "essay",
+        "body": {
+          "root": {
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "direction": "ltr",
+            "type": "root",
+            "children": [
+              {
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "direction": "ltr",
+                "type": "paragraph",
+                "textFormat": 0,
+                "textStyle": "",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "This sample handover starts with the first call of a Monday morning. A patient wants to move an appointment, the usual receptionist is away and someone else has to find the booking.",
+                    "format": 0,
+                    "style": "",
+                    "mode": "normal",
+                    "detail": 0,
+                    "version": 1
+                  }
+                ]
+              },
+              {
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "direction": "ltr",
+                "type": "heading",
+                "tag": "h2",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "The rehearsal",
+                    "format": 0,
+                    "style": "",
+                    "mode": "normal",
+                    "detail": 0,
+                    "version": 1
+                  }
+                ]
+              },
+              {
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "direction": "ltr",
+                "type": "paragraph",
+                "textFormat": 0,
+                "textStyle": "",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Give the stand-in receptionist a test calendar with two patients who share a surname. Ask them to identify the right appointment, move it to Wednesday and check which confirmation the patient receives. Every time they have to ask the developer a question, write down the step that needs work.",
+                    "format": 0,
+                    "style": "",
+                    "mode": "normal",
+                    "detail": 0,
+                    "version": 1
+                  }
+                ]
+              },
+              {
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "direction": "ltr",
+                "type": "heading",
+                "tag": "h2",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "What the client keeps",
+                    "format": 0,
+                    "style": "",
+                    "mode": "normal",
+                    "detail": 0,
+                    "version": 1
+                  }
+                ]
+              },
+              {
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "direction": "ltr",
+                "type": "paragraph",
+                "textFormat": 0,
+                "textStyle": "",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Leave the practice calendar, a one-page guide to schedule changes and a named owner for reminder settings. The next receptionist can repeat the exercise before taking a real call.",
+                    "format": 0,
+                    "style": "",
+                    "mode": "normal",
+                    "detail": 0,
+                    "version": 1
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "profiles": [
+          "freelance"
+        ],
+        "tags": [
+          "handoff",
+          "booking",
+          "client-work"
+        ],
+        "cover": null,
+        "youtubeUrl": null,
+        "references": [],
+        "subject": null,
+        "series": null,
+        "canvas": {
+          "journey": [],
+          "decisions": [],
+          "comparison": {
+            "beforeTitle": null,
+            "afterTitle": null,
+            "before": [],
+            "after": [],
+            "beforeImage": null,
+            "afterImage": null
+          }
+        },
+        "publishedAt": "2026-09-21T00:00:00.000Z",
+        "_seed": true,
+        "_dummy": true,
+        "_notInAdmin": false
+      },
+      {
+        "id": 9011,
         "updatedAt": "2026-01-01T00:00:00.000Z",
         "createdAt": "2026-01-01T00:00:00.000Z",
         "_status": "published",
@@ -9722,7 +10368,7 @@
         "_notInAdmin": false
       },
       {
-        "id": 9009,
+        "id": 9012,
         "updatedAt": "2026-01-01T00:00:00.000Z",
         "createdAt": "2026-01-01T00:00:00.000Z",
         "_status": "published",
@@ -9958,7 +10604,7 @@
         "_notInAdmin": false
       },
       {
-        "id": 9010,
+        "id": 9013,
         "updatedAt": "2026-01-01T00:00:00.000Z",
         "createdAt": "2026-01-01T00:00:00.000Z",
         "_status": "published",
@@ -10372,35 +11018,35 @@
         "canvas": {
           "journey": [
             {
-              "id": "c0ffee000000000000000115",
+              "id": "c0ffee000000000000000130",
               "stage": "Open",
               "userDoes": "Opens the app at lunch",
               "pain": "A splash screen and an offer pop-up first",
               "fix": "Go straight to the last restaurant"
             },
             {
-              "id": "c0ffee000000000000000116",
+              "id": "c0ffee000000000000000131",
               "stage": "Choose",
               "userDoes": "Scrolls for something familiar",
               "pain": "Forty near-identical cards",
               "fix": "A row of usual orders at the top"
             },
             {
-              "id": "c0ffee000000000000000117",
+              "id": "c0ffee000000000000000132",
               "stage": "Customise",
               "userDoes": "Removes onions, again",
               "pain": "The same changes every time",
               "fix": "Remember changes per dish"
             },
             {
-              "id": "c0ffee000000000000000118",
+              "id": "c0ffee000000000000000133",
               "stage": "Pay",
               "userDoes": "Pays with UPI",
               "pain": "Two extra screens to find a coupon",
               "fix": "Apply the best coupon on its own"
             },
             {
-              "id": "c0ffee000000000000000119",
+              "id": "c0ffee000000000000000134",
               "stage": "Wait",
               "userDoes": "Watches the map",
               "pain": "An arrival time that jumps around",
@@ -10409,49 +11055,49 @@
           ],
           "decisions": [
             {
-              "id": "c0ffee000000000000000120",
+              "id": "c0ffee000000000000000135",
               "question": "Where should a returning user land?",
               "chosen": "Their usual orders",
               "why": "Most weekday lunch orders repeat. Showing them first saves the scroll and the decision.",
               "options": [
                 {
-                  "id": "c0ffee000000000000000121",
+                  "id": "c0ffee000000000000000136",
                   "text": "The full restaurant feed"
                 },
                 {
-                  "id": "c0ffee000000000000000122",
+                  "id": "c0ffee000000000000000137",
                   "text": "Their usual orders"
                 }
               ]
             },
             {
-              "id": "c0ffee000000000000000123",
+              "id": "c0ffee000000000000000138",
               "question": "Should users hunt for coupons?",
               "chosen": "Apply the best one automatically",
               "why": "The coupon hunt adds two screens and some doubt. Applying the best one keeps the saving and drops the work.",
               "options": [
                 {
-                  "id": "c0ffee000000000000000124",
+                  "id": "c0ffee000000000000000139",
                   "text": "A coupon page"
                 },
                 {
-                  "id": "c0ffee000000000000000125",
+                  "id": "c0ffee000000000000000140",
                   "text": "Apply the best one automatically"
                 }
               ]
             },
             {
-              "id": "c0ffee000000000000000126",
+              "id": "c0ffee000000000000000141",
               "question": "How often should the arrival time change?",
               "chosen": "Only when it moves by more than five minutes",
               "why": "A number that jumps feels less trustworthy than one that is slightly less precise.",
               "options": [
                 {
-                  "id": "c0ffee000000000000000127",
+                  "id": "c0ffee000000000000000142",
                   "text": "Every few seconds"
                 },
                 {
-                  "id": "c0ffee000000000000000128",
+                  "id": "c0ffee000000000000000143",
                   "text": "Only when it moves by more than five minutes"
                 }
               ]
@@ -10462,37 +11108,37 @@
             "afterTitle": "Proposed",
             "before": [
               {
-                "id": "c0ffee000000000000000129",
+                "id": "c0ffee000000000000000144",
                 "text": "Offer pop-up on open"
               },
               {
-                "id": "c0ffee000000000000000130",
+                "id": "c0ffee000000000000000145",
                 "text": "Same customisations every time"
               },
               {
-                "id": "c0ffee000000000000000131",
+                "id": "c0ffee000000000000000146",
                 "text": "Coupon hunt at checkout"
               },
               {
-                "id": "c0ffee000000000000000132",
+                "id": "c0ffee000000000000000147",
                 "text": "Arrival time that jumps"
               }
             ],
             "after": [
               {
-                "id": "c0ffee000000000000000133",
+                "id": "c0ffee000000000000000148",
                 "text": "Usual orders first"
               },
               {
-                "id": "c0ffee000000000000000134",
+                "id": "c0ffee000000000000000149",
                 "text": "Customisations remembered"
               },
               {
-                "id": "c0ffee000000000000000135",
+                "id": "c0ffee000000000000000150",
                 "text": "Best coupon applied"
               },
               {
-                "id": "c0ffee000000000000000136",
+                "id": "c0ffee000000000000000151",
                 "text": "One honest arrival time"
               }
             ],
@@ -10506,7 +11152,155 @@
         "_notInAdmin": false
       },
       {
-        "id": 9011,
+        "id": 9014,
+        "updatedAt": "2026-01-01T00:00:00.000Z",
+        "createdAt": "2026-01-01T00:00:00.000Z",
+        "_status": "published",
+        "slug": "dummy-manifest-retries",
+        "title": "What should a second upload do?",
+        "site": "personal",
+        "type": "essay",
+        "body": {
+          "root": {
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "direction": "ltr",
+            "type": "root",
+            "children": [
+              {
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "direction": "ltr",
+                "type": "paragraph",
+                "textFormat": 0,
+                "textStyle": "",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "A retry button is easy to draw. In this sample courier dashboard, the hard part is telling a clerk what happened to the first upload.",
+                    "format": 0,
+                    "style": "",
+                    "mode": "normal",
+                    "detail": 0,
+                    "version": 1
+                  }
+                ]
+              },
+              {
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "direction": "ltr",
+                "type": "heading",
+                "tag": "h2",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "A test worth keeping",
+                    "format": 0,
+                    "style": "",
+                    "mode": "normal",
+                    "detail": 0,
+                    "version": 1
+                  }
+                ]
+              },
+              {
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "direction": "ltr",
+                "type": "paragraph",
+                "textFormat": 0,
+                "textStyle": "",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Give the same manifest to two workers. Pause the first after it stores a parcel and before it acknowledges the job. Let the second finish, then restart the first. The dashboard should show one booking for that row across both attempts.",
+                    "format": 0,
+                    "style": "",
+                    "mode": "normal",
+                    "detail": 0,
+                    "version": 1
+                  }
+                ]
+              },
+              {
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "direction": "ltr",
+                "type": "heading",
+                "tag": "h2",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "What the clerk sees",
+                    "format": 0,
+                    "style": "",
+                    "mode": "normal",
+                    "detail": 0,
+                    "version": 1
+                  }
+                ]
+              },
+              {
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "direction": "ltr",
+                "type": "paragraph",
+                "textFormat": 0,
+                "textStyle": "",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "The manifest keeps its original reference. Each row shows its last result, so the clerk can correct a postcode and retry just that parcel before the collection van arrives.",
+                    "format": 0,
+                    "style": "",
+                    "mode": "normal",
+                    "detail": 0,
+                    "version": 1
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "profiles": [
+          "fullstack"
+        ],
+        "tags": [
+          "postgresql",
+          "queues",
+          "testing"
+        ],
+        "cover": null,
+        "youtubeUrl": null,
+        "references": [],
+        "subject": null,
+        "series": null,
+        "canvas": {
+          "journey": [],
+          "decisions": [],
+          "comparison": {
+            "beforeTitle": null,
+            "afterTitle": null,
+            "before": [],
+            "after": [],
+            "beforeImage": null,
+            "afterImage": null
+          }
+        },
+        "publishedAt": "2026-09-18T00:00:00.000Z",
+        "_seed": true,
+        "_dummy": true,
+        "_notInAdmin": false
+      },
+      {
+        "id": 9015,
         "updatedAt": "2026-01-01T00:00:00.000Z",
         "createdAt": "2026-01-01T00:00:00.000Z",
         "_status": "published",
@@ -10766,7 +11560,7 @@
         "_notInAdmin": false
       },
       {
-        "id": 9012,
+        "id": 9016,
         "updatedAt": "2026-01-01T00:00:00.000Z",
         "createdAt": "2026-01-01T00:00:00.000Z",
         "_status": "published",
@@ -11065,28 +11859,28 @@
         "canvas": {
           "journey": [
             {
-              "id": "c0ffee000000000000000137",
+              "id": "c0ffee000000000000000152",
               "stage": "Arrive",
               "userDoes": "Reaches a basement plant room",
               "pain": "The signal drops",
               "fix": "Recent jobs are already on the phone"
             },
             {
-              "id": "c0ffee000000000000000138",
+              "id": "c0ffee000000000000000153",
               "stage": "Find",
               "userDoes": "Searches for the customer’s equipment",
               "pain": "Search spins, then fails",
               "fix": "Search runs on the device"
             },
             {
-              "id": "c0ffee000000000000000139",
+              "id": "c0ffee000000000000000154",
               "stage": "Work",
               "userDoes": "Logs the fix and takes photos",
               "pain": "Notes typed twice later",
               "fix": "Saved locally, queued to sync"
             },
             {
-              "id": "c0ffee000000000000000140",
+              "id": "c0ffee000000000000000155",
               "stage": "Leave",
               "userDoes": "Walks back to the street",
               "pain": null,
@@ -11095,17 +11889,17 @@
           ],
           "decisions": [
             {
-              "id": "c0ffee000000000000000141",
+              "id": "c0ffee000000000000000156",
               "question": "How much data lives on the phone?",
               "chosen": "The last 30 days of jobs and the technician’s customers",
               "why": "Enough to cover almost every visit, small enough to stay fast on mid-range phones.",
               "options": [
                 {
-                  "id": "c0ffee000000000000000142",
+                  "id": "c0ffee000000000000000157",
                   "text": "Everything"
                 },
                 {
-                  "id": "c0ffee000000000000000143",
+                  "id": "c0ffee000000000000000158",
                   "text": "The last 30 days of jobs and the technician’s customers"
                 }
               ]
@@ -11116,29 +11910,29 @@
             "afterTitle": "Proposed",
             "before": [
               {
-                "id": "c0ffee000000000000000144",
+                "id": "c0ffee000000000000000159",
                 "text": "Search needs a signal"
               },
               {
-                "id": "c0ffee000000000000000145",
+                "id": "c0ffee000000000000000160",
                 "text": "Notes written on paper"
               },
               {
-                "id": "c0ffee000000000000000146",
+                "id": "c0ffee000000000000000161",
                 "text": "Retyped at the van"
               }
             ],
             "after": [
               {
-                "id": "c0ffee000000000000000147",
+                "id": "c0ffee000000000000000162",
                 "text": "Search works anywhere"
               },
               {
-                "id": "c0ffee000000000000000148",
+                "id": "c0ffee000000000000000163",
                 "text": "Notes saved on the phone"
               },
               {
-                "id": "c0ffee000000000000000149",
+                "id": "c0ffee000000000000000164",
                 "text": "Synced when the signal returns"
               }
             ],
@@ -11152,7 +11946,7 @@
         "_notInAdmin": false
       },
       {
-        "id": 9013,
+        "id": 9017,
         "updatedAt": "2026-01-01T00:00:00.000Z",
         "createdAt": "2026-01-01T00:00:00.000Z",
         "_status": "published",
@@ -11478,35 +12272,35 @@
         "canvas": {
           "journey": [
             {
-              "id": "c0ffee000000000000000150",
+              "id": "c0ffee000000000000000165",
               "stage": "Install",
               "userDoes": "Downloads the app after an ad",
               "pain": null,
               "fix": "The ad’s promise shown again on the first screen"
             },
             {
-              "id": "c0ffee000000000000000151",
+              "id": "c0ffee000000000000000166",
               "stage": "Sign up",
               "userDoes": "Enters phone and OTP",
               "pain": null,
               "fix": "Keep it as it is"
             },
             {
-              "id": "c0ffee000000000000000152",
+              "id": "c0ffee000000000000000167",
               "stage": "Verify",
               "userDoes": "Adds PAN, address and a photo",
               "pain": "Required before seeing anything",
               "fix": "Let them look around first"
             },
             {
-              "id": "c0ffee000000000000000153",
+              "id": "c0ffee000000000000000168",
               "stage": "Profile",
               "userDoes": "Answers income and goals questions",
               "pain": "Feels like a loan application",
               "fix": "Ask later, when it changes something"
             },
             {
-              "id": "c0ffee000000000000000154",
+              "id": "c0ffee000000000000000169",
               "stage": "Permissions",
               "userDoes": "Is asked for contacts and notifications",
               "pain": "No reason given",
@@ -11515,33 +12309,33 @@
           ],
           "decisions": [
             {
-              "id": "c0ffee000000000000000155",
+              "id": "c0ffee000000000000000170",
               "question": "What must happen before a user sees the app?",
               "chosen": "Phone and OTP only",
               "why": "People commit after they see value. Regulation needs KYC before money moves, not before the home screen.",
               "options": [
                 {
-                  "id": "c0ffee000000000000000156",
+                  "id": "c0ffee000000000000000171",
                   "text": "Full KYC first"
                 },
                 {
-                  "id": "c0ffee000000000000000157",
+                  "id": "c0ffee000000000000000172",
                   "text": "Phone and OTP only"
                 }
               ]
             },
             {
-              "id": "c0ffee000000000000000158",
+              "id": "c0ffee000000000000000173",
               "question": "When should the app ask for contacts?",
               "chosen": "The first time someone splits a bill",
               "why": "A permission with a visible reason gets accepted; one without a reason gets denied and never asked again.",
               "options": [
                 {
-                  "id": "c0ffee000000000000000159",
+                  "id": "c0ffee000000000000000174",
                   "text": "During onboarding"
                 },
                 {
-                  "id": "c0ffee000000000000000160",
+                  "id": "c0ffee000000000000000175",
                   "text": "The first time someone splits a bill"
                 }
               ]
@@ -11552,29 +12346,29 @@
             "afterTitle": "Proposed",
             "before": [
               {
-                "id": "c0ffee000000000000000161",
+                "id": "c0ffee000000000000000176",
                 "text": "Eleven screens before the balance"
               },
               {
-                "id": "c0ffee000000000000000162",
+                "id": "c0ffee000000000000000177",
                 "text": "Contacts asked with no reason"
               },
               {
-                "id": "c0ffee000000000000000163",
+                "id": "c0ffee000000000000000178",
                 "text": "Goals questions up front"
               }
             ],
             "after": [
               {
-                "id": "c0ffee000000000000000164",
+                "id": "c0ffee000000000000000179",
                 "text": "Three screens to the home page"
               },
               {
-                "id": "c0ffee000000000000000165",
+                "id": "c0ffee000000000000000180",
                 "text": "Permissions asked in context"
               },
               {
-                "id": "c0ffee000000000000000166",
+                "id": "c0ffee000000000000000181",
                 "text": "Goals asked when useful"
               }
             ],
@@ -11588,7 +12382,7 @@
         "_notInAdmin": false
       },
       {
-        "id": 9014,
+        "id": 9018,
         "updatedAt": "2026-01-01T00:00:00.000Z",
         "createdAt": "2026-01-01T00:00:00.000Z",
         "_status": "published",
@@ -11887,28 +12681,28 @@
         "canvas": {
           "journey": [
             {
-              "id": "c0ffee000000000000000167",
+              "id": "c0ffee000000000000000182",
               "stage": "Plan",
               "userDoes": "Builds the weekly shop",
               "pain": "Has to decide which cart first",
               "fix": "One list for the whole week"
             },
             {
-              "id": "c0ffee000000000000000168",
+              "id": "c0ffee000000000000000183",
               "stage": "Add",
               "userDoes": "Adds milk for tonight",
               "pain": "Milk is only in the quick cart",
               "fix": "One cart, each item tagged by speed"
             },
             {
-              "id": "c0ffee000000000000000169",
+              "id": "c0ffee000000000000000184",
               "stage": "Checkout",
               "userDoes": "Pays for both",
               "pain": "Two checkouts, two delivery fees",
               "fix": "The cart splits itself at checkout"
             },
             {
-              "id": "c0ffee000000000000000170",
+              "id": "c0ffee000000000000000185",
               "stage": "Receive",
               "userDoes": "Gets the urgent items now, the rest tomorrow",
               "pain": null,
@@ -11917,25 +12711,25 @@
           ],
           "decisions": [
             {
-              "id": "c0ffee000000000000000171",
+              "id": "c0ffee000000000000000186",
               "question": "Who decides how an order is split?",
               "chosen": "The app, by item availability",
               "why": "Customers think in shopping lists, not fulfilment models. The app knows which items can arrive in ten minutes.",
               "options": [
                 {
-                  "id": "c0ffee000000000000000172",
+                  "id": "c0ffee000000000000000187",
                   "text": "The customer"
                 },
                 {
-                  "id": "c0ffee000000000000000173",
+                  "id": "c0ffee000000000000000188",
                   "text": "by choosing a cart"
                 },
                 {
-                  "id": "c0ffee000000000000000174",
+                  "id": "c0ffee000000000000000189",
                   "text": "The app"
                 },
                 {
-                  "id": "c0ffee000000000000000175",
+                  "id": "c0ffee000000000000000190",
                   "text": "by item availability"
                 }
               ]
@@ -11946,29 +12740,29 @@
             "afterTitle": "Proposed",
             "before": [
               {
-                "id": "c0ffee000000000000000176",
+                "id": "c0ffee000000000000000191",
                 "text": "Two carts"
               },
               {
-                "id": "c0ffee000000000000000177",
+                "id": "c0ffee000000000000000192",
                 "text": "Order built twice"
               },
               {
-                "id": "c0ffee000000000000000178",
+                "id": "c0ffee000000000000000193",
                 "text": "Two checkouts"
               }
             ],
             "after": [
               {
-                "id": "c0ffee000000000000000179",
+                "id": "c0ffee000000000000000194",
                 "text": "One cart"
               },
               {
-                "id": "c0ffee000000000000000180",
+                "id": "c0ffee000000000000000195",
                 "text": "Items tagged by how fast they arrive"
               },
               {
-                "id": "c0ffee000000000000000181",
+                "id": "c0ffee000000000000000196",
                 "text": "One checkout that splits itself"
               }
             ],
@@ -11982,7 +12776,7 @@
         "_notInAdmin": false
       },
       {
-        "id": 9015,
+        "id": 9019,
         "updatedAt": "2026-01-01T00:00:00.000Z",
         "createdAt": "2026-01-01T00:00:00.000Z",
         "_status": "published",
@@ -12245,7 +13039,7 @@
         "_notInAdmin": false
       },
       {
-        "id": 9016,
+        "id": 9020,
         "updatedAt": "2026-01-01T00:00:00.000Z",
         "createdAt": "2026-01-01T00:00:00.000Z",
         "_status": "published",
@@ -12486,7 +13280,7 @@
         "youtubeUrl": null,
         "references": [
           {
-            "id": "c0ffee000000000000000182",
+            "id": "c0ffee000000000000000197",
             "title": "Placeholder: book title and author",
             "url": "https://example.com/"
           }
@@ -12506,6 +13300,170 @@
           }
         },
         "publishedAt": "2026-10-20T00:00:00.000Z",
+        "_seed": true,
+        "_dummy": true,
+        "_notInAdmin": false
+      },
+      {
+        "id": 9021,
+        "updatedAt": "2026-01-01T00:00:00.000Z",
+        "createdAt": "2026-01-01T00:00:00.000Z",
+        "_status": "published",
+        "slug": "dummy-refill-counter",
+        "title": "The price card at the refill counter",
+        "site": "brand",
+        "type": "campaign-concept",
+        "body": {
+          "root": {
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "direction": "ltr",
+            "type": "root",
+            "children": [
+              {
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "direction": "ltr",
+                "type": "paragraph",
+                "textFormat": 0,
+                "textStyle": "",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Round Jar is a fictional refill shop. A passer-by holding an empty coffee tin can see the price per kilo through the window. What they want to know is how much it costs to fill their tin.",
+                    "format": 0,
+                    "style": "",
+                    "mode": "normal",
+                    "detail": 0,
+                    "version": 1
+                  }
+                ]
+              },
+              {
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "direction": "ltr",
+                "type": "heading",
+                "tag": "h2",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "The window",
+                    "format": 0,
+                    "style": "",
+                    "mode": "normal",
+                    "detail": 0,
+                    "version": 1
+                  }
+                ]
+              },
+              {
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "direction": "ltr",
+                "type": "paragraph",
+                "textFormat": 0,
+                "textStyle": "",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Put three familiar jars beside the price card. Label each with its filled weight and price. Under the smallest jar, the line reads ",
+                    "format": 0,
+                    "style": "",
+                    "mode": "normal",
+                    "detail": 0,
+                    "version": 1
+                  },
+                  {
+                    "type": "text",
+                    "text": "Bring the jar you already own.",
+                    "format": 1,
+                    "style": "",
+                    "mode": "normal",
+                    "detail": 0,
+                    "version": 1
+                  },
+                  {
+                    "type": "text",
+                    "text": " The clerk weighs an empty container before filling it.",
+                    "format": 0,
+                    "style": "",
+                    "mode": "normal",
+                    "detail": 0,
+                    "version": 1
+                  }
+                ]
+              },
+              {
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "direction": "ltr",
+                "type": "heading",
+                "tag": "h2",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "The first week",
+                    "format": 0,
+                    "style": "",
+                    "mode": "normal",
+                    "detail": 0,
+                    "version": 1
+                  }
+                ]
+              },
+              {
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "direction": "ltr",
+                "type": "paragraph",
+                "textFormat": 0,
+                "textStyle": "",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Try the display on alternate mornings. Record how many people bring a container to the counter and the first question each person asks. If people still ask whether their own jar is allowed, move the line onto the door.",
+                    "format": 0,
+                    "style": "",
+                    "mode": "normal",
+                    "detail": 0,
+                    "version": 1
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "profiles": [],
+        "tags": [
+          "retail",
+          "packaging",
+          "signage"
+        ],
+        "cover": null,
+        "youtubeUrl": null,
+        "references": [],
+        "subject": null,
+        "series": null,
+        "canvas": {
+          "journey": [],
+          "decisions": [],
+          "comparison": {
+            "beforeTitle": null,
+            "afterTitle": null,
+            "before": [],
+            "after": [],
+            "beforeImage": null,
+            "afterImage": null
+          }
+        },
+        "publishedAt": "2026-11-17T00:00:00.000Z",
         "_seed": true,
         "_dummy": true,
         "_notInAdmin": false
@@ -12606,7 +13564,7 @@
     ],
     "testimonials": [
       {
-        "id": 9017,
+        "id": 9022,
         "updatedAt": "2026-01-01T00:00:00.000Z",
         "createdAt": "2026-01-01T00:00:00.000Z",
         "_status": "published",
@@ -12621,7 +13579,7 @@
         "_notInAdmin": false
       },
       {
-        "id": 9018,
+        "id": 9023,
         "updatedAt": "2026-01-01T00:00:00.000Z",
         "createdAt": "2026-01-01T00:00:00.000Z",
         "_status": "published",
@@ -12629,21 +13587,6 @@
         "name": "Client name",
         "role": "Head of sales",
         "company": "Placeholder Foods",
-        "project": 9002,
-        "consentConfirmed": true,
-        "_seed": true,
-        "_dummy": true,
-        "_notInAdmin": false
-      },
-      {
-        "id": 9019,
-        "updatedAt": "2026-01-01T00:00:00.000Z",
-        "createdAt": "2026-01-01T00:00:00.000Z",
-        "_status": "published",
-        "quote": "Three spreadsheets became one screen. Our first stock audit after launch took an hour instead of a week.",
-        "name": "Client name",
-        "role": "Founder",
-        "company": "Placeholder Distributors",
         "project": 9003,
         "consentConfirmed": true,
         "_seed": true,
@@ -12651,7 +13594,22 @@
         "_notInAdmin": false
       },
       {
-        "id": 9020,
+        "id": 9024,
+        "updatedAt": "2026-01-01T00:00:00.000Z",
+        "createdAt": "2026-01-01T00:00:00.000Z",
+        "_status": "published",
+        "quote": "Three spreadsheets became one screen. Our first stock audit after launch took an hour instead of a week.",
+        "name": "Client name",
+        "role": "Founder",
+        "company": "Placeholder Distributors",
+        "project": 9005,
+        "consentConfirmed": true,
+        "_seed": true,
+        "_dummy": true,
+        "_notInAdmin": false
+      },
+      {
+        "id": 9025,
         "updatedAt": "2026-01-01T00:00:00.000Z",
         "createdAt": "2026-01-01T00:00:00.000Z",
         "_status": "published",
@@ -14589,6 +15547,33 @@
         "primaryAction": {
           "label": "GitHub",
           "url": "https://github.com/uveshm003"
+        },
+        "hero": {
+          "status": "Shipping Flutter apps since 2023",
+          "headline": "12+ Flutter apps, shipped cross-platform",
+          "text": "I architected SyncIT, which replaced five legacy apps with one Flutter product on Android, iOS and Windows. Before that I shipped 12–15 apps at a product studio and wired Flutter to delivery robots.",
+          "badges": [
+            {
+              "id": "c0ffee000000000000000229",
+              "label": "Open to roles",
+              "tone": "live",
+              "icon": null
+            },
+            {
+              "id": "c0ffee000000000000000230",
+              "label": "Flutter & native Android",
+              "tone": "plain",
+              "icon": "phone"
+            },
+            {
+              "id": "c0ffee000000000000000231",
+              "label": "Ahmedabad · remote",
+              "tone": "plain",
+              "icon": "pin"
+            }
+          ],
+          "talkTitle": "Building an app? Let’s talk.",
+          "talkText": "I’m looking for Flutter and Android roles. Email me or DM on LinkedIn."
         }
       },
       "product": {
@@ -14603,6 +15588,33 @@
         "primaryAction": {
           "label": null,
           "url": null
+        },
+        "hero": {
+          "status": "Owning products from proof of concept to release",
+          "headline": "Product calls, with the engineering to ship them",
+          "text": "I took SyncIT from proof of concept to production and replaced five legacy apps with it. At Kaymatech I built the Windows in-app purchases that opened a new revenue channel, on apps averaging a 5–6% paid conversion.",
+          "badges": [
+            {
+              "id": "c0ffee000000000000000235",
+              "label": "Open to roles",
+              "tone": "live",
+              "icon": null
+            },
+            {
+              "id": "c0ffee000000000000000236",
+              "label": "Product engineer",
+              "tone": "plain",
+              "icon": "compass"
+            },
+            {
+              "id": "c0ffee000000000000000237",
+              "label": "Ahmedabad · remote",
+              "tone": "plain",
+              "icon": "pin"
+            }
+          ],
+          "talkTitle": "Building a product? Let’s talk.",
+          "talkText": "I’m looking for product engineering roles. Email me or DM on LinkedIn."
         }
       },
       "freelance": {
@@ -14620,111 +15632,111 @@
         },
         "audience": [
           {
-            "id": "c0ffee000000000000000183",
+            "id": "c0ffee000000000000000198",
             "text": "Founders with an idea and no tech team yet"
           },
           {
-            "id": "c0ffee000000000000000184",
+            "id": "c0ffee000000000000000199",
             "text": "Startups that need a mobile app in weeks, not quarters"
           },
           {
-            "id": "c0ffee000000000000000185",
+            "id": "c0ffee000000000000000200",
             "text": "Small businesses moving off spreadsheets"
           },
           {
-            "id": "c0ffee000000000000000186",
+            "id": "c0ffee000000000000000201",
             "text": "Teams with an app nobody wants to touch"
           }
         ],
         "engagement": [
           {
-            "id": "c0ffee000000000000000187",
+            "id": "c0ffee000000000000000202",
             "title": "Talk",
             "when": "Week 0",
             "summary": "A 30-minute call about what you are building, who it is for and what done looks like.",
             "youGet": [
               {
-                "id": "c0ffee000000000000000188",
+                "id": "c0ffee000000000000000203",
                 "text": "A short written summary of the call"
               },
               {
-                "id": "c0ffee000000000000000189",
+                "id": "c0ffee000000000000000204",
                 "text": "An honest answer on whether I am the right fit"
               }
             ],
             "yourPart": "Bring the idea, any sketches, and the one thing that must work on day one."
           },
           {
-            "id": "c0ffee000000000000000190",
+            "id": "c0ffee000000000000000205",
             "title": "Plan",
             "when": "Week 1",
             "summary": "I turn the call into a scope covering the screens, the data, the integrations and what we leave for later.",
             "youGet": [
               {
-                "id": "c0ffee000000000000000191",
+                "id": "c0ffee000000000000000206",
                 "text": "A fixed scope and price"
               },
               {
-                "id": "c0ffee000000000000000192",
+                "id": "c0ffee000000000000000207",
                 "text": "A clickable flow of the main screens"
               },
               {
-                "id": "c0ffee000000000000000193",
+                "id": "c0ffee000000000000000208",
                 "text": "A week-by-week plan"
               }
             ],
             "yourPart": "Review the plan and say no to anything that is not essential."
           },
           {
-            "id": "c0ffee000000000000000194",
+            "id": "c0ffee000000000000000209",
             "title": "Build",
             "when": "Weeks 2 to 8",
             "summary": "Short cycles with a working build every week, on your phone, not in a slide deck.",
             "youGet": [
               {
-                "id": "c0ffee000000000000000195",
+                "id": "c0ffee000000000000000210",
                 "text": "A weekly demo build"
               },
               {
-                "id": "c0ffee000000000000000196",
+                "id": "c0ffee000000000000000211",
                 "text": "A shared board you can read at any time"
               },
               {
-                "id": "c0ffee000000000000000197",
+                "id": "c0ffee000000000000000212",
                 "text": "Code in your own repository"
               }
             ],
             "yourPart": "Use the weekly build and tell me what feels wrong."
           },
           {
-            "id": "c0ffee000000000000000198",
+            "id": "c0ffee000000000000000213",
             "title": "Launch",
             "when": "Release week",
             "summary": "Store listings, release builds, crash reporting and analytics, then the release itself.",
             "youGet": [
               {
-                "id": "c0ffee000000000000000199",
+                "id": "c0ffee000000000000000214",
                 "text": "Play Store and App Store releases"
               },
               {
-                "id": "c0ffee000000000000000200",
+                "id": "c0ffee000000000000000215",
                 "text": "A handover call and written notes"
               }
             ],
             "yourPart": "Own the store accounts and give the final go-ahead."
           },
           {
-            "id": "c0ffee000000000000000201",
+            "id": "c0ffee000000000000000216",
             "title": "Support",
             "when": "After launch",
             "summary": "Thirty days of fixes included, then an optional monthly plan for updates and new features.",
             "youGet": [
               {
-                "id": "c0ffee000000000000000202",
+                "id": "c0ffee000000000000000217",
                 "text": "Bug fixes for 30 days"
               },
               {
-                "id": "c0ffee000000000000000203",
+                "id": "c0ffee000000000000000218",
                 "text": "A monthly plan if you want one"
               }
             ],
@@ -14733,58 +15745,85 @@
         ],
         "principles": [
           {
-            "id": "c0ffee000000000000000204",
+            "id": "c0ffee000000000000000219",
             "title": "You own everything",
             "text": "The code, the accounts and the designs are yours from the first commit."
           },
           {
-            "id": "c0ffee000000000000000205",
+            "id": "c0ffee000000000000000220",
             "title": "Working builds, not status reports",
             "text": "Every week ends with something you can install and try."
           },
           {
-            "id": "c0ffee000000000000000206",
+            "id": "c0ffee000000000000000221",
             "title": "Fixed scope, honest estimates",
             "text": "If the scope changes, the price and the date change with it, in writing."
           },
           {
-            "id": "c0ffee000000000000000207",
+            "id": "c0ffee000000000000000222",
             "title": "Boring tech where it counts",
             "text": "Proven tools for payments, auth and data; new ideas only where they help your users."
           }
         ],
         "faq": [
           {
-            "id": "c0ffee000000000000000208",
+            "id": "c0ffee000000000000000223",
             "question": "How much does an app cost?",
             "answer": "It depends on the scope. The plan in week 1 gives you a fixed price before any build starts, and you can stop there if it doesn't fit."
           },
           {
-            "id": "c0ffee000000000000000209",
+            "id": "c0ffee000000000000000224",
             "question": "How long does it take?",
             "answer": "A focused first version usually takes six to eight weeks from the plan to the store."
           },
           {
-            "id": "c0ffee000000000000000210",
+            "id": "c0ffee000000000000000225",
             "question": "Will you sign an NDA?",
             "answer": "Yes, before the first call if you like."
           },
           {
-            "id": "c0ffee000000000000000211",
+            "id": "c0ffee000000000000000226",
             "question": "Can you work on an existing app?",
             "answer": "Yes. I start with a short audit so we both know what we are dealing with before I quote."
           },
           {
-            "id": "c0ffee000000000000000212",
+            "id": "c0ffee000000000000000227",
             "question": "Do you work with in-house developers?",
             "answer": "Often. I can lead, pair, or hand over, and I write things down so the app has an owner after I leave."
           },
           {
-            "id": "c0ffee000000000000000213",
+            "id": "c0ffee000000000000000228",
             "question": "What happens after launch?",
             "answer": "Thirty days of fixes are included. After that there is an optional monthly plan."
           }
-        ]
+        ],
+        "hero": {
+          "status": "Taking on new projects",
+          "headline": "Your app, built end to end",
+          "text": "Flutter apps for Android, iOS and desktop, the web apps and dashboards around them, and the backends they talk to. One person from the first call to the store release.",
+          "badges": [
+            {
+              "id": "c0ffee000000000000000238",
+              "label": "Available",
+              "tone": "live",
+              "icon": null
+            },
+            {
+              "id": "c0ffee000000000000000239",
+              "label": "Mobile · web · backend",
+              "tone": "plain",
+              "icon": "code"
+            },
+            {
+              "id": "c0ffee000000000000000240",
+              "label": "Ahmedabad · remote",
+              "tone": "plain",
+              "icon": "pin"
+            }
+          ],
+          "talkTitle": "Have a project in mind? Let’s talk.",
+          "talkText": "Tell me what you’re building. Email me or DM on LinkedIn."
+        }
       },
       "fullstack": {
         "enabled": true,
@@ -14799,7 +15838,34 @@
           "label": "GitHub",
           "url": "https://github.com/uveshm003"
         },
-        "demoAdminUrl": "https://mosaic-demo-admin.vercel.app"
+        "demoAdminUrl": "https://mosaic-demo-admin.vercel.app",
+        "hero": {
+          "status": "Building APIs and the apps on top since 2023",
+          "headline": "APIs, data and the apps that use them",
+          "text": "At Halma I build the Angular and NestJS platform behind our instruments, and reworked its database for 30–35% faster queries. On my own I built Mosaic, these sites and their admin, on Next.js, Payload and Postgres.",
+          "badges": [
+            {
+              "id": "c0ffee000000000000000232",
+              "label": "Open to roles",
+              "tone": "live",
+              "icon": null
+            },
+            {
+              "id": "c0ffee000000000000000233",
+              "label": "Java · Node · Postgres",
+              "tone": "plain",
+              "icon": "code"
+            },
+            {
+              "id": "c0ffee000000000000000234",
+              "label": "Ahmedabad · remote",
+              "tone": "plain",
+              "icon": "pin"
+            }
+          ],
+          "talkTitle": "Hiring for a full-stack role? Let’s talk.",
+          "talkText": "The code is the best introduction, and it’s on GitHub. Email me or DM on LinkedIn."
+        }
       },
       "_seed": true,
       "updatedAt": "2026-11-29T13:20:08.718Z",

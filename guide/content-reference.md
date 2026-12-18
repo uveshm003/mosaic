@@ -1,6 +1,6 @@
 # Content reference
 
-Everything on the site, page by page and in full. Generated on 2026-12-05 from the preview snapshot by `guide/preview/content-reference.mjs`; regenerate with `bash guide/preview/preview.sh`.
+Everything on the site, page by page and in full. Generated on 2026-12-15 from the preview snapshot by `guide/preview/content-reference.mjs`; regenerate with `bash guide/preview/preview.sh`.
 
 | Mark | Meaning |
 |---|---|
@@ -10,7 +10,7 @@ Everything on the site, page by page and in full. Generated on 2026-12-05 from t
 
 On real documents, a mark after a field means a file overrides just that field. Text written into the page code, not the admin, is marked *(in code)*. To add or replace content, copy a template from `guide/templates/` into `guide/content/`.
 
-Totals: 20 dummy documents, 0 not in the admin yet, 12 real documents with dummy or new fields.
+Totals: 25 dummy documents, 0 not in the admin yet, 12 real documents with dummy or new fields.
 
 ## You (shared by every page)
 
@@ -723,6 +723,52 @@ Full details under Flutter above.
   - Customer picks from partners who accept
   - Server-checked pricing
 
+#### A pickup shelf for library holds **[DUMMY]**
+
+In this sample case study, a neighbourhood library gives each reserved book a shelf code so readers can find it on their lunch break.
+
+- **Slug:** `dummy-library-holds`
+- **Kind:** personal
+- **Role:** Product designer and engineer
+- **Period:** Aug 2026 – Oct 2026
+- **Platforms:** web
+- **Tech:** TypeScript, PostgreSQL
+- **Demo status:** private
+- **Highlights here:**
+  - Tested the pickup flow with two readers who had reserved the same title.
+  - Moved the ready notice to the moment the librarian shelves the book.
+
+**Journey**
+
+| Stage | They | It hurts | The fix |
+|---|---|---|---|
+| Reserve | Places a hold on a book. | The catalogue gives no pickup date. | Show the branch and the expected pickup window. |
+| Collect | Looks for the book during a lunch break. | Two copies have the same cover. | Match the code in the ready notice to the slip on the reserved copy. |
+
+**Decisions**
+
+- When should a reader get the ready notice? Options: When a copy is returned / When the librarian records the shelf code. Chosen: **When the librarian records the shelf code**. A returned book can spend a whole morning on the sorting trolley.
+
+**Before and after**
+
+- At the counter: Queue to ask about a hold · Wait while staff search the trolley
+- At the shelf: Read the shelf code in the notice · Match the code and check out
+
+**Write-up**
+
+> **The missed pickup**
+>
+> In this fictional branch, a reader gets a ready notice at 9 am. At noon the book is still on the returns trolley. The librarian can see who reserved it, but the reader has already spent most of lunch in the queue.
+>
+> **Trying the change**
+>
+> The prototype prints a short code on a slip inside the book. Shelving the book triggers a message with that code and the branch address. A second reader picking up the same title gets a different code.
+>
+> **What to check in a pilot**
+>
+> Count visits where a reader with a ready notice leaves without their book. Ask staff to record whether the book was missing, shelved under another code or collected by someone else.
+>
+
 ### Teardowns
 
 #### Why lunch orders take six taps too many **[DUMMY]**
@@ -1138,6 +1184,25 @@ A web dashboard and a warehouse scanner app that replaced three spreadsheets for
 > Stock is counted daily instead of monthly, and sales see what is actually on the shelf before they promise it.
 >
 
+### Freelance writing (standalone site)
+
+#### Handing a booking tool to the front desk **[DUMMY]**
+
+`dummy-clinic-handoff` · Sept 2026 · tags: handoff, booking, client-work
+
+**Text**
+
+> This sample handover starts with the first call of a Monday morning. A patient wants to move an appointment, the usual receptionist is away and someone else has to find the booking.
+>
+> **The rehearsal**
+>
+> Give the stand-in receptionist a test calendar with two patients who share a surname. Ask them to identify the right appointment, move it to Wednesday and check which confirmation the patient receives. Every time they have to ask the developer a question, write down the step that needs work.
+>
+> **What the client keeps**
+>
+> Leave the practice calendar, a one-page guide to schedule changes and a named owner for reminder settings. The next receptionist can repeat the exercise before taking a real call.
+>
+
 ### Kind words (testimonials)
 
 - “The weekly builds meant we never had a surprise. We knew exactly where the app was every Friday, and so did our doctors.” — Client name, Operations lead, Placeholder Clinics (on Clinic booking app) **[DUMMY]**
@@ -1283,9 +1348,58 @@ Full details under Flutter above.
 
 **Architecture** (set in the admin): Customer app, Spring Boot API, MySQL, Catalogue cache, Order dispatch, Razorpay, Firebase
 
+#### A parcel import that can resume **[DUMMY]**
+
+A sample dispatch dashboard shows which rows of a courier manifest were accepted, which need attention and when it is safe to retry.
+
+- **Slug:** `dummy-courier-import`
+- **Kind:** personal
+- **Role:** API and dashboard developer
+- **Period:** Jul 2026 – Sept 2026
+- **Platforms:** web
+- **Tech:** TypeScript, PostgreSQL, Next.js
+- **Demo status:** private
+- **Highlights here:**
+  - Track each manifest from upload through validation to dispatch.
+  - Retry a corrected row without booking the other parcels twice.
+
+**Write-up**
+
+> **The interrupted upload**
+>
+> In this fictional dispatch office, a clerk uploads a manifest just before the afternoon collection. The browser loses its connection halfway through. A single success or failure message gives the clerk no way to tell which parcels have entered the queue.
+>
+> **Following one parcel**
+>
+> The upload receives a manifest ID. The worker records a result for each row using that ID and the row number. The dashboard shows accepted rows alongside the original text and the reason each rejected row failed.
+>
+> **Checking recovery**
+>
+> The review scenario uses twelve rows. Two have missing postcodes. After correcting them, the clerk resubmits the two rows and sees twelve accepted parcels under the original manifest ID.
+>
+
+### Full-stack writing (standalone site)
+
+#### What should a second upload do? **[DUMMY]**
+
+`dummy-manifest-retries` · Sept 2026 · tags: postgresql, queues, testing
+
+**Text**
+
+> A retry button is easy to draw. In this sample courier dashboard, the hard part is telling a clerk what happened to the first upload.
+>
+> **A test worth keeping**
+>
+> Give the same manifest to two workers. Pause the first after it stores a parcel and before it acknowledges the job. Let the second finish, then restart the first. The dashboard should show one booking for that row across both attempts.
+>
+> **What the clerk sees**
+>
+> The manifest keeps its original reference. Each row shows its last result, so the clerk can correct a postcode and retry just that parcel before the collection van arrives.
+>
+
 ## Brand & Marketing (`/brand/`, noindex)
 
-- Name *(in code)*: your own, Uvesh Menpur, like the portfolios. The admin's Brand settings → Name isn't shown.
+- Brand name: Menpur Studio (working name)
 - Headline *(in code)*: "Brands are promises, kept in public."
 
 ### Essays
@@ -1501,6 +1615,23 @@ Full details under Flutter above.
 > **Why it fits**
 >
 > The campaign shows the product’s whole idea in one action. No feature list needed.
+>
+
+#### The price card at the refill counter **[DUMMY]**
+
+`dummy-refill-counter` · Nov 2026 · tags: retail, packaging, signage
+
+**Text**
+
+> Round Jar is a fictional refill shop. A passer-by holding an empty coffee tin can see the price per kilo through the window. What they want to know is how much it costs to fill their tin.
+>
+> **The window**
+>
+> Put three familiar jars beside the price card. Label each with its filled weight and price. Under the smallest jar, the line reads **Bring the jar you already own.** The clerk weighs an empty container before filling it.
+>
+> **The first week**
+>
+> Try the display on alternate mornings. Record how many people bring a container to the counter and the first question each person asks. If people still ask whether their own jar is allowed, move the line onto the door.
 >
 
 ### Book notes

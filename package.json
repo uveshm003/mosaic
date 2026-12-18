@@ -19,6 +19,7 @@
     "seed:purge": "pnpm --filter @mosaic/cms seed:purge",
     "content:export": "pnpm --filter @mosaic/cms content:export",
     "preview": "pnpm --filter @mosaic/cms preview:export && pnpm --filter @mosaic/site dev",
+    "review": "MOSAIC_REVIEW_CONTENT=1 pnpm --parallel --filter @mosaic/product --filter @mosaic/freelance --filter @mosaic/fullstack --filter @mosaic/brand run dev",
     "demos:build": "node demos/flutter/build.mjs",
     "demos:check": "node demos/flutter/build.mjs check",
     "resume:export": "pnpm --filter @mosaic/resume export"
