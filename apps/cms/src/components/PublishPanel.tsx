@@ -57,7 +57,7 @@ export async function PublishPanel({ user, searchParams }: ServerProps) {
   return (
     <section style={{ marginTop: 'var(--base)' }}>
       <h2>Publish</h2>
-      <p>Exports published content, builds both sites and deploys them to uveshm003.github.io.</p>
+      <p>Exports published content, builds every site and deploys them to Vercel.</p>
       {searchParams?.published === '1' && (
         <p>
           <strong>Deploy requested.</strong> It shows up below within a few seconds; refresh to

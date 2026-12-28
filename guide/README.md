@@ -2,7 +2,7 @@
 
 My portfolio platform. This folder holds notes about the project: status, plans, runbooks and design reviews. It moved into the repo on 2026-12-04 (#68).
 
-- **Live site:** https://uveshm003.github.io (hub, Flutter, Product, Freelance, Full-stack) and `/brand/`
+- **Live site:** https://uveshmenpur-flutter.vercel.app, and `uveshmenpur-<site>.vercel.app` for `product`, `freelance`, `fullstack` and `brand`. https://uveshm003.github.io only redirects to them (`.github/scripts/redirects.mjs`)
 - **Repo:** `~/Desktop/open_source/mosaic/mosaic` (github.com/uveshm003/mosaic); this folder is `guide/` in it
 - **Design and history:** `docs/SPEC.md` (the spec), `docs/checkpoints.md` (every decision so far), `docs/decisions/` (ADRs)
 
