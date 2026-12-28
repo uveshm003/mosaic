@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: production
-      url: https://uveshm003.github.io/
+      url: https://uveshmenpur-flutter.vercel.app/
     env:
       APP_ENV: production
       # Public values for the contact form, kept as repo variables so they change without a commit.
@@ -51,49 +51,15 @@ jobs:
           cache: true
       - name: Build the Flutter demos
         run: pnpm demos:build
-      # The brand is built under /brand here, for the combined site; its own site is built again
-      # at the root before it's published.
-      - run: pnpm turbo run build --filter=@mosaic/site --filter=@mosaic/brand --filter=@mosaic/flutter --filter=@mosaic/fullstack --filter=@mosaic/product --filter=@mosaic/freelance
-        env:
-          BRAND_BASE_PATH: /brand
-      - name: Assemble the Pages site
-        run: |
-          mkdir -p dist/brand dist/flutter
-          cp -R apps/site/out/. dist/
-          cp -R apps/brand/out/. dist/brand/
-          # The hub's Flutter lab runs the same demo builds, under /flutter/demos, until it
-          # moves to its own site.
-          node demos/flutter/build.mjs rebase dist/flutter/demos /flutter/demos
-          # Without this, Pages runs Jekyll, which drops the _next folder.
-          touch dist/.nojekyll
-      # The checks that don't depend on what the content says, run on the real content before it
-      # goes live: no broken links, WCAG 2.2 AA, keyboard use, reduced motion, and the script and
-      # Lighthouse budgets.
+      - run: pnpm turbo run build --filter=@mosaic/brand --filter=@mosaic/flutter --filter=@mosaic/fullstack --filter=@mosaic/product --filter=@mosaic/freelance
       - name: Install the browser for the checks
         run: pnpm --filter @mosaic/e2e exec playwright install --with-deps chromium
-      - name: Links, accessibility, keyboard, reduced motion, the script budget and the demos
-        env:
-          EXPECT_DEMOS: '1'
-        run: |
-          rm -rf e2e/.dist
-          cp -R dist e2e/.dist
-          pnpm --filter @mosaic/e2e exec playwright test tests/crawl.spec.ts tests/a11y.spec.ts tests/keyboard.spec.ts tests/motion.spec.ts tests/budget.spec.ts tests/demos.spec.ts
-      - name: Lighthouse budgets on every page template
-        run: pnpm --filter @mosaic/e2e lighthouse
-      - name: Keep the Lighthouse reports
-        if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v7
-        with:
-          name: lighthouse-production
-          path: e2e/.lighthouseci
-          # The folder name starts with a dot, which upload-artifact skips by default.
-          include-hidden-files: true
-          if-no-files-found: ignore
-          retention-days: 30
-      - name: Publish to uveshm003.github.io
+      # The old address: every path there forwards to the same page on its standalone site.
+      - name: Publish the redirects to uveshm003.github.io
         env:
           DEPLOY_KEY: ${{ secrets.PAGES_DEPLOY_KEY }}
         run: |
+          node .github/scripts/redirects.mjs dist
           mkdir -p ~/.ssh
           printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/pages_deploy
           chmod 600 ~/.ssh/pages_deploy
@@ -148,6 +114,4 @@ jobs:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
           VERCEL_PROJECT_ID_BRAND: ${{ vars.VERCEL_PROJECT_ID_BRAND }}
-        run: |
-          pnpm --filter @mosaic/brand build
-          .github/scripts/deploy-site.sh brand
+        run: .github/scripts/deploy-site.sh brand

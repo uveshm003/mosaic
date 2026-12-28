@@ -1,19 +1,19 @@
 # Mosaic
 
-My portfolio platform, live at **[uveshm003.github.io](https://uveshm003.github.io)**. A home page leads to four portfolios (Flutter, Product, Freelance and Full-stack), each with its own design, plus a separate brand site. One monorepo builds all of them.
+My portfolio platform, live at **[uveshmenpur-flutter.vercel.app](https://uveshmenpur-flutter.vercel.app)**. Four portfolios (Flutter, Product, Freelance and Full-stack), each a site of its own with its own design, plus a separate brand site. One monorepo builds all of them.
 
-| Home                                                                                             | Flutter                                                                                         |
-| ------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------- |
-| [![Home page](docs/screenshots/hub.jpg)](https://uveshm003.github.io/)                           | [![Flutter portfolio](docs/screenshots/flutter.jpg)](https://uveshm003.github.io/flutter)       |
-| **Product**                                                                                      | **Freelance**                                                                                   |
-| [![Product portfolio](docs/screenshots/product.jpg)](https://uveshm003.github.io/product)        | [![Freelance portfolio](docs/screenshots/freelance.jpg)](https://uveshm003.github.io/freelance) |
-| **Full-stack**                                                                                   | **Brand**                                                                                       |
-| [![Full-stack portfolio](docs/screenshots/fullstack.jpg)](https://uveshm003.github.io/fullstack) | [![Brand site](docs/screenshots/brand.jpg)](https://uveshm003.github.io/brand/)                 |
+| Flutter                                                                                      | Full-stack                                                                                          |
+| -------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| [![Flutter portfolio](docs/screenshots/flutter.jpg)](https://uveshmenpur-flutter.vercel.app) | [![Full-stack portfolio](docs/screenshots/fullstack.jpg)](https://uveshmenpur-fullstack.vercel.app) |
+| **Product**                                                                                  | **Freelance**                                                                                       |
+| [![Product portfolio](docs/screenshots/product.jpg)](https://uveshmenpur-product.vercel.app) | [![Freelance portfolio](docs/screenshots/freelance.jpg)](https://uveshmenpur-freelance.vercel.app)  |
+| **Brand**                                                                                    |                                                                                                     |
+| [![Brand site](docs/screenshots/brand.jpg)](https://uveshmenpur-brand.vercel.app)            |                                                                                                     |
 
 ## What's interesting here
 
 - **Five designs, one codebase.** Each portfolio is a Next.js route group with its own fonts, theme tokens, motion and component variants, on top of shared unstyled primitives (`packages/ui`, `packages/tokens`).
-- **Edited in a CMS, served as static files.** Content is written in a local Payload admin backed by Postgres. CI exports the published content to a JSON snapshot and builds both sites as static exports for GitHub Pages, so nothing runs on a server in production. A production build refuses a snapshot that contains seed data or drafts.
+- **Edited in a CMS, served as static files.** Content is written in a local Payload admin backed by Postgres. CI exports the published content to a JSON snapshot and builds every site as a static export for Vercel, so nothing runs on a server in production. A production build refuses a snapshot that contains seed data or drafts.
 - **Schema changes are guarded.** Development syncs the schema from code; production changes only through migrations. CI fails when the schema changes without a migration, or when the generated Payload files drift.
 - **A contact form with no app server.** A Cloudflare Worker checks the origin, validates with Zod, drops honeypot hits and verifies Turnstile, then inserts as an insert-only database role and sends one notification email with every value HTML-escaped.
 - **Tested end to end, with budgets.** Every pull request builds both sites from seed data, assembles them like the deploy, then crawls and smoke-tests every portfolio with Playwright. Every page is checked against WCAG 2.2 AA with axe in light and dark, tabbed through for a visible focus ring, checked for no motion when reduced motion is asked for, and held to a 150 KB script budget, and Lighthouse runs on every page template. The deploy runs the same checks on the real content before it publishes. The Flutter web demos in the Flutter portfolio's demo lab are analyzed, tested and built in CI too.
@@ -22,11 +22,11 @@ My portfolio platform, live at **[uveshm003.github.io](https://uveshm003.github.
 flowchart LR
     Admin["Payload admin (local)"] --> DB[("Postgres")]
     DB -- "export in CI" --> Snapshot["Content snapshot"]
-    Snapshot --> Site["apps/site<br/>Next.js static export"]
+    Snapshot --> Site["apps/flutter, product, freelance, fullstack<br/>Next.js static export"]
     Snapshot --> Brand["apps/brand<br/>Next.js static export"]
-    Site --> Pages["GitHub Pages"]
-    Brand --> Pages
-    Pages -- "contact form" --> Worker["Cloudflare Worker"]
+    Site --> Vercel["Vercel"]
+    Brand --> Vercel
+    Vercel -- "contact form" --> Worker["Cloudflare Worker"]
     Worker --> DB
     Worker --> Email["Notification email"]
 ```
