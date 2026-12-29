@@ -6,6 +6,8 @@ My portfolio platform, live at **[uveshmenpur-flutter.vercel.app](https://uveshm
 | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
 | [![Flutter portfolio](docs/screenshots/flutter.jpg)](https://uveshmenpur-flutter.vercel.app) | [![Product portfolio](docs/screenshots/product.jpg)](https://uveshmenpur-product.vercel.app) |
 
+![Both sites: filtering products, opening one, switching to dark mode and the product decisions](docs/screenshots/demo.webp)
+
 ## What's interesting here
 
 - **Five designs, one codebase.** Each portfolio is a Next.js route group with its own fonts, theme tokens, motion and component variants, on top of shared unstyled primitives (`packages/ui`, `packages/tokens`).

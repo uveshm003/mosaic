@@ -2,6 +2,7 @@ import { Analytics, RichText } from '@mosaic/ui'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { CopyText } from '../components/CopyText'
+import { drawing } from '../components/Drawings'
 import { SkipLink } from '../components/Frame'
 import { ProductList, type ProductRow } from '../components/ProductList'
 import { ThemeToggle } from '../components/ThemeToggle'
@@ -22,6 +23,7 @@ import {
   type ProjectView,
 } from '../content'
 import { MARK_LEVELS } from '../mark'
+import { projectMedia } from '../media'
 import type { SiteConfig } from '../site'
 import { themeScript } from '../theme'
 import { PersonJsonLd } from './Home'
@@ -167,6 +169,8 @@ const row = (project: ProjectView, aside: string | null): ProductRow => ({
   links: cardLinks(project, '')
     .filter((l) => l.kind !== 'page')
     .map((l) => ({ label: l.kind === 'live' ? 'Product page' : l.label, href: l.href })),
+  drawing: drawing(project.slug),
+  media: projectMedia[project.slug],
 })
 
 /** A whole portfolio on one page. `children` go between Skills and Education. */
@@ -273,6 +277,9 @@ export function OnePage({ site, children }: { site: SiteConfig; children?: React
 
       {products.length > 0 && (
         <Block id="products" title="Products I've worked on">
+          <p className="-mt-2 mb-4 text-[14.5px] text-muted-foreground">
+            The pictures are simple drawings, not screenshots of the products.
+          </p>
           <ProductList filter rows={products.map((p) => row(p, p.role))} />
         </Block>
       )}

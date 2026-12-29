@@ -3,8 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "next dev --port 3011",
-    "build": "next build && mosaic-prune-not-found out",
+    "dev": "pnpm run media && next dev --port 3011",
+    "media": "mkdir -p public/work && cp -R ../../packages/web/media/. public/work",
+    "build": "pnpm run media && next build && mosaic-prune-not-found out",
     "lint": "eslint .",
     "typecheck": "tsc",
     "test": "vitest run --passWithNoTests"
