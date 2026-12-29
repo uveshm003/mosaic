@@ -66,14 +66,24 @@ const heroField: Field = {
     {
       name: 'status',
       type: 'text',
-      admin: { description: 'The small line after the green dot, e.g. "Shipping Flutter apps".' },
+      admin: {
+        description:
+          'The small line after the green dot. On a one-page site, the line under Skills.',
+      },
     },
     {
       name: 'headline',
       type: 'text',
       admin: { description: 'The big line. Defaults to the tagline.' },
     },
-    { name: 'text', type: 'textarea', admin: { description: 'One or two sentences under it.' } },
+    {
+      name: 'text',
+      type: 'textarea',
+      admin: {
+        description:
+          'One or two sentences under it. On a one-page site, the About bullets, one per line.',
+      },
+    },
     {
       name: 'badges',
       type: 'array',

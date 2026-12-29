@@ -11,36 +11,35 @@ if (!out) throw new Error('Usage: redirects.mjs <out-dir>')
 
 const site = (name) => `https://uveshmenpur-${name}.vercel.app`
 const flutter = site('flutter')
-const fullstack = site('fullstack')
 const product = site('product')
-const freelance = site('freelance')
-const brand = site('brand')
 
-// Every page the old site had, by file name. Pages serves `a/b.html` at `/a/b`.
+// Every page the old site had, by file name. Pages serves `a/b.html` at `/a/b`. The Full-stack,
+// Freelance and Brand sites are offline (ADR 0006), so their pages go to the Flutter site, and
+// each project is now a row on its site's one page.
 const pages = {
   'index.html': flutter,
   'flutter.html': flutter,
   'flutter/lab.html': `${flutter}/lab`,
-  'fullstack.html': fullstack,
+  'fullstack.html': flutter,
   'product.html': product,
-  'freelance.html': freelance,
-  'brand/index.html': brand,
-  'brand/concepts.html': `${brand}/concepts`,
-  'brand/concepts/speakup-campaign.html': `${brand}/concepts/speakup-campaign`,
-  'brand/essays.html': `${brand}/essays`,
-  'brand/essays/engineers-and-brand.html': `${brand}/essays/engineers-and-brand`,
-  'brand/essays/starting-with-ideas.html': `${brand}/essays/starting-with-ideas`,
+  'freelance.html': flutter,
+  'brand/index.html': flutter,
+  'brand/concepts.html': flutter,
+  'brand/concepts/speakup-campaign.html': flutter,
+  'brand/essays.html': flutter,
+  'brand/essays/engineers-and-brand.html': flutter,
+  'brand/essays/starting-with-ideas.html': flutter,
   // Anything else. Pages serves this with a 404 status.
   '404.html': flutter,
 }
 for (const slug of ['syncit', 'anchor', 'quickserve', 'speakup', 'odigo'])
-  pages[`flutter/${slug}.html`] = `${flutter}/projects/${slug}`
+  pages[`flutter/${slug}.html`] = flutter
 for (const demo of ['animations', 'dashboard', 'state', 'game'])
   pages[`flutter/demos/${demo}/index.html`] = `${flutter}/lab/${demo}`
 for (const slug of ['mosaic', 'atomic-dev-tools', 'quickserve'])
-  pages[`fullstack/${slug}.html`] = `${fullstack}/projects/${slug}`
+  pages[`fullstack/${slug}.html`] = flutter
 for (const slug of ['anchor', 'syncit', 'odigo', 'dasher', 'speakup', 'quickserve'])
-  pages[`product/case-studies/${slug}.html`] = `${product}/projects/${slug}`
+  pages[`product/case-studies/${slug}.html`] = product
 
 const html = (to) => `<!doctype html>
 <html lang="en">

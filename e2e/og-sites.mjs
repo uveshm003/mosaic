@@ -29,7 +29,7 @@ const sites = [
     host: 'uveshmenpur-flutter.vercel.app',
     role: 'Flutter & Android Engineer',
     tagline:
-      'Flutter across Android, iOS, Windows and macOS, with native Android in Kotlin and Jetpack Compose.',
+      'Flutter engineer building cross-platform apps for mobile, desktop and web, with native Android experience.',
     chips: ['Flutter', 'Dart', 'Kotlin', 'BLE'],
   },
   {
@@ -42,10 +42,10 @@ const sites = [
   {
     app: 'product',
     host: 'uveshmenpur-product.vercel.app',
-    role: 'Product Engineer',
+    role: 'Software Engineer, Product',
     tagline:
-      'Taking products from proof of concept to release: the product calls, and the engineering to ship them.',
-    chips: ['Monetization', 'Scoping', 'Flutter', 'Releases'],
+      'Software engineer moving into product management, with 3+ years of building mobile and desktop products.',
+    chips: ['Requirements', 'User flows', 'Flutter', 'Releases'],
   },
   {
     app: 'freelance',

@@ -51,7 +51,7 @@ jobs:
           cache: true
       - name: Build the Flutter demos
         run: pnpm demos:build
-      - run: pnpm turbo run build --filter=@mosaic/brand --filter=@mosaic/flutter --filter=@mosaic/fullstack --filter=@mosaic/product --filter=@mosaic/freelance
+      - run: pnpm turbo run build --filter=@mosaic/flutter --filter=@mosaic/product
       - name: Install the browser for the checks
         run: pnpm --filter @mosaic/e2e exec playwright install --with-deps chromium
       # The old address: every path there forwards to the same page on its standalone site.
@@ -87,13 +87,6 @@ jobs:
           VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
           VERCEL_PROJECT_ID_FLUTTER: ${{ vars.VERCEL_PROJECT_ID_FLUTTER }}
         run: .github/scripts/deploy-site.sh flutter
-      - name: Full-stack site (uveshmenpur-fullstack.vercel.app)
-        if: ${{ !cancelled() }}
-        env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-          VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
-          VERCEL_PROJECT_ID_FULLSTACK: ${{ vars.VERCEL_PROJECT_ID_FULLSTACK }}
-        run: .github/scripts/deploy-site.sh fullstack
       - name: Product site (uveshmenpur-product.vercel.app)
         if: ${{ !cancelled() }}
         env:
@@ -101,17 +94,13 @@ jobs:
           VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
           VERCEL_PROJECT_ID_PRODUCT: ${{ vars.VERCEL_PROJECT_ID_PRODUCT }}
         run: .github/scripts/deploy-site.sh product
-      - name: Freelance site (uveshmenpur-freelance.vercel.app)
+      # Offline since 2026-12-29 (ADR 0006): their addresses forward to the Flutter site.
+      - name: Forward the Full-stack, Freelance and Brand addresses
         if: ${{ !cancelled() }}
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID_FULLSTACK: ${{ vars.VERCEL_PROJECT_ID_FULLSTACK }}
           VERCEL_PROJECT_ID_FREELANCE: ${{ vars.VERCEL_PROJECT_ID_FREELANCE }}
-        run: .github/scripts/deploy-site.sh freelance
-      - name: Brand site (uveshmenpur-brand.vercel.app)
-        if: ${{ !cancelled() }}
-        env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-          VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
           VERCEL_PROJECT_ID_BRAND: ${{ vars.VERCEL_PROJECT_ID_BRAND }}
-        run: .github/scripts/deploy-site.sh brand
+        run: .github/scripts/forward-site.sh fullstack freelance brand

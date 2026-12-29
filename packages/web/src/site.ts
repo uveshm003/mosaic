@@ -14,6 +14,8 @@ export interface SiteConfig {
   role: string
   description: string
   footer: string
+  /** The resume PDF in the app's public folder. */
+  resumePdf?: string
   /** The Spotify Worker; the strip stays out until it's set. */
   spotify: string | null
 }

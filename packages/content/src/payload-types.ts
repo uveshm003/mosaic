@@ -246,6 +246,9 @@ export interface Project {
            * Must match one option.
            */
           chosen?: string | null;
+          /**
+           * For a table on the Product site, one "Label: text" line each: Situation, Problem, Suggestion, Result.
+           */
           why?: string | null;
           id?: string | null;
         }[]
@@ -526,6 +529,9 @@ export interface Post {
            * Must match one option.
            */
           chosen?: string | null;
+          /**
+           * For a table on the Product site, one "Label: text" line each: Situation, Problem, Suggestion, Result.
+           */
           why?: string | null;
           id?: string | null;
         }[]
@@ -1461,7 +1467,7 @@ export interface Profile {
      */
     hero?: {
       /**
-       * The small line after the green dot, e.g. "Shipping Flutter apps".
+       * The small line after the green dot. On a one-page site, the line under Skills.
        */
       status?: string | null;
       /**
@@ -1469,7 +1475,7 @@ export interface Profile {
        */
       headline?: string | null;
       /**
-       * One or two sentences under it.
+       * One or two sentences under it. On a one-page site, the About bullets, one per line.
        */
       text?: string | null;
       /**
@@ -1511,7 +1517,7 @@ export interface Profile {
      */
     hero?: {
       /**
-       * The small line after the green dot, e.g. "Shipping Flutter apps".
+       * The small line after the green dot. On a one-page site, the line under Skills.
        */
       status?: string | null;
       /**
@@ -1519,7 +1525,7 @@ export interface Profile {
        */
       headline?: string | null;
       /**
-       * One or two sentences under it.
+       * One or two sentences under it. On a one-page site, the About bullets, one per line.
        */
       text?: string | null;
       /**
@@ -1561,7 +1567,7 @@ export interface Profile {
      */
     hero?: {
       /**
-       * The small line after the green dot, e.g. "Shipping Flutter apps".
+       * The small line after the green dot. On a one-page site, the line under Skills.
        */
       status?: string | null;
       /**
@@ -1569,7 +1575,7 @@ export interface Profile {
        */
       headline?: string | null;
       /**
-       * One or two sentences under it.
+       * One or two sentences under it. On a one-page site, the About bullets, one per line.
        */
       text?: string | null;
       /**
@@ -1611,7 +1617,7 @@ export interface Profile {
      */
     hero?: {
       /**
-       * The small line after the green dot, e.g. "Shipping Flutter apps".
+       * The small line after the green dot. On a one-page site, the line under Skills.
        */
       status?: string | null;
       /**
@@ -1619,7 +1625,7 @@ export interface Profile {
        */
       headline?: string | null;
       /**
-       * One or two sentences under it.
+       * One or two sentences under it. On a one-page site, the About bullets, one per line.
        */
       text?: string | null;
       /**
@@ -1714,7 +1720,7 @@ export interface Profile {
      */
     hero?: {
       /**
-       * The small line after the green dot, e.g. "Shipping Flutter apps".
+       * The small line after the green dot. On a one-page site, the line under Skills.
        */
       status?: string | null;
       /**
@@ -1722,7 +1728,7 @@ export interface Profile {
        */
       headline?: string | null;
       /**
-       * One or two sentences under it.
+       * One or two sentences under it. On a one-page site, the About bullets, one per line.
        */
       text?: string | null;
       /**

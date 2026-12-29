@@ -37,5 +37,32 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/projects",
+      "destination": "/#products",
+      "permanent": false
+    },
+    {
+      "source": "/projects/:path*",
+      "destination": "/#products",
+      "permanent": false
+    },
+    {
+      "source": "/blogs",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/blogs/:path*",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/resume",
+      "destination": "/uvesh-menpur-resume.pdf",
+      "permanent": false
+    }
   ]
 }

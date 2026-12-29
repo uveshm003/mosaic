@@ -23,7 +23,7 @@ export function ExperimentPreview({ kind }: { kind: Experiment['kind'] }) {
             <span className="text-emerald-400">▸</span> SyncIT
           </p>
           <p className="text-neutral-400">
-            <span className="text-emerald-400">▸</span> Anchor
+            <span className="text-emerald-400">▸</span> Dasher
           </p>
           <p>
             <span className="text-emerald-400">❯</span>{' '}

@@ -15,6 +15,8 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
   --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary, #fff);
+  --color-primary-soft: var(--primary-soft, var(--muted));
   /* Each app loads Geist Mono with next/font and sets --font-geist-mono on <html>. */
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
   /* Names the shared rich-text renderer (packages/ui) uses. */
@@ -56,6 +58,59 @@
   --contrib-3: #26a641;
   --contrib-4: #39d353;
   color-scheme: dark;
+}
+
+/* The one-page look of the Flutter and Product sites (views/OnePage.tsx): green on a quiet
+   page, one column, plain hairlines. Pages built from the older kit, like the Lab, follow. */
+.one-page {
+  --background: #fbfcfa;
+  --foreground: #131a15;
+  --body: #3b463e;
+  --card: #ffffff;
+  --muted: #f2f5f1;
+  --muted-foreground: #5f6b62;
+  --border: #dce2dc;
+  --primary: #137a34;
+  --primary-soft: #e6f5ea;
+  --on-primary: #ffffff;
+}
+.one-page.dark {
+  --background: #0c0f0d;
+  --foreground: #eef2ee;
+  --body: #bcc5be;
+  --card: #121613;
+  --muted: #121613;
+  --muted-foreground: #8a958d;
+  --border: #232a25;
+  --primary: #3ddc68;
+  --primary-soft: #12281a;
+  --on-primary: #06210e;
+}
+.one-page body {
+  color: var(--body);
+  transition: none;
+}
+/* Side, column, side = 2 : 5 : 2 on a wide window; never narrower than a readable 704px. */
+.one-page .column,
+.one-page main:not(.column) {
+  width: min(100% - 2.5rem, max(704px, 100% * 5 / 9));
+  max-width: none;
+  margin-inline: auto;
+}
+.one-page main:not(.column) {
+  border: 0;
+}
+.one-page .border-dashed {
+  border-style: solid;
+}
+.one-page .hatch,
+.one-page [data-rule] {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .one-page {
+    scroll-behavior: smooth;
+  }
 }
 
 html {

@@ -15,6 +15,19 @@ export interface ProductCanvas {
   } | null
 }
 
+/** "Label: text" lines as table rows; empty unless every line has a label. */
+export function caseRows(why: string | null): { label: string; text: string }[] {
+  const lines = (why ?? '')
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean)
+  const rows = lines.flatMap((line) => {
+    const match = /^([A-Z][a-z]+): (.+)$/.exec(line)
+    return match?.[1] && match[2] ? [{ label: match[1], text: match[2] }] : []
+  })
+  return rows.length === lines.length ? rows : []
+}
+
 type CanvasSource = NonNullable<Project['canvas']> | NonNullable<Post['canvas']>
 
 export function canvasOf(
