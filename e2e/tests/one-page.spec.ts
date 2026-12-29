@@ -37,3 +37,24 @@ test('the resume is a PDF this site serves', async ({ page, request }) => {
   expect(response.status()).toBe(200)
   expect((await response.body()).subarray(0, 5).toString()).toBe('%PDF-')
 })
+
+test('project videos and screenshots load, and nothing plays by itself', async ({
+  page,
+  request,
+}) => {
+  await page.goto('/')
+  const videos = page.locator('#projects video')
+  test.skip((await videos.count()) === 0, 'No recorded projects yet')
+  for (const video of await videos.all()) {
+    await expect(video).toBeVisible()
+    await expect(video).toHaveJSProperty('paused', true)
+    const src = (await video.locator('source').getAttribute('src')) ?? ''
+    expect((await request.get(src)).status(), src).toBe(200)
+    const poster = (await video.getAttribute('poster')) ?? ''
+    expect((await request.get(poster)).status(), poster).toBe(200)
+  }
+  for (const image of await page.locator('#projects img').all()) {
+    await image.scrollIntoViewIfNeeded()
+    await expect(image).not.toHaveJSProperty('naturalWidth', 0)
+  }
+})

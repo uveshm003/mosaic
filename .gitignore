@@ -17,6 +17,9 @@ apps/cms/media/
 packages/content/snapshot/
 apps/*/public/media/
 
+# Project videos and screenshots, copied from packages/web/media by the build
+apps/*/public/work/
+
 # Flutter
 demos/flutter/**/.dart_tool/
 demos/flutter/**/build/

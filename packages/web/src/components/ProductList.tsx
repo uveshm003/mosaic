@@ -1,7 +1,8 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { cn } from '../cn'
+import type { ProjectMedia } from '../media'
 
 export interface ProductRow {
   slug: string
@@ -13,9 +14,61 @@ export interface ProductRow {
   highlights: string[]
   tech: string[]
   links: { label: string; href: string }[]
+  drawing: ReactNode
+  media: ProjectMedia | undefined
 }
 
-/** Products as rows that open for the details. With `filter`, picking a platform dims the rest. */
+/** The video first, then the screenshots, all the same size. Nothing plays by itself. */
+function Media({ media }: { media: ProjectMedia }) {
+  const [width, height] = media.size
+  const frame = 'h-auto w-full rounded-lg border border-border bg-muted'
+  return (
+    <div>
+      <div
+        className={cn(
+          'grid gap-2.5',
+          height > width ? 'grid-cols-2 sm:grid-cols-4' : 'sm:grid-cols-2',
+        )}
+      >
+        <video
+          controls
+          muted
+          loop
+          playsInline
+          preload="none"
+          width={width}
+          height={height}
+          poster={media.video.poster}
+          aria-label={media.video.label}
+          className={cn(
+            frame,
+            // The browser's own controls take the focus, so :focus-visible never matches here.
+            'outline-primary focus-within:outline-2 focus-within:outline-offset-2 focus:outline-2',
+          )}
+        >
+          <source src={media.video.src} type="video/mp4" />
+        </video>
+        {media.shots.map((shot) => (
+          // eslint-disable-next-line @next/next/no-img-element -- static export, already sized
+          <img
+            key={shot.src}
+            src={shot.src}
+            alt={shot.alt}
+            width={width}
+            height={height}
+            loading="lazy"
+            decoding="async"
+            className={frame}
+          />
+        ))}
+      </div>
+      {media.note && <p className="mt-1.5 text-[13.5px] text-muted-foreground">{media.note}</p>}
+    </div>
+  )
+}
+
+/** Products as rows that open for the details; the ones with a video start open. With `filter`,
+    picking a platform dims the rest. */
 export function ProductList({ rows, filter = false }: { rows: ProductRow[]; filter?: boolean }) {
   const [picked, setPicked] = useState('All')
   const order = ['Android', 'iOS', 'Windows', 'macOS', 'Linux', 'Web']
@@ -49,29 +102,34 @@ export function ProductList({ rows, filter = false }: { rows: ProductRow[]; filt
             <details
               key={row.slug}
               id={row.slug}
+              open={row.media !== undefined}
               data-dimmed={off || undefined}
               className={cn('group scroll-mt-20 transition-opacity', off && 'opacity-35')}
             >
-              <summary className="grid cursor-pointer list-none grid-cols-[1fr_auto] gap-x-4 gap-y-0.5 py-4 focus-visible:outline-2 focus-visible:outline-primary [&::-webkit-details-marker]:hidden">
-                <h3 className="text-[16.5px] font-semibold text-foreground group-hover:text-primary">
-                  {row.title}
-                </h3>
-                <span className="text-right text-sm text-muted-foreground">{row.aside}</span>
-                <p className="text-pretty">{row.summary}</p>
-                <span
-                  aria-hidden
-                  className="justify-self-end text-xl leading-tight text-muted-foreground"
-                >
-                  <span className="group-open:hidden">+</span>
-                  <span className="hidden group-open:inline">–</span>
-                </span>
-                {filter && row.platforms.length > 0 && (
-                  <span className="col-span-2 text-[13.5px] text-muted-foreground">
-                    {row.platforms.join(', ')}
+              <summary className="flex cursor-pointer list-none flex-col gap-x-4 gap-y-3 py-4 sm:flex-row focus-visible:outline-2 focus-visible:outline-primary [&::-webkit-details-marker]:hidden">
+                {row.drawing && <span className="w-32 shrink-0 sm:pt-1">{row.drawing}</span>}
+                <div className="grid w-full min-w-0 flex-1 grid-cols-[1fr_auto] gap-x-4 gap-y-0.5">
+                  <h3 className="text-[16.5px] font-semibold text-foreground group-hover:text-primary">
+                    {row.title}
+                  </h3>
+                  <span className="text-right text-sm text-muted-foreground">{row.aside}</span>
+                  <p className="text-pretty max-sm:col-span-2">{row.summary}</p>
+                  <span
+                    aria-hidden
+                    className="col-start-2 justify-self-end text-xl leading-tight text-muted-foreground max-sm:order-last"
+                  >
+                    <span className="group-open:hidden">+</span>
+                    <span className="hidden group-open:inline">–</span>
                   </span>
-                )}
+                  {filter && row.platforms.length > 0 && (
+                    <span className="text-[13.5px] text-muted-foreground sm:col-span-2">
+                      {row.platforms.join(', ')}
+                    </span>
+                  )}
+                </div>
               </summary>
               <div className="space-y-2.5 pb-5">
+                {row.media && <Media media={row.media} />}
                 {row.highlights.length > 0 && (
                   <ul className="list-disc space-y-1 pl-5 marker:text-muted-foreground">
                     {row.highlights.map((h) => (
