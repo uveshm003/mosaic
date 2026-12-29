@@ -15,7 +15,7 @@ export function Frame({ children }: { children: ReactNode }) {
 /** A dashed line across the whole window, at this point in the column. */
 export function Rule() {
   return (
-    <div aria-hidden className="pointer-events-none relative z-30 h-0 w-full shrink-0">
+    <div aria-hidden data-rule className="pointer-events-none relative z-30 h-0 w-full shrink-0">
       <div className="absolute top-0 left-1/2 w-screen max-w-none -translate-x-1/2 border-t-2 border-dashed border-border" />
     </div>
   )

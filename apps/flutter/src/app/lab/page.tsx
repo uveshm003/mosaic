@@ -20,7 +20,7 @@ export default function Lab() {
     <Frame>
       <PageHead icon={<FlaskConical />} title="Flutter Lab" caption={caption} />
       <Hatch />
-      <div className="grid w-full grid-cols-1 sm:grid-cols-2">
+      <div className="grid w-full grid-cols-1 border-t border-border sm:grid-cols-2">
         {experiments.map((e, i) => (
           <LabCard
             level={2}
@@ -32,7 +32,7 @@ export default function Lab() {
             tags={[e.tag, `${String(e.shows.length)} parts`]}
             image={posterOf(e)}
             preview={<ExperimentPreview kind={e.kind} />}
-            className={`border-b-2 border-dashed border-border ${i % 2 === 0 ? 'sm:border-r-2' : ''}`}
+            className={`border-b border-border ${i % 2 === 0 ? 'sm:border-r' : ''}`}
           />
         ))}
       </div>

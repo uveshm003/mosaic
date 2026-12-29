@@ -10,7 +10,7 @@ import type { Badge } from '../components/Hero'
 import type { Role } from '../components/Experience'
 import type { CardLink } from '../components/ProjectCard'
 import type { RibbonTone } from '../components/Ribbon'
-import { architectureOf, canvasOf, type Architecture, type ProductCanvas } from './canvas'
+import { architectureOf, canvasOf, caseRows, type Architecture, type ProductCanvas } from './canvas'
 import {
   freelanceWordsOf,
   quotesOf,
@@ -88,6 +88,8 @@ export interface Hero {
   tagline: string | null
   status: string | null
   headline: string
+  /** The text's lines: the About bullets on a one-page site. */
+  lines: string[]
   text: string | null
   badges: Badge[]
   talkTitle: string
@@ -103,6 +105,10 @@ export function hero(key: ListingProfileKey): Hero {
     tagline: settings?.tagline ?? null,
     status: h?.status ?? null,
     headline: h?.headline ?? settings?.tagline ?? '',
+    lines: (h?.text ?? '')
+      .split('\n')
+      .map((line) => line.trim())
+      .filter(Boolean),
     text: h?.text ?? null,
     badges: (h?.badges ?? []).map((b) => ({ label: b.label, tone: b.tone, icon: b.icon ?? null })),
     talkTitle: h?.talkTitle ?? 'Building something? Let’s talk.',
@@ -182,6 +188,35 @@ export function projectsFor(profile: ListingProfileKey): ProjectView[] {
 
 export function projectFor(profile: ListingProfileKey, slug: string): ProjectView | null {
   return projectsFor(profile).find((project) => project.slug === slug) ?? null
+}
+
+/** The one-page sites' lists: products from work, then personal projects. */
+export function productsAndProjects(profile: ListingProfileKey) {
+  const all = projectsFor(profile)
+  return {
+    products: all.filter((p) => p.kind === 'work'),
+    personal: all.filter((p) => p.kind === 'personal' || p.kind === 'freelance'),
+    // One entry of this kind, whose body is the Open source paragraph.
+    openSource: all.find((p) => p.kind === 'open-source' && Boolean(p.body)) ?? null,
+  }
+}
+
+export interface CaseTable {
+  title: string
+  rows: { label: string; text: string }[]
+}
+
+/**
+ * Product decisions written as labelled lines ("Situation: ...") in a decision's "why".
+ * A decision without them belongs to the older canvas and is left out.
+ */
+export function caseTables(profile: ListingProfileKey): CaseTable[] {
+  return projectsFor(profile).flatMap((p) =>
+    (p.canvas?.decisions ?? []).flatMap((d) => {
+      const rows = caseRows(d.why)
+      return rows.length > 0 ? [{ title: d.question, rows }] : []
+    }),
+  )
 }
 
 /** The ribbon on a project card: what a visitor can do with it, or where it was built. */
@@ -269,6 +304,12 @@ export function roles(variant: ResumeVariant): Role[] {
         .map((h) => h.text),
     }))
 }
+
+/** The resume's languages line. */
+export const languages = () => snapshot().globals.person.resume?.languages ?? null
+
+/** Schools in a resume variant. */
+export const schools = (variant: ResumeVariant) => resume(variant).schools
 
 /** Whole years since the first role started, for "3+ years". */
 export function yearsOfExperience(variant: ResumeVariant): number {

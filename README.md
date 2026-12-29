@@ -1,14 +1,10 @@
 # Mosaic
 
-My portfolio platform, live at **[uveshmenpur-flutter.vercel.app](https://uveshmenpur-flutter.vercel.app)**. Four portfolios (Flutter, Product, Freelance and Full-stack), each a site of its own with its own design, plus a separate brand site. One monorepo builds all of them.
+My portfolio platform, live at **[uveshmenpur-flutter.vercel.app](https://uveshmenpur-flutter.vercel.app)**. The Flutter and Product portfolios are public, one page each. Full-stack, Freelance and Brand sites are in the repo but offline ([ADR 0006](docs/decisions/0006-two-one-page-sites.md)). One monorepo builds all of them.
 
-| Flutter                                                                                      | Full-stack                                                                                          |
-| -------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| [![Flutter portfolio](docs/screenshots/flutter.jpg)](https://uveshmenpur-flutter.vercel.app) | [![Full-stack portfolio](docs/screenshots/fullstack.jpg)](https://uveshmenpur-fullstack.vercel.app) |
-| **Product**                                                                                  | **Freelance**                                                                                       |
-| [![Product portfolio](docs/screenshots/product.jpg)](https://uveshmenpur-product.vercel.app) | [![Freelance portfolio](docs/screenshots/freelance.jpg)](https://uveshmenpur-freelance.vercel.app)  |
-| **Brand**                                                                                    |                                                                                                     |
-| [![Brand site](docs/screenshots/brand.jpg)](https://uveshmenpur-brand.vercel.app)            |                                                                                                     |
+| **Flutter**                                                                                  | **Product**                                                                                  |
+| -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| [![Flutter portfolio](docs/screenshots/flutter.jpg)](https://uveshmenpur-flutter.vercel.app) | [![Product portfolio](docs/screenshots/product.jpg)](https://uveshmenpur-product.vercel.app) |
 
 ## What's interesting here
 
@@ -39,24 +35,24 @@ The rest of this README covers working on the repository.
 
 ### Layout
 
-| Path               | What                                                           |
-| ------------------ | -------------------------------------------------------------- |
-| `apps/site`        | Personal site: root page and profiles (Next.js static export)  |
-| `apps/flutter`     | Standalone Flutter site, `uveshmenpur-flutter.vercel.app`      |
-| `apps/fullstack`   | Standalone Full-stack site, `uveshmenpur-fullstack.vercel.app` |
-| `apps/product`     | Standalone Product site, `uveshmenpur-product.vercel.app`      |
-| `apps/freelance`   | Standalone Freelance site, `uveshmenpur-freelance.vercel.app`  |
-| `apps/brand`       | Standalone Brand site, `uveshmenpur-brand.vercel.app`          |
-| `apps/cms`         | Payload admin (Phase 1)                                        |
-| `workers/contact`  | Contact form Worker                                            |
-| `demos/flutter`    | Flutter web demos (Phase 2)                                    |
-| `packages/content` | Collections, schemas and the content snapshot                  |
-| `packages/ui`      | Unstyled primitives shared by both sites                       |
-| `packages/web`     | The standalone sites' design kit and content readers           |
-| `packages/tokens`  | Theme tokens per profile and for the brand                     |
-| `packages/seed`    | Seed data and purge                                            |
-| `packages/resume`  | Resume export                                                  |
-| `packages/config`  | Shared TypeScript and ESLint config                            |
+| Path               | What                                                          |
+| ------------------ | ------------------------------------------------------------- |
+| `apps/site`        | Personal site: root page and profiles (Next.js static export) |
+| `apps/flutter`     | Standalone Flutter site, `uveshmenpur-flutter.vercel.app`     |
+| `apps/fullstack`   | Standalone Full-stack site, offline                           |
+| `apps/product`     | Standalone Product site, `uveshmenpur-product.vercel.app`     |
+| `apps/freelance`   | Standalone Freelance site, offline                            |
+| `apps/brand`       | Standalone Brand site, offline                                |
+| `apps/cms`         | Payload admin (Phase 1)                                       |
+| `workers/contact`  | Contact form Worker                                           |
+| `demos/flutter`    | Flutter web demos (Phase 2)                                   |
+| `packages/content` | Collections, schemas and the content snapshot                 |
+| `packages/ui`      | Unstyled primitives shared by both sites                      |
+| `packages/web`     | The standalone sites' design kit and content readers          |
+| `packages/tokens`  | Theme tokens per profile and for the brand                    |
+| `packages/seed`    | Seed data and purge                                           |
+| `packages/resume`  | Resume export                                                 |
+| `packages/config`  | Shared TypeScript and ESLint config                           |
 
 ### Commands
 

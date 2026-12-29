@@ -124,7 +124,14 @@ export const productCanvasField: Field = {
           fields: [{ name: 'text', type: 'text', required: true }],
         },
         { name: 'chosen', type: 'text', admin: { description: 'Must match one option.' } },
-        { name: 'why', type: 'textarea' },
+        {
+          name: 'why',
+          type: 'textarea',
+          admin: {
+            description:
+              'For a table on the Product site, one "Label: text" line each: Situation, Problem, Suggestion, Result.',
+          },
+        },
       ],
     },
     {

@@ -28,6 +28,12 @@ test('every page is reachable from the home page, with no broken links, anchors 
     if (seen.has(current)) continue
     seen.add(current)
     errors.length = 0
+    // A PDF downloads instead of opening, so ask for it without navigating.
+    if (current.endsWith('.pdf')) {
+      const status = (await page.request.get(current)).status()
+      if (status !== 200) problems.push(`${current} → ${String(status)}`)
+      continue
+    }
     const response = await page.goto(current, { waitUntil: 'networkidle' })
     if (response?.status() !== 200) {
       problems.push(`${current} → ${String(response?.status())}`)

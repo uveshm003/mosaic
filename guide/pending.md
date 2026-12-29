@@ -36,6 +36,7 @@ In order. Checked on 2026-12-14. The ₹0 plan and what each step needs are in [
 
 ## Done
 
+- 2026-12-29: Flutter and Product are one page each, with the new text. Full-stack, Freelance and Brand are offline, so their items above wait (ADR 0006).
 - 2026-12-03: one look across every portfolio is live (#67, Paper and Navy): shared palette, type and components,
   a shared top bar, important content first, Flutter's terminal, playground and demos on /flutter/lab. #65 closed as
   superseded.

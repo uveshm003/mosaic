@@ -19,4 +19,5 @@ export {
   projectParams,
 } from './Projects'
 export { ResumeView, resumeMetadata } from './Resume'
+export { OnePage, OnePageShell } from './OnePage'
 export { SiteShell } from './SiteShell'

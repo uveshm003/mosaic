@@ -50,10 +50,12 @@ export default async function Experiment({ params }: Props) {
           headline: site.role,
           location: person.location ?? '',
           about: paragraphs(about),
-          projects: projectsFor('flutter').map((p) => ({
-            title: p.title,
-            href: `/projects/${p.slug}`,
-          })),
+          projects: projectsFor('flutter')
+            .filter((p) => p.kind !== 'open-source')
+            .map((p) => ({
+              title: p.title,
+              href: `/#${p.slug}`,
+            })),
           skills: skillGroups('flutter').flatMap((g) => g.items.map((s) => s.name)),
           experience: roles('flutter').map((r) => `${r.title} @ ${r.employer}`),
           links: [
