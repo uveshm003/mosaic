@@ -17,27 +17,29 @@ export const projectMedia: Partial<Record<string, ProjectMedia>> = {
     video: {
       src: '/work/speakup/demo.mp4',
       poster: '/work/speakup/home.webp',
-      label: 'SpeakUp: picking a topic, drawing a card and practising against the timer',
+      label:
+        'SpeakUp: reading the notes on a topic, speaking for 30 seconds and seeing it in Progress',
     },
     shots: [
-      { src: '/work/speakup/card.webp', alt: 'A topic card, with its guide and vocabulary' },
-      { src: '/work/speakup/guide.webp', alt: 'The short guide for a topic' },
+      { src: '/work/speakup/notes.webp', alt: 'The talking points for a topic' },
       {
         src: '/work/speakup/timer.webp',
-        alt: 'Practising against the timer, with the guide below',
+        alt: 'Speaking from the talking points, with the voice and the time left below',
       },
+      { src: '/work/speakup/progress.webp', alt: 'Past sessions, with the time spoken in each' },
     ],
+    note: 'Recorded with sample data and a simulated voice.',
   },
   quickserve: {
     size: PHONE,
     video: {
       src: '/work/quickserve/demo.mp4',
       poster: '/work/quickserve/home.webp',
-      label: 'QuickServe: booking a home cleaning, from the service list to the confirmation',
+      label: 'QuickServe: booking a home cleaning, from the service list to the booking',
     },
     shots: [
       { src: '/work/quickserve/package.webp', alt: 'Choosing a package for a home cleaning' },
-      { src: '/work/quickserve/cart.webp', alt: 'The cart, with taxes and the total' },
+      { src: '/work/quickserve/time.webp', alt: 'Choosing the day and hour of the visit' },
       { src: '/work/quickserve/confirmed.webp', alt: 'The booking is confirmed' },
     ],
     note: 'Recorded with sample data.',
