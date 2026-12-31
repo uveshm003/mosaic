@@ -245,7 +245,7 @@ export function cardLinks(project: ProjectView, caseStudy: string): CardLink[] {
     ...(project.live ? [{ label: 'Live', href: project.live, kind: 'live' as const }] : []),
     ...(project.repo ? [{ label: 'GitHub', href: project.repo, kind: 'repo' as const }] : []),
     ...project.stores.map((s) => ({
-      label: storeLabel[s.store] ?? 'Store',
+      label: s.url.startsWith('https://pub.dev/') ? 'pub.dev' : (storeLabel[s.store] ?? 'Store'),
       href: s.url,
       kind: 'store' as const,
     })),

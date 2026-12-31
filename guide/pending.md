@@ -22,6 +22,7 @@ Full-stack, Freelance and Brand are offline (ADR 0006). Their code and content a
 
 ## Done
 
+- 2027-01-01: Lumaviz and Cairn are in Personal projects, with videos and screenshots.
 - 2027-01-01: Open source has its own page, the menu names it and the Lab, and Experience comes before Products. `apps/flutter/src/lib/open-source.ts` holds the page's projects and the fixes it explains; new merged pull requests appear by themselves.
 - 2026-12-31: the Lab is a playground (#91). Every project is a card with all its points (#92). New videos and screenshots of SpeakUp, QuickServe and Mosaic (#89, #90).
 - 2026-12-29: the old address forwards to the live sites (#86). Project videos, screenshots and drawings (#88).
