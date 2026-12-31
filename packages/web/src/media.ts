@@ -12,6 +12,40 @@ export interface ProjectMedia {
 const PHONE: [number, number] = [480, 1067]
 
 export const projectMedia: Partial<Record<string, ProjectMedia>> = {
+  lumaviz: {
+    size: [1000, 562],
+    video: {
+      src: '/work/lumaviz/demo.mp4',
+      poster: '/work/lumaviz/million.webp',
+      label:
+        'Lumaviz: zooming a chart of a million points, live data, a data grid of a million rows and gauges',
+    },
+    shots: [
+      {
+        src: '/work/lumaviz/series.webp',
+        alt: 'Line, area and step series, with the values under the pointer',
+      },
+      {
+        src: '/work/lumaviz/grid.webp',
+        alt: 'A million orders in a data grid, sorted by customer',
+      },
+      { src: '/work/lumaviz/gauges.webp', alt: 'A speedometer, a thermostat and a progress ring' },
+    ],
+  },
+  cairn: {
+    size: PHONE,
+    video: {
+      src: '/work/cairn/demo.mp4',
+      poster: '/work/cairn/home.webp',
+      label: 'Cairn: recording a riff with two markers, saving it and playing it back',
+    },
+    shots: [
+      { src: '/work/cairn/record.webp', alt: 'Recording audio, with two markers' },
+      { src: '/work/cairn/player.webp', alt: 'Playing it back, with the markers on the timeline' },
+      { src: '/work/cairn/dark.webp', alt: 'The library in the dark theme' },
+    ],
+    note: 'Recorded with sample entries and a silent microphone.',
+  },
   speakup: {
     size: PHONE,
     video: {

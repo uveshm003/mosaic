@@ -163,7 +163,10 @@ const row = (project: ProjectView): ProductRow => ({
   tech: project.tech,
   links: cardLinks(project, '')
     .filter((l) => l.kind !== 'page')
-    .map((l) => ({ label: l.kind === 'live' ? 'Product page' : l.label, href: l.href })),
+    .map((l) => ({
+      label: l.kind !== 'live' ? l.label : project.kind === 'work' ? 'Product page' : 'Website',
+      href: l.href,
+    })),
   drawing: drawing(project.slug),
   media: projectMedia[project.slug],
 })
