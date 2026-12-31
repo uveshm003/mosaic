@@ -19,8 +19,9 @@ export default function Home() {
           Flutter Lab
         </h2>
         <p>
-          Live Flutter apps you can try in the browser: animations, a device dashboard, state
-          management and a small game.
+          A Flutter playground in the browser. Change layouts, components, themes, animations and
+          state, copy the code or edit and run it. There is also a device dashboard and a small
+          game.
         </p>
         <Link
           href="/lab"

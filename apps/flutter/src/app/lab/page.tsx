@@ -1,14 +1,13 @@
-import { Frame, Hatch, LabCard, PageHead } from '@mosaic/web'
 import { isEnabled } from '@mosaic/web/content'
-import { FlaskConical } from 'lucide-react'
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { ExperimentPreview } from '../../components/Previews'
-import { experiments, posterOf } from '../../lib/lab'
+import { PlaygroundFrame } from '../../components/PlaygroundFrame'
+import { demos } from '../../lib/lab'
 import { pageMetadata } from '../../lib/seo'
 
 const caption =
-  'Real Flutter apps compiled for the web, Flutter’s starter app to play with, and a terminal that answers questions about my work.'
+  'Pick a widget, change it and watch the Dart update. Then copy the code, or edit it and run it here.'
 
 export function generateMetadata(): Metadata {
   return pageMetadata({ title: 'Flutter Lab', description: caption, path: '/lab' })
@@ -17,26 +16,53 @@ export function generateMetadata(): Metadata {
 export default function Lab() {
   if (!isEnabled('flutter')) notFound()
   return (
-    <Frame>
-      <PageHead icon={<FlaskConical />} title="Flutter Lab" caption={caption} />
-      <Hatch />
-      <div className="grid w-full grid-cols-1 border-t border-border sm:grid-cols-2">
-        {experiments.map((e, i) => (
-          <LabCard
-            level={2}
-            key={e.slug}
-            href={`/lab/${e.slug}`}
-            number={i + 1}
-            title={e.title}
-            text={e.blurb}
-            tags={[e.tag, `${String(e.shows.length)} parts`]}
-            image={posterOf(e)}
-            preview={<ExperimentPreview kind={e.kind} />}
-            className={`border-b border-border ${i % 2 === 0 ? 'sm:border-r' : ''}`}
-          />
-        ))}
-      </div>
-      <Hatch />
-    </Frame>
+    <main id="main" className="column text-[15.5px] leading-relaxed">
+      <h1 className="pt-9 text-[27px] leading-tight font-semibold tracking-tight text-foreground sm:pt-12 sm:text-[33px]">
+        Flutter Lab
+      </h1>
+      <p className="mt-1.5 mb-6 max-w-[60ch] text-[16.5px] text-pretty">{caption}</p>
+
+      {/* Wider than the column on a wide window: the playground shows three panels side by side. */}
+      <section
+        aria-label="Playground"
+        className="relative left-1/2 w-[min(100vw-2.5rem,76rem)] -translate-x-1/2"
+      >
+        <PlaygroundFrame />
+      </section>
+
+      <section aria-labelledby="demos-title" className="pt-12 pb-6.5">
+        <h2
+          id="demos-title"
+          className="mb-3.5 text-lg font-semibold tracking-tight text-foreground"
+        >
+          Finished demos
+        </h2>
+        <ul className="grid gap-x-5 gap-y-8 sm:grid-cols-2">
+          {demos.map((demo) => (
+            <li key={demo.slug}>
+              <Link
+                href={`/lab/${demo.slug}`}
+                className="group block rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={`/posters/${demo.slug}.webp`}
+                  alt=""
+                  width={1024}
+                  height={768}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-auto w-full rounded-lg border border-border"
+                />
+                <h3 className="mt-3 text-[16.5px] font-semibold text-foreground group-hover:text-primary">
+                  {demo.title}
+                </h3>
+                <p>{demo.blurb}</p>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </main>
   )
 }

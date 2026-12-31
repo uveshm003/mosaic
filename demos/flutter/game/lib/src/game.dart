@@ -42,7 +42,7 @@ class HotReloadGame extends FlameGame {
     add(Board());
     _score = TextComponent(textRenderer: _text(18, Colors.white));
     _status = TextComponent(
-      textRenderer: _text(13, DemoColors.mint),
+      textRenderer: _text(13, DemoColors.accent),
       anchor: Anchor.topCenter,
     );
     addAll([_score, _status]);

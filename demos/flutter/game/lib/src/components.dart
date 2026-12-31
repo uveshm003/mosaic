@@ -93,9 +93,9 @@ class Orb extends PositionComponent
       ..drawCircle(
         c,
         size.x / 2 * pulse,
-        Paint()..color = DemoColors.mint.withValues(alpha: 0.25),
+        Paint()..color = DemoColors.accent.withValues(alpha: 0.25),
       )
-      ..drawCircle(c, size.x * 0.32, Paint()..color = DemoColors.mint);
+      ..drawCircle(c, size.x * 0.32, Paint()..color = DemoColors.accent);
     // A lightning bolt.
     final s = size.x;
     canvas.drawPath(
@@ -128,7 +128,7 @@ ParticleSystemComponent splat(Vector2 at, Random random) {
         acceleration: Vector2(0, 400),
         child: CircleParticle(
           radius: 1.5 + random.nextDouble() * 2.5,
-          paint: Paint()..color = i.isEven ? DemoColors.coral : DemoColors.mint,
+          paint: Paint()..color = i.isEven ? DemoColors.coral : DemoColors.accent,
         ),
       ),
     ),
@@ -158,7 +158,7 @@ class Board extends Component with HasGameReference<HotReloadGame> {
         Offset(0, line),
         Offset(size.x, line),
         Paint()
-          ..color = game.session.frozen ? DemoColors.mint : DemoColors.line
+          ..color = game.session.frozen ? DemoColors.accent : DemoColors.line
           ..strokeWidth = 2,
       );
     // Lives, right-aligned in the bar: filled while left, outlined once lost.

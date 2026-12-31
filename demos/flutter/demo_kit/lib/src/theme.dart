@@ -1,22 +1,22 @@
 import 'package:flutter/material.dart';
 
-/// The site's colours: mint and coral on near-black.
+/// The site's colours: green and coral on near-black.
 abstract final class DemoColors {
-  static const background = Color(0xFF0A0C12);
-  static const surface = Color(0xFF12151D);
-  static const line = Color(0xFF232836);
-  static const mint = Color(0xFF5EEAD4);
+  static const background = Color(0xFF0C0F0D);
+  static const surface = Color(0xFF121613);
+  static const line = Color(0xFF232A25);
+  static const accent = Color(0xFF3DDC68);
   static const coral = Color(0xFFFF8A65);
-  static const muted = Color(0xFF8B93A7);
+  static const muted = Color(0xFF8A958D);
 }
 
 ThemeData demoTheme() {
   final scheme =
       ColorScheme.fromSeed(
-        seedColor: DemoColors.mint,
+        seedColor: DemoColors.accent,
         brightness: Brightness.dark,
       ).copyWith(
-        primary: DemoColors.mint,
+        primary: DemoColors.accent,
         secondary: DemoColors.coral,
         surface: DemoColors.background,
         surfaceContainer: DemoColors.surface,

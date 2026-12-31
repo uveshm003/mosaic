@@ -45,7 +45,7 @@ class _LinePainter extends CustomPainter {
 
     canvas.drawRect(
       Rect.fromLTRB(0, y(high), size.width, y(low)),
-      Paint()..color = DemoColors.mint.withValues(alpha: 0.06),
+      Paint()..color = DemoColors.accent.withValues(alpha: 0.06),
     );
     if (!compact) {
       final dash = Paint()
@@ -71,7 +71,7 @@ class _LinePainter extends CustomPainter {
     canvas.drawPath(
       path,
       Paint()
-        ..color = DemoColors.mint
+        ..color = DemoColors.accent
         ..style = PaintingStyle.stroke
         ..strokeWidth = compact ? 1.5 : 2
         ..strokeJoin = StrokeJoin.round,
