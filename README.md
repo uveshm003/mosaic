@@ -6,7 +6,7 @@ My portfolio platform, live at **[uveshmenpur-flutter.vercel.app](https://uveshm
 | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
 | [![Flutter portfolio](docs/screenshots/flutter.jpg)](https://uveshmenpur-flutter.vercel.app) | [![Product portfolio](docs/screenshots/product.jpg)](https://uveshmenpur-product.vercel.app) |
 
-![Both sites: filtering products, opening one, switching to dark mode and the product decisions](docs/screenshots/demo.webp)
+![Both sites: filtering products, opening one, the personal projects, dark mode and the product decisions](docs/screenshots/demo.webp)
 
 ## What's interesting here
 
