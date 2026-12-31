@@ -143,7 +143,7 @@ class _DeviceCard extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
-        side: BorderSide(color: selected ? DemoColors.mint : DemoColors.line),
+        side: BorderSide(color: selected ? DemoColors.accent : DemoColors.line),
       ),
       child: InkWell(
         onTap: onTap,

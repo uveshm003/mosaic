@@ -53,7 +53,7 @@ class _SyncPageState extends State<SyncPage> {
           child: SwitchListTile(
             secondary: Icon(
               fleet.online ? Icons.wifi : Icons.wifi_off,
-              color: fleet.online ? DemoColors.mint : DemoColors.coral,
+              color: fleet.online ? DemoColors.accent : DemoColors.coral,
             ),
             title: Text(fleet.online ? 'Online' : 'Offline'),
             subtitle: Text(
@@ -94,7 +94,7 @@ class _SyncPageState extends State<SyncPage> {
         Card(
           child: queue.isEmpty
               ? const ListTile(
-                  leading: Icon(Icons.done_all, color: DemoColors.mint),
+                  leading: Icon(Icons.done_all, color: DemoColors.accent),
                   title: Text('Nothing waiting'),
                 )
               : Column(

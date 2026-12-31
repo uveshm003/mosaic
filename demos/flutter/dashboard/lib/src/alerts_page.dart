@@ -29,7 +29,7 @@ class AlertsPage extends StatelessWidget {
         if (fleet.alerts.isEmpty)
           const Card(
             child: ListTile(
-              leading: Icon(Icons.check_circle_outline, color: DemoColors.mint),
+              leading: Icon(Icons.check_circle_outline, color: DemoColors.accent),
               title: Text('All readings normal'),
             ),
           )

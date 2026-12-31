@@ -9,11 +9,11 @@ export interface FlutterDemo {
 
 export const flutterDemos: FlutterDemo[] = [
   {
-    slug: 'animations',
-    title: 'Animation lab',
+    slug: 'playground',
+    title: 'Playground',
     blurb:
-      'Curves, implicit animations, Hero transitions and a staggered list, each with the Dart that drives it.',
-    shows: ['AnimationController', 'Hero', 'PageRouteBuilder', 'CustomPainter'],
+      'Layouts, components, themes, animations and state to change by hand, with the Dart for what you see.',
+    shows: ['Layout', 'Material 3', 'Animations', 'Riverpod 3'],
   },
   {
     slug: 'dashboard',
@@ -21,13 +21,6 @@ export const flutterDemos: FlutterDemo[] = [
     blurb:
       'A simulated fleet of field sensors: live charts, threshold alerts, and an offline queue that syncs when the connection returns.',
     shows: ['ChangeNotifier', 'CustomPainter', 'Adaptive layout', 'Offline-first'],
-  },
-  {
-    slug: 'state',
-    title: 'State visualiser',
-    blurb:
-      'A small shop on Riverpod beside a live graph of its providers. See what recomputes, and what select saves.',
-    shows: ['Riverpod 3', 'ProviderObserver', 'select', 'Derived state'],
   },
   {
     slug: 'game',

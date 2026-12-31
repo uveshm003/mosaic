@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'fleet.dart';
 
 Color statusColor(DeviceStatus s) => switch (s) {
-  DeviceStatus.ok => DemoColors.mint,
+  DeviceStatus.ok => DemoColors.accent,
   DeviceStatus.warning => DemoColors.coral,
   DeviceStatus.offline => DemoColors.muted,
 };

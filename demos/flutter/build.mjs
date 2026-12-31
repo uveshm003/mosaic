@@ -40,6 +40,12 @@ if (mode === 'check') {
     flutter(cwd, 'pub', 'get')
     flutter(cwd, 'analyze', '--fatal-infos')
     flutter(cwd, 'test')
+    // The playground writes code for people to copy. Compile it all and run it beside its previews.
+    if (name === 'playground') {
+      flutter(cwd, 'test', 'tool/write_programs_test.dart')
+      flutter(cwd, 'analyze', '--fatal-infos', 'generated')
+      flutter(cwd, 'test', 'generated/programs_test.dart')
+    }
   }
 } else if (mode === 'build') {
   rmSync(out, { recursive: true, force: true })

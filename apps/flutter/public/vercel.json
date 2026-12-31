@@ -63,6 +63,36 @@
       "source": "/resume",
       "destination": "/uvesh-menpur-resume.pdf",
       "permanent": false
+    },
+    {
+      "source": "/lab/animations",
+      "destination": "/lab#curves",
+      "permanent": false
+    },
+    {
+      "source": "/lab/state",
+      "destination": "/lab#state",
+      "permanent": false
+    },
+    {
+      "source": "/lab/playground",
+      "destination": "/lab",
+      "permanent": false
+    },
+    {
+      "source": "/lab/terminal",
+      "destination": "/lab",
+      "permanent": false
+    },
+    {
+      "source": "/demos/animations/:path*",
+      "destination": "/lab#curves",
+      "permanent": false
+    },
+    {
+      "source": "/demos/state/:path*",
+      "destination": "/lab#state",
+      "permanent": false
     }
   ]
 }

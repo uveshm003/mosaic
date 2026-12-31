@@ -34,7 +34,10 @@ const pages = {
 }
 for (const slug of ['syncit', 'anchor', 'quickserve', 'speakup', 'odigo'])
   pages[`flutter/${slug}.html`] = flutter
-for (const demo of ['animations', 'dashboard', 'state', 'game'])
+for (const demo of ['animations', 'state'])
+  // In the playground now.
+  pages[`flutter/demos/${demo}/index.html`] = `${flutter}/lab`
+for (const demo of ['dashboard', 'game'])
   pages[`flutter/demos/${demo}/index.html`] = `${flutter}/lab/${demo}`
 for (const slug of ['mosaic', 'atomic-dev-tools', 'quickserve'])
   pages[`fullstack/${slug}.html`] = flutter
