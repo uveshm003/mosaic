@@ -96,7 +96,10 @@ test('on a phone the menu opens, closes and follows a link', async ({ page }) =>
 test('the Open source page links every merged pull request', async ({ page }) => {
   test.skip(site !== 'flutter', 'The Flutter site')
   await page.goto('/')
-  await page.getByRole('link', { name: 'See all contributions' }).click()
+  // The home page's paragraph comes from the CMS, and the seed data has none.
+  const more = page.getByRole('link', { name: 'See all contributions' })
+  if ((await more.count()) > 0) await more.click()
+  else await page.goto('/open-source')
   await expect(page.getByRole('heading', { level: 1, name: 'Open source' })).toBeVisible()
   const all = page.getByRole('region', { name: 'All contributions' })
   expect(await all.locator('a[href*="/pull/"]').count()).toBeGreaterThan(50)
