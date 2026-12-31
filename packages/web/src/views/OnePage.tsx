@@ -158,10 +158,13 @@ function Facts({ rows }: { rows: { label: string; value: ReactNode }[] }) {
   )
 }
 
-const row = (project: ProjectView, aside: string | null): ProductRow => ({
+const row = (project: ProjectView): ProductRow => ({
   slug: project.slug,
   title: project.title,
-  aside,
+  role:
+    project.kind === 'personal' || !project.role
+      ? null
+      : [project.role, project.employer].filter(Boolean).join(', '),
   summary: project.summary,
   platforms: project.platforms.map((p) => platformLabel[p] ?? p),
   highlights: project.highlights,
@@ -280,7 +283,7 @@ export function OnePage({ site, children }: { site: SiteConfig; children?: React
           <p className="-mt-2 mb-4 text-[14.5px] text-muted-foreground">
             The pictures are simple drawings, not screenshots of the products.
           </p>
-          <ProductList filter rows={products.map((p) => row(p, p.role))} />
+          <ProductList filter rows={products.map(row)} />
         </Block>
       )}
 
@@ -308,7 +311,7 @@ export function OnePage({ site, children }: { site: SiteConfig; children?: React
 
       {personal.length > 0 && (
         <Block id="projects" title="Personal projects">
-          <ProductList rows={personal.map((p) => row(p, p.tech[0] ?? null))} />
+          <ProductList rows={personal.map(row)} />
         </Block>
       )}
 
