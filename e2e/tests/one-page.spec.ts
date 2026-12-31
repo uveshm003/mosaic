@@ -57,3 +57,50 @@ test('project videos and screenshots load, and nothing plays by itself', async (
     await expect(image).not.toHaveJSProperty('naturalWidth', 0)
   }
 })
+
+test('the menu reaches every section and page it names', async ({ page }) => {
+  await page.goto('/')
+  const menu = page.getByRole('navigation', { name: 'Main' })
+  const button = menu.getByRole('button', { name: 'Menu' })
+  if (await button.isVisible()) await button.click()
+  const links = await menu
+    .getByRole('listitem')
+    .getByRole('link')
+    .evaluateAll((all) => [...new Set(all.map((a) => a.getAttribute('href') ?? ''))])
+  expect(links.length).toBeGreaterThan(1)
+  for (const href of links) {
+    const [path = '/', id] = href.split('#')
+    await page.goto(href)
+    if (id) await expect(page.locator(`#${id}`)).toBeVisible()
+    else expect(new URL(page.url()).pathname).toBe(path)
+  }
+})
+
+test('on a phone the menu opens, closes and follows a link', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/')
+  const menu = page.getByRole('navigation', { name: 'Main' })
+  const button = menu.getByRole('button', { name: 'Menu' })
+  const contact = menu.getByRole('link', { name: 'Contact' })
+  await expect(contact).toBeHidden()
+  await button.click()
+  await expect(contact).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(contact).toBeHidden()
+  await button.click()
+  await contact.click()
+  await expect(page).toHaveURL(/#contact$/)
+  await expect(contact).toBeHidden()
+})
+
+test('the Open source page links every merged pull request', async ({ page }) => {
+  test.skip(site !== 'flutter', 'The Flutter site')
+  await page.goto('/')
+  // The home page's paragraph comes from the CMS, and the seed data has none.
+  const more = page.getByRole('link', { name: 'See all contributions' })
+  if ((await more.count()) > 0) await more.click()
+  else await page.goto('/open-source')
+  await expect(page.getByRole('heading', { level: 1, name: 'Open source' })).toBeVisible()
+  const all = page.getByRole('region', { name: 'All contributions' })
+  expect(await all.locator('a[href*="/pull/"]').count()).toBeGreaterThan(50)
+})

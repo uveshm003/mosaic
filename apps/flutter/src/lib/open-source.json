@@ -1,0 +1,368 @@
+[
+  {
+    "repo": "AntennaPod/AntennaPod",
+    "number": 8997,
+    "title": "Update widget when the current episode is cleared while paused",
+    "merged": "2026-12-27"
+  },
+  {
+    "repo": "dart-lang/core",
+    "number": 1041,
+    "title": "[convert] Fix RangeError in FixedDateTimeFormatter on short input",
+    "merged": "2026-12-26"
+  },
+  {
+    "repo": "cfug/dio",
+    "number": 2635,
+    "title": "🐛 Don't report `withCredentials` as a CORS preflight trigger",
+    "merged": "2026-12-25"
+  },
+  {
+    "repo": "simolus3/drift",
+    "number": 3941,
+    "title": "Wait for running transactions before reopening a database",
+    "merged": "2026-12-24"
+  },
+  {
+    "repo": "dart-lang/tools",
+    "number": 2736,
+    "title": "[cli_util] Handle escape sequences split across input chunks",
+    "merged": "2026-12-22"
+  },
+  {
+    "repo": "VeryGoodOpenSource/very_good_cli",
+    "number": 1875,
+    "title": "test: remove the file-wide lint suppressions in usage tests",
+    "merged": "2026-12-22"
+  },
+  {
+    "repo": "serverpod/una",
+    "number": 14,
+    "title": "fix: An OTP slot draws the border its decoration gives it",
+    "merged": "2026-12-21"
+  },
+  {
+    "repo": "googleapis/google-cloud-dart",
+    "number": 452,
+    "title": "fix(storage): look up the default project ID on first use",
+    "merged": "2026-12-21"
+  },
+  {
+    "repo": "flutter-stripe/flutter_stripe",
+    "number": 2523,
+    "title": "feat: add onBehalfOf to IntentConfiguration",
+    "merged": "2026-12-21"
+  },
+  {
+    "repo": "serverpod/serverpod",
+    "number": 6149,
+    "title": "chore: Bump `googleapis` to accept `19.x`",
+    "merged": "2026-12-18"
+  },
+  {
+    "repo": "dart-frog-dev/dart_frog",
+    "number": 1983,
+    "title": "fix(dart_frog_auth): parse cookies containing separators",
+    "merged": "2026-12-17"
+  },
+  {
+    "repo": "ImranR98/Obtainium",
+    "number": 3555,
+    "title": "Apply the minimum update age to apps that have no release yet",
+    "merged": "2026-12-17"
+  },
+  {
+    "repo": "leancodepl/patrol",
+    "number": 3328,
+    "title": "fix(patrol_cli): escape test bundle import aliases that clash with Dart names",
+    "merged": "2026-12-16"
+  },
+  {
+    "repo": "jonasbark/flutter_in_app_update",
+    "number": 143,
+    "title": "Remove the package attribute from the Android manifest",
+    "merged": "2026-12-15"
+  },
+  {
+    "repo": "powersync-ja/powersync.dart",
+    "number": 523,
+    "title": "Reconnect when the sync stream stops receiving data",
+    "merged": "2026-12-14"
+  },
+  {
+    "repo": "VeryGoodOpenSource/very_good_cli",
+    "number": 1874,
+    "title": "test: make the workspace-not-found tests independent of the machine",
+    "merged": "2026-12-14"
+  },
+  {
+    "repo": "VeryGoodOpenSource/very_good_cli",
+    "number": 1873,
+    "title": "test: cover the FileSystemException branch of _expandMembers on every platform",
+    "merged": "2026-12-14"
+  },
+  {
+    "repo": "VeryGoodOpenSource/very_good_cli",
+    "number": 1872,
+    "title": "refactor: make the TestEvent extension unnamed",
+    "merged": "2026-12-14"
+  },
+  {
+    "repo": "Kotlin/dokka",
+    "number": 4637,
+    "title": "Keep the CommentTable style on the table, not on its cells",
+    "merged": "2026-12-14"
+  },
+  {
+    "repo": "juliansteenbakker/mobile_scanner",
+    "number": 1886,
+    "title": "fix(android): cancel a pending start on stop and clear the camera on release",
+    "merged": "2026-12-11"
+  },
+  {
+    "repo": "googleapis/google-cloud-dart",
+    "number": 412,
+    "title": "fix(protobuf): reject cyclic maps and lists in WktValue.fromJson",
+    "merged": "2026-12-11"
+  },
+  {
+    "repo": "dart-lang/dartdoc",
+    "number": 4350,
+    "title": "Don't treat static methods as overrides",
+    "merged": "2026-12-11"
+  },
+  {
+    "repo": "schultek/jaspr",
+    "number": 1051,
+    "title": "Export NotificationListener from package:jaspr",
+    "merged": "2026-12-10"
+  },
+  {
+    "repo": "schultek/jaspr",
+    "number": 1050,
+    "title": "fix: let renderComponent run outside its package",
+    "merged": "2026-12-10"
+  },
+  {
+    "repo": "dart-lang/tools",
+    "number": 2961,
+    "title": "[source_span] Don't use runtimeType in toString",
+    "merged": "2026-12-10"
+  },
+  {
+    "repo": "dart-lang/test",
+    "number": 2817,
+    "title": "Parse upper-case units in Timeout.parse",
+    "merged": "2026-12-10"
+  },
+  {
+    "repo": "dart-lang/dartdoc",
+    "number": 4336,
+    "title": "Print help and version from the standalone dartdoc executable",
+    "merged": "2026-12-10"
+  },
+  {
+    "repo": "dart-lang/core",
+    "number": 1080,
+    "title": "[args] Allow dots in option names",
+    "merged": "2026-12-09"
+  },
+  {
+    "repo": "dart-lang/ecosystem",
+    "number": 486,
+    "title": "[firehose] Accept empty check lists in bin/health.dart",
+    "merged": "2026-12-03"
+  },
+  {
+    "repo": "open-telemetry/opentelemetry-kotlin",
+    "number": 1699,
+    "title": "Return false from Scope.detach() when it is out of order",
+    "merged": "2026-11-30"
+  },
+  {
+    "repo": "groue/GRDB.swift",
+    "number": 1900,
+    "title": "Ignore interruptions when entering the read-only mode",
+    "merged": "2026-11-30"
+  },
+  {
+    "repo": "dart-lang/dart_style",
+    "number": 1926,
+    "title": "Don't crash on a doc comment in a for loop header",
+    "merged": "2026-11-30"
+  },
+  {
+    "repo": "AntennaPod/AntennaPod",
+    "number": 8950,
+    "title": "Mark skipped episodes as played again",
+    "merged": "2026-11-28"
+  },
+  {
+    "repo": "dart-frog-dev/dart_frog",
+    "number": 2006,
+    "title": "fix(dart_frog_cli): restore the terminal before closing stdin in dev",
+    "merged": "2026-11-27"
+  },
+  {
+    "repo": "alessonqueirozdev-hub/flutter_notemus",
+    "number": 70,
+    "title": "fix(parsers): warn on the last four silent MusicXML cases",
+    "merged": "2026-11-26"
+  },
+  {
+    "repo": "schultek/jaspr",
+    "number": 1020,
+    "title": "fix: render an infinite animation count as `infinite`",
+    "merged": "2026-11-25"
+  },
+  {
+    "repo": "open-telemetry/opentelemetry-kotlin",
+    "number": 1698,
+    "title": "Report the first baggage entry dropped by the 180-entry limit",
+    "merged": "2026-11-24"
+  },
+  {
+    "repo": "kevmoo/analytica.dart",
+    "number": 205,
+    "title": "Ignore directives mentioned in doc comments in CommentDirectiveParser",
+    "merged": "2026-11-24"
+  },
+  {
+    "repo": "open-telemetry/opentelemetry-kotlin",
+    "number": 1661,
+    "title": "Use the default config when a tracer or logger configurator throws",
+    "merged": "2026-11-23"
+  },
+  {
+    "repo": "felangel/bloc",
+    "number": 4910,
+    "title": "fix(bloc_lint): don't split digits in `prefer_file_naming_conventions`",
+    "merged": "2026-11-23"
+  },
+  {
+    "repo": "alessonqueirozdev-hub/flutter_notemus",
+    "number": 67,
+    "title": "fix(parsers): read isFreeTime and additiveGroups from JSON",
+    "merged": "2026-11-23"
+  },
+  {
+    "repo": "alessonqueirozdev-hub/flutter_notemus",
+    "number": 66,
+    "title": "fix(parsers): read and write the common/cut time symbol",
+    "merged": "2026-11-23"
+  },
+  {
+    "repo": "dart-lang/tools",
+    "number": 2735,
+    "title": "[boolean_selector] Print || in UnionSelector.toString()",
+    "merged": "2026-11-19"
+  },
+  {
+    "repo": "dart-lang/tools",
+    "number": 2734,
+    "title": "[html] Fix :empty and :blank matching the wrong elements",
+    "merged": "2026-11-19"
+  },
+  {
+    "repo": "TeamBitChord/BitChord",
+    "number": 1554,
+    "title": "fix(player): outside shuffle buttons use the app's shuffle, not ExoPlayer's",
+    "merged": "2026-11-15"
+  },
+  {
+    "repo": "dart-lang/shelf",
+    "number": 557,
+    "title": "shelf_static: ignore invalid If-Modified-Since headers",
+    "merged": "2026-11-10"
+  },
+  {
+    "repo": "VeryGoodOpenSource/very_good_test_runner",
+    "number": 66,
+    "title": "fix: parse test events split across stdout chunks",
+    "merged": "2026-11-05"
+  },
+  {
+    "repo": "simolus3/drift",
+    "number": 3890,
+    "title": "upgrade: Remove comma after moved insert mode argument",
+    "merged": "2026-11-03"
+  },
+  {
+    "repo": "juliansteenbakker/mobile_scanner",
+    "number": 1852,
+    "title": "fix(android): opt in to experimental CameraX APIs so lintDebug passes",
+    "merged": "2026-11-03"
+  },
+  {
+    "repo": "leancodepl/marionette_mcp",
+    "number": 143,
+    "title": "fix(marionette_mcp): time out connect when the VM service stops answering",
+    "merged": "2026-10-28"
+  },
+  {
+    "repo": "TeamBitChord/BitChord",
+    "number": 906,
+    "title": "feat(player): setting to hide the output / Listen Together pill",
+    "merged": "2026-10-28"
+  },
+  {
+    "repo": "rrousselGit/freezed",
+    "number": 1383,
+    "title": "docs: enable freezed_lint in the Freezed example",
+    "merged": "2026-10-27"
+  },
+  {
+    "repo": "leancodepl/patrol",
+    "number": 3330,
+    "title": "fix: resolve dependencies in gen_from_schema",
+    "merged": "2026-10-27"
+  },
+  {
+    "repo": "leancodepl/patrol",
+    "number": 3327,
+    "title": "docs: document the --ios option for iOS Simulator runs",
+    "merged": "2026-10-27"
+  },
+  {
+    "repo": "SirusCodes/Heartry",
+    "number": 19,
+    "title": "fix: wait for shared images to be written before sharing",
+    "merged": "2026-10-27"
+  },
+  {
+    "repo": "SirusCodes/Heartry",
+    "number": 18,
+    "title": "fix: keep changelog dialog buttons visible on narrow screens",
+    "merged": "2026-10-27"
+  },
+  {
+    "repo": "serverpod/serverpod",
+    "number": 5905,
+    "title": "fix: Skip error reporting when sending on an already closed method stream websocket",
+    "merged": "2026-10-26"
+  },
+  {
+    "repo": "rrousselGit/riverpod",
+    "number": 4945,
+    "title": "Allow build 5 in riverpod_generator",
+    "merged": "2026-10-25"
+  },
+  {
+    "repo": "rrousselGit/riverpod",
+    "number": 4944,
+    "title": "Make the AsyncValueIsLoadingException constructor public",
+    "merged": "2026-10-25"
+  },
+  {
+    "repo": "TeamBitChord/BitChord",
+    "number": 905,
+    "title": "fix(player): point the swipe hint the way the swipe skips",
+    "merged": "2026-10-19"
+  },
+  {
+    "repo": "TeamBitChord/BitChord",
+    "number": 898,
+    "title": "fix(lyrics): treat KuGou's \"纯音乐，请欣赏\" notice as no lyrics",
+    "merged": "2026-10-18"
+  }
+]

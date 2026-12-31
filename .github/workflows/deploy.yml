@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  # Daily, so the GitHub contributions on the standalone sites stay current.
+  # Daily, so the Open source page stays current.
   schedule:
     - cron: '30 0 * * *'
 
@@ -51,7 +51,11 @@ jobs:
           cache: true
       - name: Build the Flutter demos
         run: pnpm demos:build
-      - run: pnpm turbo run build --filter=@mosaic/flutter --filter=@mosaic/product
+      - name: Build the sites
+        env:
+          # Reads the merged pull requests for the Flutter site's Open source page.
+          GITHUB_TOKEN: ${{ github.token }}
+        run: pnpm turbo run build --filter=@mosaic/flutter --filter=@mosaic/product
       - name: Install the browser for the checks
         run: pnpm --filter @mosaic/e2e exec playwright install --with-deps chromium
       # The old address: every path there forwards to the same page on its standalone site.

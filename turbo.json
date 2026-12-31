@@ -4,7 +4,8 @@
     "build": {
       "dependsOn": ["^build"],
       "outputs": ["dist/**", "out/**", ".next/**", "!.next/cache/**"],
-      "env": ["BRAND_BASE_PATH"]
+      "env": ["BRAND_BASE_PATH"],
+      "passThroughEnv": ["GITHUB_TOKEN", "MOSAIC_OFFLINE"]
     },
     "lint": {},
     "typecheck": {},

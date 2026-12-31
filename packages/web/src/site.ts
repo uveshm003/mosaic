@@ -16,6 +16,10 @@ export interface SiteConfig {
   footer: string
   /** The resume PDF in the app's public folder. */
   resumePdf?: string
+  /** The site's other pages, for the menu. */
+  pages?: { label: string; href: string }[]
+  /** The page with every open-source contribution, if the site has one. */
+  openSourcePage?: string
   /** The Spotify Worker; the strip stays out until it's set. */
   spotify: string | null
 }
