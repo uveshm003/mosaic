@@ -7,8 +7,8 @@ import type { ProjectMedia } from '../media'
 export interface ProductRow {
   slug: string
   title: string
-  /** On the right: the role, or the main technology of a personal project. */
-  aside: string | null
+  /** The role and the employer; nothing for a personal project. */
+  role: string | null
   summary: string | null
   platforms: string[]
   highlights: string[]
@@ -49,17 +49,24 @@ function Media({ media }: { media: ProjectMedia }) {
           <source src={media.video.src} type="video/mp4" />
         </video>
         {media.shots.map((shot) => (
-          // eslint-disable-next-line @next/next/no-img-element -- static export, already sized
-          <img
+          <a
             key={shot.src}
-            src={shot.src}
-            alt={shot.alt}
-            width={width}
-            height={height}
-            loading="lazy"
-            decoding="async"
-            className={frame}
-          />
+            href={shot.src}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element -- static export, already sized */}
+            <img
+              src={shot.src}
+              alt={shot.alt}
+              width={width}
+              height={height}
+              loading="lazy"
+              decoding="async"
+              className={cn(frame, 'hover:border-primary')}
+            />
+          </a>
         ))}
       </div>
       {media.note && <p className="mt-1.5 text-[13.5px] text-muted-foreground">{media.note}</p>}
@@ -67,16 +74,101 @@ function Media({ media }: { media: ProjectMedia }) {
   )
 }
 
-/** Products as rows that open for the details; the ones with a video start open. With `filter`,
-    picking a platform dims the rest. */
+const chip = 'rounded-[5px] border border-border bg-muted px-2 text-sm leading-6'
+
+function Product({ row }: { row: ProductRow }) {
+  return (
+    <article
+      id={row.slug}
+      aria-labelledby={`${row.slug}-title`}
+      className="scroll-mt-20 rounded-xl border border-border bg-card p-5 sm:p-7"
+    >
+      <div className="flex flex-col gap-x-6 gap-y-4 sm:flex-row sm:items-center">
+        {row.drawing && <span className="w-40 shrink-0 sm:w-44">{row.drawing}</span>}
+        <div className="min-w-0">
+          <h3
+            id={`${row.slug}-title`}
+            className="text-[22px] leading-tight font-semibold tracking-tight text-foreground"
+          >
+            {row.title}
+          </h3>
+          {row.role && <p className="mt-1 text-muted-foreground">{row.role}</p>}
+          {row.platforms.length > 0 && (
+            <ul aria-label="Platforms" className="mt-2.5 flex flex-wrap gap-1.5">
+              {row.platforms.map((p) => (
+                <li key={p} className={chip}>
+                  {p}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </div>
+      <p className="mt-4 text-[17px] text-pretty text-foreground">{row.summary}</p>
+      {row.media && (
+        <div className="mt-5">
+          <Media media={row.media} />
+        </div>
+      )}
+      {row.highlights.length > 0 && (
+        <>
+          <h4 className="mt-5 mb-2 font-semibold text-foreground">
+            {row.role ? 'What I did' : 'Features and details'}
+          </h4>
+          <ul className="list-disc space-y-1.5 pl-5 text-[16px] marker:text-primary">
+            {row.highlights.map((h) => (
+              <li key={h} className="pl-1 text-pretty">
+                {h}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-4 border-t border-border pt-5">
+        {row.tech.length > 0 && (
+          <ul aria-label="Built with" className="flex flex-wrap gap-1.5">
+            {row.tech.map((t) => (
+              <li key={t} className={chip}>
+                {t}
+              </li>
+            ))}
+          </ul>
+        )}
+        {row.links.length > 0 && (
+          <p className="flex flex-wrap gap-2">
+            {row.links.map((l) => (
+              <a
+                key={l.href}
+                href={l.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${l.label}, ${row.title}`}
+                className="inline-flex gap-2 rounded-[7px] border border-border px-3.5 py-1.5 font-semibold text-foreground hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              >
+                {l.label}
+                <span aria-hidden className="text-muted-foreground">
+                  ↗
+                </span>
+              </a>
+            ))}
+          </p>
+        )}
+      </div>
+    </article>
+  )
+}
+
+/** Products one below the other, with everything about them. With `filter`, picking a platform
+    leaves only the products on it. */
 export function ProductList({ rows, filter = false }: { rows: ProductRow[]; filter?: boolean }) {
   const [picked, setPicked] = useState('All')
   const order = ['Android', 'iOS', 'Windows', 'macOS', 'Linux', 'Web']
   const platforms = order.filter((p) => rows.some((row) => row.platforms.includes(p)))
+  const shown = rows.filter((row) => picked === 'All' || row.platforms.includes(picked))
   return (
     <>
       {filter && platforms.length > 1 && (
-        <div role="group" aria-label="Filter by platform" className="mb-3.5 flex flex-wrap gap-1.5">
+        <div role="group" aria-label="Filter by platform" className="mb-4 flex flex-wrap gap-1.5">
           {['All', ...platforms].map((p) => (
             <button
               key={p}
@@ -93,70 +185,15 @@ export function ProductList({ rows, filter = false }: { rows: ProductRow[]; filt
               {p}
             </button>
           ))}
+          <span role="status" className="self-center pl-1.5 text-sm text-muted-foreground">
+            {picked !== 'All' && `${String(shown.length)} of ${String(rows.length)}`}
+          </span>
         </div>
       )}
-      <div className="divide-y divide-border border-y border-border">
-        {rows.map((row) => {
-          const off = picked !== 'All' && !row.platforms.includes(picked)
-          return (
-            <details
-              key={row.slug}
-              id={row.slug}
-              open={row.media !== undefined}
-              data-dimmed={off || undefined}
-              className={cn('group scroll-mt-20 transition-opacity', off && 'opacity-35')}
-            >
-              <summary className="flex cursor-pointer list-none flex-col gap-x-4 gap-y-3 py-4 sm:flex-row focus-visible:outline-2 focus-visible:outline-primary [&::-webkit-details-marker]:hidden">
-                {row.drawing && <span className="w-32 shrink-0 sm:pt-1">{row.drawing}</span>}
-                <div className="grid w-full min-w-0 flex-1 grid-cols-[1fr_auto] gap-x-4 gap-y-0.5">
-                  <h3 className="text-[16.5px] font-semibold text-foreground group-hover:text-primary">
-                    {row.title}
-                  </h3>
-                  <span className="text-right text-sm text-muted-foreground">{row.aside}</span>
-                  <p className="text-pretty max-sm:col-span-2">{row.summary}</p>
-                  <span
-                    aria-hidden
-                    className="col-start-2 justify-self-end text-xl leading-tight text-muted-foreground max-sm:order-last"
-                  >
-                    <span className="group-open:hidden">+</span>
-                    <span className="hidden group-open:inline">–</span>
-                  </span>
-                  {filter && row.platforms.length > 0 && (
-                    <span className="text-[13.5px] text-muted-foreground sm:col-span-2">
-                      {row.platforms.join(', ')}
-                    </span>
-                  )}
-                </div>
-              </summary>
-              <div className="space-y-2.5 pb-5">
-                {row.media && <Media media={row.media} />}
-                {row.highlights.length > 0 && (
-                  <ul className="list-disc space-y-1 pl-5 marker:text-muted-foreground">
-                    {row.highlights.map((h) => (
-                      <li key={h}>{h}</li>
-                    ))}
-                  </ul>
-                )}
-                {row.tech.length > 0 && <p>Built with {row.tech.join(', ')}</p>}
-                {row.links.length > 0 && (
-                  <p className="flex flex-wrap gap-x-4">
-                    {row.links.map((l) => (
-                      <a
-                        key={l.href}
-                        href={l.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-primary"
-                      >
-                        {l.label}
-                      </a>
-                    ))}
-                  </p>
-                )}
-              </div>
-            </details>
-          )
-        })}
+      <div className="space-y-5">
+        {shown.map((row) => (
+          <Product key={row.slug} row={row} />
+        ))}
       </div>
     </>
   )
