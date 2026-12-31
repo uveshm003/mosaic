@@ -49,7 +49,7 @@ export const projectMedia: Partial<Record<string, ProjectMedia>> = {
     video: {
       src: '/work/mosaic/demo.mp4',
       poster: '/work/mosaic/flutter.webp',
-      label: 'Mosaic: the Flutter and Product sites it publishes, in light and dark',
+      label: 'Mosaic: the products and projects on the Flutter site, then the Product site',
     },
     shots: [{ src: '/work/mosaic/product.webp', alt: 'The Product site in dark mode' }],
   },
