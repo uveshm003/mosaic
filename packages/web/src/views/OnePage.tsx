@@ -5,6 +5,7 @@ import { CopyText } from '../components/CopyText'
 import { drawing } from '../components/Drawings'
 import { SkipLink } from '../components/Frame'
 import { ProductList, type ProductRow } from '../components/ProductList'
+import { SiteMenu } from '../components/SiteMenu'
 import { ThemeToggle } from '../components/ThemeToggle'
 import {
   cardLinks,
@@ -52,20 +53,19 @@ function PixelMark({ className }: { className: string }) {
   )
 }
 
-/** The sections this site has content for, in page order: the nav's links. */
+/** The sections this site has content for, in page order, with its other pages: the menu. */
 function sections(site: SiteConfig) {
   if (!isEnabled(site.key)) return []
   const { products, personal } = productsAndProjects(site.key)
   return [
     ...(site.key === 'product' && caseTables(site.key).length > 0
-      ? [{ href: '/#decisions', label: 'Decisions', phone: true }]
+      ? [{ href: '/#decisions', label: 'Decisions' }]
       : []),
-    ...(products.length > 0 ? [{ href: '/#products', label: 'Products', phone: true }] : []),
-    ...(roles(site.variant).length > 0
-      ? [{ href: '/#experience', label: 'Experience', phone: true }]
-      : []),
-    ...(personal.length > 0 ? [{ href: '/#projects', label: 'Projects', phone: false }] : []),
-    { href: '/#contact', label: 'Contact', phone: false },
+    ...(roles(site.variant).length > 0 ? [{ href: '/#experience', label: 'Experience' }] : []),
+    ...(products.length > 0 ? [{ href: '/#products', label: 'Products' }] : []),
+    ...(personal.length > 0 ? [{ href: '/#projects', label: 'Projects' }] : []),
+    ...(site.pages ?? []),
+    { href: '/#contact', label: 'Contact' },
   ]
 }
 
@@ -94,15 +94,7 @@ export function OnePageShell({
             <Link href="/" aria-label="Home" className={`mr-auto ${focus}`}>
               <PixelMark className="size-[22px]" />
             </Link>
-            {sections(site).map((s) => (
-              <Link
-                key={s.href}
-                href={s.href}
-                className={`text-muted-foreground hover:text-foreground ${focus} ${s.phone ? '' : 'hidden sm:block'}`}
-              >
-                {s.label}
-              </Link>
-            ))}
+            <SiteMenu links={sections(site)} />
             <ThemeToggle />
           </nav>
         </header>
@@ -176,7 +168,7 @@ const row = (project: ProjectView): ProductRow => ({
   media: projectMedia[project.slug],
 })
 
-/** A whole portfolio on one page. `children` go between Skills and Education. */
+/** A whole portfolio on one page. `children` go after About. */
 export function OnePage({ site, children }: { site: SiteConfig; children?: ReactNode }) {
   const person = me()
   const words = hero(site.key)
@@ -250,6 +242,8 @@ export function OnePage({ site, children }: { site: SiteConfig; children?: React
         </Block>
       )}
 
+      {children}
+
       {cases.length > 0 && (
         <Block id="decisions" title="Product decisions">
           <p className="-mt-2 mb-4 text-[14.5px] text-muted-foreground">
@@ -278,15 +272,6 @@ export function OnePage({ site, children }: { site: SiteConfig; children?: React
         </Block>
       )}
 
-      {products.length > 0 && (
-        <Block id="products" title="Products I've worked on">
-          <p className="-mt-2 mb-4 text-[14.5px] text-muted-foreground">
-            The pictures are simple drawings, not screenshots of the products.
-          </p>
-          <ProductList filter rows={products.map(row)} />
-        </Block>
-      )}
-
       {jobs.length > 0 && (
         <Block id="experience" title="Experience">
           <div className="space-y-7">
@@ -309,9 +294,34 @@ export function OnePage({ site, children }: { site: SiteConfig; children?: React
         </Block>
       )}
 
+      {products.length > 0 && (
+        <Block id="products" title="Products I've worked on">
+          <p className="-mt-2 mb-4 text-[14.5px] text-muted-foreground">
+            The pictures are simple drawings, not screenshots of the products.
+          </p>
+          <ProductList filter rows={products.map(row)} />
+        </Block>
+      )}
+
       {personal.length > 0 && (
         <Block id="projects" title="Personal projects">
           <ProductList rows={personal.map(row)} />
+        </Block>
+      )}
+
+      {openSource && (
+        <Block id="open-source" title="Open source">
+          <div className="[&_a]:text-primary [&_a]:underline [&_a]:underline-offset-4">
+            <RichText value={openSource.body} />
+          </div>
+          {site.openSourcePage && (
+            <Link
+              href={site.openSourcePage}
+              className={`mt-3.5 inline-block rounded-[7px] border border-border px-4.5 py-2 font-semibold text-foreground hover:border-primary ${focus}`}
+            >
+              See all contributions
+            </Link>
+          )}
         </Block>
       )}
 
@@ -337,16 +347,6 @@ export function OnePage({ site, children }: { site: SiteConfig; children?: React
           {words.status && <p className="mt-3.5">{words.status}</p>}
         </Block>
       )}
-
-      {openSource && (
-        <Block id="open-source" title="Open source">
-          <div className="[&_a]:text-primary [&_a]:underline [&_a]:underline-offset-4">
-            <RichText value={openSource.body} />
-          </div>
-        </Block>
-      )}
-
-      {children}
 
       {education.length > 0 && (
         <Block id="education" title="Education">

@@ -8,6 +8,6 @@ export const dynamic = 'force-static'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   if (!isEnabled('flutter')) return []
-  const paths = ['/', '/lab', ...demos.map(({ slug }) => `/lab/${slug}`)]
+  const paths = ['/', '/open-source', '/lab', ...demos.map(({ slug }) => `/lab/${slug}`)]
   return sitemapFor(site, paths)
 }

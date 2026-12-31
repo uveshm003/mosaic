@@ -25,6 +25,7 @@ const standalone = [
   /^\/blogs$/,
   /^\/blogs\/[^/]+$/,
   /^\/lab$/,
+  /^\/open-source$/,
   /^\/lab\/[^/]+$/,
   /^\/resume$/,
 ]
