@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
 import { CopyText } from '../components/CopyText'
 import { drawing } from '../components/Drawings'
 import { SkipLink } from '../components/Frame'
+import { Points } from '../components/Points'
 import { ProductList, type ProductRow } from '../components/ProductList'
 import { SiteMenu } from '../components/SiteMenu'
 import { ThemeToggle } from '../components/ThemeToggle'
@@ -113,10 +114,7 @@ export function OnePageShell({
 function Block({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-16 py-6.5">
-      <h2
-        id={`${id}-title`}
-        className="mb-3.5 text-lg font-semibold tracking-tight text-foreground"
-      >
+      <h2 id={`${id}-title`} className="mb-4 text-2xl font-semibold tracking-tight text-foreground">
         {title}
       </h2>
       {children}
@@ -277,20 +275,20 @@ export function OnePage({ site, children }: { site: SiteConfig; children?: React
 
       {jobs.length > 0 && (
         <Block id="experience" title="Experience">
-          <div className="space-y-7">
+          <div className="space-y-8">
             {jobs.map((job) => (
               <div key={`${job.employer}-${job.period}`}>
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-                  <h3 className="text-[16.5px] font-semibold text-foreground">
+                  <h3 className="text-[20px] leading-tight font-semibold tracking-tight text-foreground">
                     {job.employer}
                     {job.employerDetail && ` (${job.employerDetail})`}
                   </h3>
-                  <span className="text-[14.5px] text-muted-foreground">
+                  <span className="text-[16px] text-muted-foreground">
                     {job.period.replace(' – Now', ' to present').replace(' – ', ' to ')}
                   </span>
                 </div>
-                <p className="mb-2 text-[14.5px] text-muted-foreground">{job.title}</p>
-                <Bullets items={job.highlights} />
+                <p className="mt-1 mb-2.5 text-[16px] text-muted-foreground">{job.title}</p>
+                <Points items={job.highlights} of={job.employer} />
               </div>
             ))}
           </div>
@@ -356,12 +354,14 @@ export function OnePage({ site, children }: { site: SiteConfig; children?: React
           {education.map((school) => (
             <div key={school.institution}>
               <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-                <h3 className="text-[16.5px] font-semibold text-foreground">{school.degree}</h3>
-                <span className="text-[14.5px] text-muted-foreground">
+                <h3 className="text-[20px] leading-tight font-semibold tracking-tight text-foreground">
+                  {school.degree}
+                </h3>
+                <span className="text-[16px] text-muted-foreground">
                   {school.dates.replace(' - ', ' to ')}
                 </span>
               </div>
-              <p className="text-[14.5px] text-muted-foreground">{school.institution}</p>
+              <p className="mt-1 text-[16px] text-muted-foreground">{school.institution}</p>
             </div>
           ))}
         </Block>

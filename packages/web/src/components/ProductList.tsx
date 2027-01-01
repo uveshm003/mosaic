@@ -3,6 +3,7 @@
 import { useState, type ReactNode } from 'react'
 import { cn } from '../cn'
 import type { ProjectMedia } from '../media'
+import { Points } from './Points'
 
 export interface ProductRow {
   slug: string
@@ -115,13 +116,7 @@ function Product({ row }: { row: ProductRow }) {
           <h4 className="mt-5 mb-2 font-semibold text-foreground">
             {row.role ? 'What I did' : 'Features and details'}
           </h4>
-          <ul className="list-disc space-y-1.5 pl-5 text-[16px] marker:text-primary">
-            {row.highlights.map((h) => (
-              <li key={h} className="pl-1 text-pretty">
-                {h}
-              </li>
-            ))}
-          </ul>
+          <Points items={row.highlights} of={row.title} />
         </>
       )}
       <div className="mt-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-4 border-t border-border pt-5">
