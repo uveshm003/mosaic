@@ -12,6 +12,23 @@ test('every product shows its details without a click', async ({ page }) => {
     await expect(product.getByRole('list', { name: 'Built with' })).toBeVisible()
 })
 
+test('a long list of points opens and folds again', async ({ page }) => {
+  await page.goto('/')
+  const more = page.getByRole('button', { name: /^Show \d+ more, / })
+  test.skip((await more.count()) === 0, 'No list is long enough to fold')
+  for (const name of await more.evaluateAll((all) => all.map((b) => b.ariaLabel ?? ''))) {
+    const [, hidden, of] = /^Show (\d+) more, (.+)$/.exec(name) ?? []
+    const button = page.getByRole('button', { name, exact: true })
+    const points = page.locator(`[id="${(await button.getAttribute('aria-controls')) ?? ''}"] > li`)
+    const all = await points.count()
+    await expect(points.filter({ visible: true })).toHaveCount(all - Number(hidden))
+    await button.click()
+    await expect(points.filter({ visible: true })).toHaveCount(all)
+    await page.getByRole('button', { name: `Show fewer, ${of ?? ''}`, exact: true }).click()
+    await expect(points.filter({ visible: true })).toHaveCount(all - Number(hidden))
+  }
+})
+
 test('picking a platform leaves only the products on it', async ({ page }) => {
   await page.goto('/')
   const filter = page.getByRole('group', { name: 'Filter by platform' })
